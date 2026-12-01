@@ -1,4 +1,4 @@
-# Logbook - Team [Number]
+# Logbook - Team 5
 
 ## YYYY-MM-DD: Name of Meeting (f.i. Kick-off meeting)
 
