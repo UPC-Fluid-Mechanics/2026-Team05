@@ -201,6 +201,8 @@ These results represent a preliminary design and will be refined through the CFD
 | Airfoil surface | Wall | No-slip condition |
 | Upper and lower boundaries | Far-field / slip | Located sufficiently far from the airfoil |
 
+#### CAD description
+A NACA 66(1)-212 airfoil is used as the profil of our blade for the car radiator fan. Its chord is fixed to 35.92 mm and its thickness to 0.04m. 
 
 ### 3.2 3D Fan CFD
 
