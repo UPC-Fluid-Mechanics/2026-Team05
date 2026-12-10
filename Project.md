@@ -83,11 +83,17 @@ The following values are preliminary design assumptions. Some are taken from the
 
    $$\tan\beta_1 = \frac{U_m}{c_x}, \qquad \tan\beta_2 = \frac{U_m-c_{\theta 2}}{c_x}$$
 
-6. Dimensionless flow and pressure coefficients:
+6. Relative velocity calculations:
+
+   $$W_1 = \sqrt{c_x^2 + (U_m-c_{\theta 1})^2}$$
+
+   $$W_2 = \sqrt{c_x^2 + (U_m-c_{\theta 2})^2}$$
+
+7. Dimensionless flow and pressure coefficients:
 
    $$\phi = \frac{Q}{\omega D^3}, \qquad \psi = \frac{\Delta p_0}{\rho\omega^2D^2}$$
 
-7. Power estimation:
+8. Power estimation:
 
    $$P_{\mathrm{air}} = Q\Delta p_0, \qquad P_{\mathrm{shaft}} = \frac{P_{\mathrm{air}}}{\eta}$$
 
