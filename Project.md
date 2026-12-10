@@ -162,6 +162,115 @@ These results represent a preliminary design and will be refined through the CFD
 
 ## 3. CFD
 
+### 3.1 2D Airfoil CFD Setup
+
+#### 1. Mean relative flow angle:
+
+\[
+\beta_\infty =
+\tan^{-1}\left(
+\frac{\tan\beta_1+\tan\beta_2}{2}
+\right)
+\]
+
+Using the inlet and outlet relative flow angles:
+
+\[
+\beta_\infty =
+\tan^{-1}\left(
+\frac{\tan(71.32^\circ)+\tan(67.97^\circ)}{2}
+\right)
+\]
+
+\[
+\boxed{\beta_\infty=69.78^\circ}
+\]
+
+#### 2. Mean relative velocity:
+
+Assuming a constant axial velocity:
+
+\[
+W_\infty = \frac{c_x}{\cos(\beta_\infty)}
+\]
+
+\[
+\boxed{W_\infty=22.04\ \mathrm{m/s}}
+\]
+
+#### 3. Angle of attack:
+
+The angle of attack is defined as the difference between the blade stagger angle and the mean relative flow angle:
+
+\[
+\alpha = \xi-\beta_\infty
+\]
+
+\[
+\alpha=72.91^\circ-69.78^\circ
+\]
+
+\[
+\boxed{\alpha=3.13^\circ}
+\]
+
+#### 4. Inlet velocity components:
+
+The airfoil coordinate system is defined with the x-axis aligned with the chord.
+
+\[
+W_x=W_\infty\cos(\alpha)
+\]
+
+\[
+W_y=W_\infty\sin(\alpha)
+\]
+
+\[
+\boxed{W_x=22.01\ \mathrm{m/s}}
+\]
+
+\[
+\boxed{W_y=1.20\ \mathrm{m/s}}
+\]
+
+#### 5. Airfoil and fluid properties:
+
+| Parameter | Symbol | Value |
+|-----------|--------|-------|
+| Airfoil chord | $c$ | 35.92 mm |
+| Air density | $\rho$ | 1.20 kg/m³ |
+| Dynamic viscosity | $\mu$ | $1.81\times10^{-5}$ Pa·s |
+| Mean relative velocity | $W_\infty$ | 22.04 m/s |
+| Mean relative flow angle | $\beta_\infty$ | 69.78° |
+| Stagger angle | $\xi$ | 72.91° |
+| Angle of attack | $\alpha$ | 3.13° |
+
+#### 6. Boundary conditions:
+
+The 2D simulation considers an isolated airfoil subjected to a uniform incoming flow.
+
+| Boundary | Type | Conditions |
+|-----------|------|------------|
+| Inlet | Velocity inlet | $W_x=22.01$ m/s, $W_y=1.20$ m/s |
+| Outlet | Pressure outlet | Static gauge pressure = 0 Pa |
+| Airfoil surface | Wall | No-slip condition |
+| Upper and lower boundaries | Far-field / slip | Located sufficiently far from the airfoil |
+
+The working fluid is air, with a density of 1.20 kg/m³ and a dynamic viscosity of $1.81\times10^{-5}$ Pa·s.
+
+The objective is to evaluate the aerodynamic performance of the airfoil, particularly its lift and drag coefficients.
+
+*Note: This setup represents an isolated airfoil. A periodic 2D cascade model would be required to account for the aerodynamic interaction between neighbouring blades.*
+
+
+
+
+
+
+
+
+
 ### 3.1 CAD description
 
 The 3D geometry of the axial fan will be designed using the methodology presented in the C4 course session. The CAD model consists of a central hub and eight uniformly distributed blades.
