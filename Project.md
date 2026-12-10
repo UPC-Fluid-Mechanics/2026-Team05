@@ -184,7 +184,7 @@ These results represent a preliminary design and will be refined through the CFD
 
 | Parameter | Symbol | Value |
 |-----------|--------|-------|
-| Airfoil chord | $c$ | 35.92 mm |
+| Airfoil chord | $l$ | 35.92 mm |
 | Air density | $\rho$ | 1.20 kg/m³ |
 | Dynamic viscosity | $\mu$ | $1.81\times10^{-5}$ Pa·s |
 | Mean relative velocity | $W_\infty$ | 22.04 m/s |
