@@ -211,8 +211,6 @@ Finally, the distance from the wall to the first cell centre is estimated using 
 
 For the target value \(y^+=30\):
 
-   $$y\approx3.6\times10^{-4}\ \mathrm{m}$$
-
    $$\boxed{y\approx0.36\ \mathrm{mm}}$$
 
 This value represents the estimated distance between the wall and the centre of the first mesh cell. The target \(y^+=30\) is used as a design objective for the near-wall mesh and will be checked after the CFD simulation.
