@@ -165,7 +165,13 @@ These results represent a preliminary design and will be refined through the CFD
 ### 3.1 2D Airfoil CFD Setup
 
 #### CAD description
+
 A NACA 66(1)-212 airfoil is used as the profil of our blade for the car radiator fan. Its chord is fixed to 35.92 mm and its thickness to 0.04m. 
+
+#### Mesh description
+
+![mesh.png](images/mesh.png)
+![meshzoom.png](images/meshzoom.png)
 
 #### Airfoil and fluid properties:
 
