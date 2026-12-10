@@ -172,15 +172,15 @@ These results represent a preliminary design and will be refined through the CFD
 
 2. Mean relative velocity:
 
-$$W_\infty = \frac{c_x}{\cos(\beta_\infty)}$$
+   $$W_\infty = \frac{c_x}{\cos(\beta_\infty)}$$
 
 3. Angle of attack:
 
-$$\alpha = \xi-\beta_\infty$$
+   $$\alpha = \xi-\beta_\infty$$
 
 4. Inlet velocity components:
 
-$$W_x = W_\infty\cos(\alpha)$$ and $$W_y = W_\infty\sin(\alpha)$$
+   $$W_x = W_\infty\cos(\alpha)$$ and $$W_y = W_\infty\sin(\alpha)$$
 
 | Parameter | Symbol | Value |
 |-----------|--------|-------|
