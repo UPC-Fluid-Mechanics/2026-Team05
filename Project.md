@@ -191,41 +191,29 @@ The first cell height was estimated based on a target dimensionless wall distanc
 
 First, the chord-based Reynolds number is calculated:
 
-$$Re_c=\frac{\rho W_\infty c}{\mu}$$
-
-$$Re_c=\frac{1.2\times22.04\times0.03592}{1.81\times10^{-5}}$$
-
-$$Re_c\approx 5.25\times10^4$$
+   $$Re_l=\frac{\rho W_\infty l}{\mu}\approx 5.25\times10^4$$
 
 The skin friction coefficient is estimated using the turbulent flat-plate correlation:
 
-$$C_f=\frac{0.058}{Re_c^{0.2}}$$
-
-$$C_f\approx0.00659$$
+   $$C_f=\frac{0.058}{Re_l^{0.2}}\approx0.00659$$
 
 The wall shear stress is then estimated as:
 
-$$\tau_w=\frac{1}{2}\rho W_\infty^2 C_f$$
-
-$$\tau_w\approx1.92\ \mathrm{Pa}$$
+   $$\tau_w=\frac{1}{2}\rho W_\infty^2 C_f\approx1.92\ \mathrm{Pa}$$
 
 The friction velocity is defined as:
 
-$$u_\tau=\sqrt{\frac{\tau_w}{\rho}}$$
+   $$u_\tau=\sqrt{\frac{\tau_w}{\rho}}$$
 
 Finally, the distance from the wall to the first cell centre is estimated using the definition of the dimensionless wall distance:
 
-$$y=\frac{y^+\nu}{u_\tau}$$
-
-where:
-
-$$\nu=\frac{\mu}{\rho}$$
+   $$y=\frac{y^+\nu}{u_\tau}$$
 
 For the target value \(y^+=30\):
 
-$$y\approx3.6\times10^{-4}\ \mathrm{m}$$
+   $$y\approx3.6\times10^{-4}\ \mathrm{m}$$
 
-$$\boxed{y\approx0.36\ \mathrm{mm}}$$
+   $$\boxed{y\approx0.36\ \mathrm{mm}}$$
 
 This value represents the estimated distance between the wall and the centre of the first mesh cell. The target \(y^+=30\) is used as a design objective for the near-wall mesh and will be checked after the CFD simulation.
 
