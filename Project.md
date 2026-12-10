@@ -110,6 +110,8 @@ For the selected nominal flow rate, using the SPAL reference dimensions and a ro
 | Mean radius $r_m$ | 0.1434 m |
 | Blade speed $U_m$ (mean) | 22.53 m/s |
 | Blade speed $U_{\mathrm{tip}}$ | 30.24 m/s |
+| Inlet relative velocity $W_1$ | 23.79 m/s |
+| Outlet relative velocity $W_2$ | 20.32 m/s |
 | Flow coefficient $\phi$ | 0.0880 |
 | Pressure coefficient $\psi$ | 0.0228 |
 | Pressure power $Q\Delta p$ | 78.9 W |
