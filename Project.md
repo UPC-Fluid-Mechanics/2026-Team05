@@ -162,13 +162,27 @@ These results represent a preliminary design and will be refined through the CFD
 
 ## 3. CFD
 
-### 3.1 2D Airfoil CFD Setup
+### 3.1 2D Airfoil simulation
 
 #### CAD description
 
-A NACA 66(1)-212 airfoil is used as the profil of our blade for the car radiator fan. Its chord is fixed to 35.92 mm and its thickness to 0.04m. 
+![airfoil.png](images/airfoil.png)
+
+A NACA 66(1)-212 airfoil is used as the profil of the blade at the mean radius for the 2D simulation. Its chord has been rescaled to 35.92 mm and its thickness is 0.04m. 
 
 #### Mesh description
+
+A Hex-dominant parametric mesh is used and the resolution of the bounding box is 80x40x1. 
+The background mesh domain is defined as : 
+- In the upstream direction : 5 times the chord (0.18 m)
+- In the downstream direction : 15 times the chord (0.54 m)
+- In the top and bottom directions : 5 times the chord (0.18 m)
+- In the z direction : airfoil dimension (0.04m)
+
+Three refinement strategies were used to improve the mesh resolution around the airfoil and in the wake region :
+- Wake region refinement (Level 4): A refinement box was defined downstream of the airfoil to capture the wake development, velocity gradients and flow separation.
+- Surface refinement: The airfoil surface was locally refined to improve the representation of its geometry, particularly around the leading and trailing edges.
+- Boundary layer refinement: Inflation layers were added along the airfoil surface to capture boundary layer effects. The mesh was configured with 2 layers and an expansion ratio of 1.2.
 
 ![mesh.png](images/mesh.png)
 ![meshzoom.png](images/meshzoom.png)
