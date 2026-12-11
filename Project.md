@@ -1,7 +1,5 @@
 
-# Release 1 – Team 5
-
-**Design of an Axial Fan for a Car Radiator**
+# Design of an Axial Fan for a Car Radiator – Team 5
 
 ## 1. Introduction
 
