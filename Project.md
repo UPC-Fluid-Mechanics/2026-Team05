@@ -189,6 +189,133 @@ Three refinement strategies were used to improve the mesh resolution around the 
 ![mesh.png](images/mesh.png)
 ![meshzoom.png](images/meshzoom.png)
 
+
+## 3. CFD Setup
+
+### 3.1 Computational Mesh
+
+The computational domain was discretised using the standard meshing tool available in SimScale. Local mesh refinements were applied around the blade profile to provide a more accurate representation of the geometry and to capture the strong velocity gradients expected in the vicinity of the blade surface.
+
+A boundary layer mesh was also generated along the blade walls. This refinement is particularly important because the aerodynamic behaviour of the blade is strongly influenced by the boundary layer, including its development and possible separation.
+
+The main mesh settings are summarised in Table 1.
+
+**Table 1 – Mesh settings**
+
+| Parameter | Value |
+|---|---:|
+| Meshing tool | SimScale Standard Mesher |
+| Background mesh resolution | 100 × 10 × 1 |
+| Surface refinement level | 4 |
+| Region refinement level | 2 |
+| Number of boundary layers | 10 |
+| Expansion ratio | 1.2 |
+| Thickness parameter (SimScale) | 0.3 |
+
+The boundary layer mesh uses ten layers with a progressive increase in thickness away from the blade surface. This approach allows the near-wall velocity gradients to be better resolved while maintaining a gradual transition towards the outer mesh.
+
+### 3.2 Near-Wall Treatment and $y^+$ Estimation
+
+The dimensionless wall distance, $y^+$, is an important parameter for evaluating the quality of the near-wall mesh. It is defined as:
+
+$$
+y^+=\frac{u_\tau y_1}{\nu}
+$$
+
+where:
+- $u_\tau$ is the friction velocity;
+- $y_1$ is the distance from the wall to the centre of the first cell;
+- $\nu$ is the kinematic viscosity of air.
+
+The friction velocity is defined as:
+
+$$
+u_\tau=\sqrt{\frac{\tau_w}{\rho}}
+$$
+
+where $\tau_w$ is the wall shear stress and $\rho$ is the air density.
+
+For the present study, the Reynolds number based on the blade chord and the inlet relative velocity is:
+
+$$
+Re_c=\frac{\rho W_1 c}{\mu}
+$$
+
+Using the following parameters:
+
+| Parameter | Value |
+|---|---:|
+| Air density, $\rho$ | 1.2 kg/m³ |
+| Dynamic viscosity, $\mu$ | $1.81\times10^{-5}$ Pa·s |
+| Inlet relative velocity, $W_1$ | 23.79 m/s |
+| Blade chord, $c$ | 0.03592 m |
+
+The resulting Reynolds number is approximately:
+
+$$
+Re_c=\frac{1.2\times23.79\times0.03592}{1.81\times10^{-5}}
+\approx 5.66\times10^4
+$$
+
+The first-layer height was selected to target a $y^+$ value close to 1, which is suitable for a wall-resolved SST $k-\omega$ turbulence model.
+
+The theoretical first-cell-centre distance can be estimated from:
+
+$$
+y_1=\frac{y^+\nu}{u_\tau}
+$$
+
+The actual $y^+$ distribution must nevertheless be obtained from the CFD results, since the wall shear stress varies along the blade surface. Therefore, the target value is a mesh-design objective rather than a guaranteed result.
+
+### 3.3 Boundary Conditions
+
+The boundary conditions were selected to represent the flow through a blade cascade. The inlet velocity is prescribed using the relative velocity obtained from the preliminary mean-line analysis.
+
+The inlet relative velocity is:
+
+$$
+W_1=23.79\ \mathrm{m/s}
+$$
+
+The inlet flow angle is:
+
+$$
+\beta_1=71.32^\circ
+$$
+
+Assuming that the global X-axis corresponds to the axial direction and the Y-axis to the tangential direction, the inlet velocity components are:
+
+$$
+W_{1x}=W_1\cos(\beta_1)=7.62\ \mathrm{m/s}
+$$
+
+$$
+W_{1y}=W_1\sin(\beta_1)=22.53\ \mathrm{m/s}
+$$
+
+The blade geometry has already been rotated according to the stagger angle. Consequently, the inlet velocity components are still expressed in the global coordinate system and are not rotated again by the stagger angle.
+
+**Table 2 – Boundary conditions**
+
+| Boundary | Type | Applied condition |
+|---|---|---|
+| Inlet | Velocity inlet | $W_x=7.62$ m/s; $W_y=22.53$ m/s |
+| Outlet | Pressure outlet | Static pressure = 0 Pa (gauge) |
+| Blade surface | Wall | No-slip condition |
+| Lateral boundaries | As defined in the cascade model | Periodic conditions, if periodic patches are used |
+
+The SST $k-\omega$ turbulence model was selected for the simulation. It combines the advantages of the $k-\omega$ formulation near the walls with the behaviour of the $k-\varepsilon$ model in the outer flow region. This makes it suitable for investigating adverse pressure gradients and possible flow separation around the blade profile.
+
+### 3.4 Summary
+
+The CFD setup is based on a relative inlet velocity obtained from the mean-line design and a mesh refined around the blade surface. Ten prism layers were used to improve the resolution of the boundary layer. The near-wall mesh was designed with a target $y^+$ close to 1, consistent with the intended use of the SST $k-\omega$ model.
+
+The final suitability of the mesh will be assessed using the $y^+$ distribution and the convergence behaviour of the simulation.
+
+
+
+
+
 The first cell height was estimated based on a target dimensionless wall distance of \(y^+=30\). This value is selected as the objective for the near-wall mesh resolution.
 
 First, the chord-based Reynolds number is calculated:
