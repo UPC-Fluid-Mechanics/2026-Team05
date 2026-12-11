@@ -173,7 +173,7 @@ For this reason, the main aerodynamic investigation is carried out using a 2D bl
 
 ### 3.2 2D Cascade simulation
 
-#### Mesh description
+### Mesh description
 
 A Hex-dominant parametric mesh is used in SimScale and the resolution of the bounding box is 100x10x1. 
 The background mesh domain is defined as : 
@@ -190,7 +190,7 @@ Three refinement strategies were used to improve the mesh resolution around the 
 ![mesh.png](images/mesh.png)
 ![meshzoom.png](images/meshzoom.png)
 
-#### $y^+$ Estimation
+### $y^+$ Estimation
 
 The dimensionless wall distance, $y^+$, is an important parameter for evaluating the quality of the near-wall mesh. It is defined as:
 
@@ -227,7 +227,7 @@ $$
 
 The actual $y^+$ will be checked from the CFD results, since the wall shear stress varies along the blade surface. 
 
-### 3.3 Boundary Conditions
+### Boundary Conditions
 
 The boundary conditions were selected to represent the flow through a blade cascade. The inlet velocity is prescribed using the relative velocity obtained from the preliminary mean-line analysis.
 Assuming that the global x-axis corresponds to the axial direction and the y-axis to the tangential direction, the inlet velocity components are:
@@ -253,7 +253,7 @@ Therofore, air is defined as the working fluid and the flow is considered as inc
 
 The SST $k-\omega$ turbulence model was selected for the simulation. This makes it suitable for investigating adverse pressure gradients and possible flow separation around the blade profile.
 
-#### Simulation results
+### Simulation results
 
 ### 3.3 3D Fan simulation
 
