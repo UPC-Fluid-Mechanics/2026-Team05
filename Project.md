@@ -174,11 +174,11 @@ For this reason, the main aerodynamic investigation is carried out using a 2D bl
 
 #### Mesh description
 
-A Hex-dominant parametric mesh is used and the resolution of the bounding box is 80x40x1. 
+A Hex-dominant parametric mesh is used and the resolution of the bounding box is 100x10x1. 
 The background mesh domain is defined as : 
 - In the upstream direction : 5 times the chord (0.18 m)
 - In the downstream direction : 15 times the chord (0.54 m)
-- In the top and bottom directions : 5 times the chord (0.18 m)
+- In the top and bottom directions : from -s/2 to s/2 (56.3 mm)
 - In the z direction : airfoil dimension (0.04m)
 
 Three refinement strategies were used to improve the mesh resolution around the airfoil and in the wake region :
