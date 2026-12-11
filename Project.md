@@ -255,7 +255,9 @@ Air is defined as the working fluid and the flow is considered as incompressible
 | Front and back | symmetry | symmetry |
 | Upper and lower | freestream | zeroGradient |
 
-### 3.2 3D Fan CFD
+### 3.2 2D Cascade simulation
+
+### 3.3 3D Fan simulation
 
 #### CAD description
 
