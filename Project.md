@@ -162,13 +162,15 @@ These results represent a preliminary design and will be refined through the CFD
 
 ## 3. CFD
 
-### 3.1 2D Airfoil simulation
-
-#### CAD description
+### 3.1 Preliminary airfoil study
 
 ![airfoil.png](images/airfoil.png)
 
-A NACA 66(1)-212 airfoil is used as the profil of the blade at the mean radius for the 2D simulation. Its chord has been rescaled to 35.92 mm and its thickness is 0.04m. 
+A preliminary 2D airfoil model was considered as a first step in the CFD study. The selected blade profile is a NACA 66(1)-212 airfoil at the mean radius of the fan. Its chord has been rescaled to 35.92 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
+This preliminary model provides a simplified geometry for mesh refinement. However, an isolated airfoil does not account for the aerodynamic interactions between adjacent blades.
+For this reason, the main aerodynamic investigation is carried out using a 2D blade cascade, which better represents the flow through the fan rotor.
+
+### 3.2 2D Cascade simulation
 
 #### Mesh description
 
@@ -255,7 +257,6 @@ Air is defined as the working fluid and the flow is considered as incompressible
 | Front and back | symmetry | symmetry |
 | Upper and lower | freestream | zeroGradient |
 
-### 3.2 2D Cascade simulation
 
 ### 3.3 3D Fan simulation
 
