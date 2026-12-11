@@ -51,6 +51,7 @@ The following values are preliminary design assumptions. Some are taken from the
 | Symbol | Value | Meaning | Source |
 |--------|-------|---------|--------|
 | $\rho$ | 1.2 kg/m³ | Air density (approximately 20 °C) | Engineering assumption |
+| $\mu$ | $1.81\times10^{-5}$ Pa·s | Dynamic viscosity | Engineering assumption |
 | $D$ | 0.385 m | Tip diameter | SPAL reference |
 | $D_h$ | 0.128 m | Hub diameter | SPAL reference |
 | $\nu = D_h/D$ | 0.332 | Hub-to-tip diameter ratio | Calculated from SPAL dimensions |
@@ -174,7 +175,7 @@ For this reason, the main aerodynamic investigation is carried out using a 2D bl
 
 #### Mesh description
 
-A Hex-dominant parametric mesh is used and the resolution of the bounding box is 100x10x1. 
+A Hex-dominant parametric mesh is used in SimScale and the resolution of the bounding box is 100x10x1. 
 The background mesh domain is defined as : 
 - In the upstream direction : 5 times the chord (0.18 m)
 - In the downstream direction : 15 times the chord (0.54 m)
@@ -182,39 +183,14 @@ The background mesh domain is defined as :
 - In the z direction : airfoil dimension (0.04m)
 
 Three refinement strategies were used to improve the mesh resolution around the airfoil and in the wake region :
-- Wake region refinement (Level 4): A refinement box was defined downstream of the airfoil to capture the wake development, velocity gradients and flow separation.
-- Surface refinement: The airfoil surface was locally refined to improve the representation of its geometry, particularly around the leading and trailing edges.
-- Boundary layer refinement: Inflation layers were added along the airfoil surface to capture boundary layer effects. The mesh was configured with 2 layers and an expansion ratio of 1.2.
+- Wake region refinement (Level 2): A refinement box was defined downstream of the airfoil to capture the wake development, velocity gradients and flow separation.
+- Surface refinement (Level 4): The airfoil surface was locally refined to improve the representation of its geometry, particularly around the leading and trailing edges.
+- Boundary layer refinement: Inflation layers were added along the airfoil surface to capture boundary layer effects. The mesh was configured with 10 layers, an expansion ratio of 1.2 and a thickness parameter of 0.3.
 
 ![mesh.png](images/mesh.png)
 ![meshzoom.png](images/meshzoom.png)
 
-
-## 3. CFD Setup
-
-### 3.1 Computational Mesh
-
-The computational domain was discretised using the standard meshing tool available in SimScale. Local mesh refinements were applied around the blade profile to provide a more accurate representation of the geometry and to capture the strong velocity gradients expected in the vicinity of the blade surface.
-
-A boundary layer mesh was also generated along the blade walls. This refinement is particularly important because the aerodynamic behaviour of the blade is strongly influenced by the boundary layer, including its development and possible separation.
-
-The main mesh settings are summarised in Table 1.
-
-**Table 1 – Mesh settings**
-
-| Parameter | Value |
-|---|---:|
-| Meshing tool | SimScale Standard Mesher |
-| Background mesh resolution | 100 × 10 × 1 |
-| Surface refinement level | 4 |
-| Region refinement level | 2 |
-| Number of boundary layers | 10 |
-| Expansion ratio | 1.2 |
-| Thickness parameter (SimScale) | 0.3 |
-
-The boundary layer mesh uses ten layers with a progressive increase in thickness away from the blade surface. This approach allows the near-wall velocity gradients to be better resolved while maintaining a gradual transition towards the outer mesh.
-
-### 3.2 Near-Wall Treatment and $y^+$ Estimation
+#### $y^+$ Estimation
 
 The dimensionless wall distance, $y^+$, is an important parameter for evaluating the quality of the near-wall mesh. It is defined as:
 
@@ -238,23 +214,7 @@ where $\tau_w$ is the wall shear stress and $\rho$ is the air density.
 For the present study, the Reynolds number based on the blade chord and the inlet relative velocity is:
 
 $$
-Re_c=\frac{\rho W_1 c}{\mu}
-$$
-
-Using the following parameters:
-
-| Parameter | Value |
-|---|---:|
-| Air density, $\rho$ | 1.2 kg/m³ |
-| Dynamic viscosity, $\mu$ | $1.81\times10^{-5}$ Pa·s |
-| Inlet relative velocity, $W_1$ | 23.79 m/s |
-| Blade chord, $c$ | 0.03592 m |
-
-The resulting Reynolds number is approximately:
-
-$$
-Re_c=\frac{1.2\times23.79\times0.03592}{1.81\times10^{-5}}
-\approx 5.66\times10^4
+Re_l=\frac{\rho W_1 l}{\mu}\approx 5.67\times10^4
 $$
 
 The first-layer height was selected to target a $y^+$ value close to 1, which is suitable for a wall-resolved SST $k-\omega$ turbulence model.
@@ -262,28 +222,15 @@ The first-layer height was selected to target a $y^+$ value close to 1, which is
 The theoretical first-cell-centre distance can be estimated from:
 
 $$
-y_1=\frac{y^+\nu}{u_\tau}
+y_1=\frac{y^+\nu}{u_\tau} \approx 0.011 mm
 $$
 
-The actual $y^+$ distribution must nevertheless be obtained from the CFD results, since the wall shear stress varies along the blade surface. Therefore, the target value is a mesh-design objective rather than a guaranteed result.
+The actual $y^+$ will be checked from the CFD results, since the wall shear stress varies along the blade surface. 
 
 ### 3.3 Boundary Conditions
 
 The boundary conditions were selected to represent the flow through a blade cascade. The inlet velocity is prescribed using the relative velocity obtained from the preliminary mean-line analysis.
-
-The inlet relative velocity is:
-
-$$
-W_1=23.79\ \mathrm{m/s}
-$$
-
-The inlet flow angle is:
-
-$$
-\beta_1=71.32^\circ
-$$
-
-Assuming that the global X-axis corresponds to the axial direction and the Y-axis to the tangential direction, the inlet velocity components are:
+Assuming that the global x-axis corresponds to the axial direction and the y-axis to the tangential direction, the inlet velocity components are:
 
 $$
 W_{1x}=W_1\cos(\beta_1)=7.62\ \mathrm{m/s}
@@ -294,96 +241,19 @@ W_{1y}=W_1\sin(\beta_1)=22.53\ \mathrm{m/s}
 $$
 
 The blade geometry has already been rotated according to the stagger angle. Consequently, the inlet velocity components are still expressed in the global coordinate system and are not rotated again by the stagger angle.
+Therofore, air is defined as the working fluid and the flow is considered as incompressible. Boundary conditions are given :
 
-**Table 2 – Boundary conditions**
-
-| Boundary | Type | Applied condition |
+| Boundary | Type | Condition |
 |---|---|---|
 | Inlet | Velocity inlet | $W_x=7.62$ m/s; $W_y=22.53$ m/s |
 | Outlet | Pressure outlet | Static pressure = 0 Pa (gauge) |
-| Blade surface | Wall | No-slip condition |
-| Lateral boundaries | As defined in the cascade model | Periodic conditions, if periodic patches are used |
-
-The SST $k-\omega$ turbulence model was selected for the simulation. It combines the advantages of the $k-\omega$ formulation near the walls with the behaviour of the $k-\varepsilon$ model in the outer flow region. This makes it suitable for investigating adverse pressure gradients and possible flow separation around the blade profile.
-
-### 3.4 Summary
-
-The CFD setup is based on a relative inlet velocity obtained from the mean-line design and a mesh refined around the blade surface. Ten prism layers were used to improve the resolution of the boundary layer. The near-wall mesh was designed with a target $y^+$ close to 1, consistent with the intended use of the SST $k-\omega$ model.
-
-The final suitability of the mesh will be assessed using the $y^+$ distribution and the convergence behaviour of the simulation.
-
-
-
-
-
-The first cell height was estimated based on a target dimensionless wall distance of \(y^+=30\). This value is selected as the objective for the near-wall mesh resolution.
-
-First, the chord-based Reynolds number is calculated:
-
-   $$Re_l=\frac{\rho W_\infty l}{\mu}\approx 5.25\times10^4$$
-
-The skin friction coefficient is estimated using the turbulent flat-plate correlation:
-
-   $$C_f=\frac{0.058}{Re_l^{0.2}}\approx0.00659$$
-
-The wall shear stress is then estimated as:
-
-   $$\tau_w=\frac{1}{2}\rho W_\infty^2 C_f\approx1.92\ \mathrm{Pa}$$
-
-The friction velocity is defined as:
-
-   $$u_\tau=\sqrt{\frac{\tau_w}{\rho}}$$
-
-Finally, the distance from the wall to the first cell centre is estimated using the definition of the dimensionless wall distance:
-
-   $$y=\frac{y^+\nu}{u_\tau}$$
-
-For the target value \(y^+=30\):
-
-   $$\boxed{y\approx0.36\ \mathrm{mm}}$$
-
-This value represents the estimated distance between the wall and the centre of the first mesh cell. The target \(y^+=30\) is used as a design objective for the near-wall mesh and will be checked after the CFD simulation.
-
-#### Airfoil and fluid properties:
-
-1. Mean relative flow angle:
-
-   $$\beta_\infty = \tan^{-1}\left(\frac{\tan\beta_1+\tan\beta_2}{2}\right)$$
-
-2. Mean relative velocity:
-
-   $$W_\infty = \frac{c_x}{\cos(\beta_\infty)}$$
-
-3. Angle of attack:
-
-   $$\alpha = \xi-\beta_\infty$$
-
-4. Inlet velocity components:
-
-   $$W_x = W_\infty\cos(\alpha)$$ and $$W_y = W_\infty\sin(\alpha)$$
-
-| Parameter | Symbol | Value |
-|-----------|--------|-------|
-| Airfoil chord | $l$ | 35.92 mm |
-| Air density | $\rho$ | 1.20 kg/m³ |
-| Dynamic viscosity | $\mu$ | $1.81\times10^{-5}$ Pa·s |
-| Mean relative velocity | $W_\infty$ | 22.04 m/s |
-| Mean relative flow angle | $\beta_\infty$ | 69.78° |
-| Stagger angle | $\xi$ | 72.91° |
-| Angle of attack | $\alpha$ | 3.13° |
-
-#### Boundary conditions:
-
-Air is defined as the working fluid and the flow is considered as incompressible.
-
-| Boundary | Type | Conditions |
-|-----------|------|------------|
-| Inlet | Velocity inlet | $W_x=22.01$ m/s, $W_y=1.20$ m/s |
-| Outlet | Pressure outlet | Static gauge pressure = 0 Pa |
-| Airfoil surface | Wall | No-slip condition |
+| Airfoil | Wall | No-slip condition |
+| Upper and lower | Periodic | Periodic condition to simulate the presence of other blades |
 | Front and back | symmetry | symmetry |
-| Upper and lower | freestream | zeroGradient |
 
+The SST $k-\omega$ turbulence model was selected for the simulation. This makes it suitable for investigating adverse pressure gradients and possible flow separation around the blade profile.
+
+#### Simulation results
 
 ### 3.3 3D Fan simulation
 
