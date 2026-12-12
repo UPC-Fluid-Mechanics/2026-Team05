@@ -269,7 +269,7 @@ The measured average static pressures are:
 The static pressure variation is therefore:
 
 $$
-\Delta p_s=p_{s,out}-p_{s,in}=-8.492\ \mathrm{Pa}}
+\Delta p_s=p_{s,out}-p_{s,in}=-8.492\ \mathrm{Pa}
 $$
 
 The same procedure was applied to the total pressure field. The average values obtained are:
@@ -280,7 +280,7 @@ The same procedure was applied to the total pressure field. The average values o
 The total pressure variation is:
 
 $$
-\Delta p_0=p_{0,out}-p_{0,in}=-9.927\ \mathrm{Pa}}
+\Delta p_0=p_{0,out}-p_{0,in}=-9.927\ \mathrm{Pa}
 $$
 
 This corresponds to a total pressure decrease of approximately $2.86\%$ relative to the inlet value. This decrease is consistent with the presence of aerodynamic losses in a stationary cascade.
