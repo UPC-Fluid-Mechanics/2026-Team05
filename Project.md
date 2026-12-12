@@ -409,7 +409,8 @@ $$
 C_D=\frac{D}{\frac{1}{2}\rho W_m^2lb}=0.02534
 $$
 
-The negative sign of the lift coefficient follows the force and axis convention used in the C3 implementation. It must therefore be interpreted according to this convention rather than directly as an indication of an incorrect simulation.
+The negative sign of the lift coefficient indicates that the resulting lift force is oriented opposite to the positive lift direction defined by the adopted reference frame.
+The reference implementation indicates that the axial force component is typically negative for a cascade configuration. However, the present simulation gives a positive axial force. This difference requires further verification of the force orientation and sign convention used in SimScale.
 
 #### 4. Diffusion factor
 
