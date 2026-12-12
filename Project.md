@@ -366,20 +366,6 @@ $$
 F_y=-0.0003742\ \mathrm{N}
 $$
 
-The mean relative inlet flow angle is calculated from the inlet velocity components:
-
-$$
-\beta_1=\arctan\left(\frac{U_{y1}}{c_x}\right)
-$$
-
-with:
-
-$$
-c_x=7.62\ \mathrm{m/s},
-\qquad
-U_{y1}=22.53\ \mathrm{m/s}
-$$
-
 The mean flow angle is defined according to the Lewis cascade methodology used in the course:
 
 $$
