@@ -487,6 +487,48 @@ The first post-processing stage provides the following results:
 
 The first simulation shows a relatively low diffusion factor and an acceptable average near-wall resolution. However, the outlet flow angle indicates that the flow deviation is much smaller than predicted by the preliminary mean-line analysis.
 
+#### 7. Mechanical efficiency
+
+The mechanical efficiency of the 2D cascade was estimated following the methodology presented in the C3 course notebook.
+
+The volumetric flow rate was calculated using the axial velocity, blade span and blade pitch:
+
+$$
+Q = c_x \, b \, s
+$$
+
+The hydraulic power was then obtained from the mean static pressure at the inlet:
+
+$$
+P_H = P_{\text{inlet}} \, Q
+$$
+
+where $P_{\text{inlet}} = 8.46\ \text{Pa}$ corresponds to the area-averaged static pressure on the inlet boundary.
+
+The mechanical power was calculated using the mean blade peripheral velocity and the tangential force:
+
+$$
+P_m = U_m \, F_y
+$$
+
+Finally, the mechanical efficiency was defined as:
+
+$$
+\eta = \frac{P_H}{P_m}
+$$
+
+Using the operating conditions of the cascade, the volumetric flow rate and hydraulic power were obtained:
+
+$$
+Q = 0.03436\ \text{m}^3/\text{s}
+$$
+
+$$
+P_H = 0.291\ \text{W}
+$$
+
+However, the calculated tangential force was negative, resulting in a negative mechanical power with the current force convention. Consequently, the efficiency cannot yet be interpreted as a physical efficiency. The force direction and sign convention must be checked before reporting a final efficiency value.
+
 ### 3.3 3D Fan simulation
 
 #### CAD description
