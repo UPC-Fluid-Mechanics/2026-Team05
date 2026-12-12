@@ -494,13 +494,13 @@ The mechanical efficiency of the 2D cascade was estimated following the methodol
 The volumetric flow rate was calculated using the axial velocity, blade span and blade pitch:
 
 $$
-Q = c_x \, b \, s
+Q = c_x \ b \ s
 $$
 
 The hydraulic power was then obtained from the mean static pressure at the inlet:
 
 $$
-P_H = P_{\text{inlet}} \, Q
+P_H = P_{\text{inlet}} \ Q
 $$
 
 where $P_{\text{inlet}} = 8.46\ \text{Pa}$ corresponds to the area-averaged static pressure on the inlet boundary.
@@ -508,7 +508,7 @@ where $P_{\text{inlet}} = 8.46\ \text{Pa}$ corresponds to the area-averaged stat
 The mechanical power was calculated using the mean blade peripheral velocity and the tangential force:
 
 $$
-P_m = U_m \, F_y
+P_m = U_m \ F_y
 $$
 
 Finally, the mechanical efficiency was defined as:
