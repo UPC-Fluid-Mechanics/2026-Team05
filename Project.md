@@ -469,25 +469,7 @@ However, the maximum value reaches approximately $12.07$ near the trailing edge.
 
 Overall, the wall resolution is encouraging, although the local maximum should be considered when interpreting the aerodynamic results. The mesh will be further assessed during the grid convergence study.
 
-#### 6. Summary of the first post-processing results
-
-The first post-processing stage provides the following results:
-
-| Parameter | CFD result |
-|---|---:|
-| Outlet relative angle $\beta_2$ | $71.21^\circ$ |
-| Mean flow angle $\beta_m$ | $71.26^\circ$ |
-| Lift coefficient $C_L$ | $-0.07709$ |
-| Drag coefficient $C_D$ | $0.02534$ |
-| Diffusion factor $DF$ | $0.0141$ |
-| Static pressure variation $\Delta p_s$ | $-8.492\ \mathrm{Pa}$ |
-| Total pressure variation $\Delta p_0$ | $-9.927\ \mathrm{Pa}$ |
-| Average $y^+$ | $1.718$ |
-| Maximum $y^+$ | $12.07$ |
-
-The first simulation shows a relatively low diffusion factor and an acceptable average near-wall resolution. However, the outlet flow angle indicates that the flow deviation is much smaller than predicted by the preliminary mean-line analysis.
-
-#### 7. Mechanical efficiency
+#### 6. Mechanical efficiency
 
 The mechanical efficiency of the 2D cascade was estimated following the methodology presented in the C3 course notebook.
 
@@ -528,6 +510,28 @@ P_H = 0.291\ \text{W}
 $$
 
 However, the calculated tangential force was negative, resulting in a negative mechanical power with the current force convention. Consequently, the efficiency cannot yet be interpreted as a physical efficiency. The force direction and sign convention must be checked before reporting a final efficiency value.
+
+
+### 7. Preliminary Design and CFD Assessment
+
+The preliminary mean-line analysis provided the initial aerodynamic parameters required to design the 2D blade cascade. However, the first CFD results reveal significant differences between the theoretical predictions and the numerical results.
+
+| Parameter | Theoretical value | CFD result |
+|---|---:|---:|
+| Outlet flow angle \(\beta_2\) | 67.97° | 71.21° |
+| Lift coefficient \(C_L\) | Target: 1.0 | -0.077 |
+| Drag coefficient $C_D$ | Target: 0.020| $0.02534$ |
+| Diffusion factor \(DF\) | Target: 0.40 | 0.014 |
+| Static pressure variation $\Delta p_s$ | -  | $-8.492\ \mathrm{Pa}$ |
+| Total pressure variation $\Delta p_0$ | - | $-9.927\ \mathrm{Pa}$ |
+| Average $y^+$ | Target: 1.0 | $1.718$ |
+| Maximum $y^+$ | - | $12.07$ |
+
+The numerical results indicate that the cascade produces significantly less flow turning than expected. The very low lift coefficient and diffusion factor also suggest that the aerodynamic behaviour of the simulated cascade does not yet match the preliminary design.
+
+These discrepancies may be related to the blade geometry, its orientation or the inlet boundary conditions. Further checks are therefore required to ensure consistency between the theoretical design and the numerical model.
+
+The current results should be considered preliminary. The geometry and simulation setup will be reviewed before proceeding to the radial design and the final 3D rotor geometry.
 
 ### 3.3 3D Fan simulation
 
