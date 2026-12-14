@@ -154,6 +154,18 @@ The material is chsoen according to the technical information provided by [DOMO 
 | Deviation angle $\delta$ | 6.5217 deg |
 | Stagger angle $\xi$ | 72.9058 deg |
 
+| Quantity | Preliminary result |
+|----------|-------------------|
+| Diffusion factor $DF$ | 0.40 |
+| Drag coefficient $C_D$ | 0.02 |
+| Pitch chord ratio $s/l$ | 3.1352  |
+| Pitch $s$ | 112.6261 mm |
+| Minimum chord $l_{min}$ | 34.5560 mm |
+| Chord for CL=1 | 35.9235 mm |
+| Camber angle  $\theta$ |  9.5156 deg |
+| Deviation angle $\delta$ | 6.1656 deg |
+| Stagger angle $\xi$ | 72.7278 deg |
+
 The mean line analysis is performed to obtain a preliminary aerodynamic design of the axial fan. 
 The blade geometry is characterised using aerodynamic parameters such as the diffusion factor, drag coefficient and pitch-to-chord ratio.
 The diffusion factor provides an indication of the aerodynamic loading and the risk of flow separation on the blade suction side and the pitch-to-chord ratio describes the spacing between adjacent blades relative to their chord length.
