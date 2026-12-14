@@ -512,7 +512,7 @@ $$
 However, the calculated tangential force was negative, resulting in a negative mechanical power with the current force convention. Consequently, the efficiency cannot yet be interpreted as a physical efficiency. The force direction and sign convention must be checked before reporting a final efficiency value.
 
 
-### 7. Preliminary Design and CFD Assessment
+### 3.3 Preliminary Design and CFD Assessment
 
 The preliminary mean-line analysis provided the initial aerodynamic parameters required to design the 2D blade cascade. However, the first CFD results reveal significant differences between the theoretical predictions and the numerical results.
 
@@ -533,7 +533,7 @@ These discrepancies may be related to the blade geometry, its orientation or the
 
 The current results should be considered preliminary. The geometry and simulation setup will be reviewed before proceeding to the radial design and the final 3D rotor geometry.
 
-### 3.3 3D Fan simulation
+### 3.4 3D Fan simulation
 
 #### CAD description
 
