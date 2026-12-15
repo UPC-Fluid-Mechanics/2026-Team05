@@ -164,8 +164,9 @@ These results represent a preliminary design and will be refined through the CFD
 ### 3.1 Preliminary airfoil study
 
 ![airfoil.png](images/airfoil.png)
-
-A preliminary 2D airfoil model was considered as a first step in the CFD study. The selected blade profile is a NACA 65(1)-212 airfoil at the mean radius of the fan. Its chord has been rescaled to 35.92 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
+A preliminary 2D airfoil model was considered as a first step in the CFD study.
+A NACA 65 airfoil was selected for the blade geometry using the Python generation code provided. Unlike the initial NACA 65(1)-212 profile, this approach allows the mean camber to be directly adapted to the aerodynamic parameters obtained from the mean line analysis.
+Therefore, the generated blade profile, at the mean radius of the fan, is a NACA 65-C044-12 airfoil. Its chord has been rescaled to 44.3337 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
 This preliminary model provides a simplified geometry for mesh refinement. However, an isolated airfoil does not account for the aerodynamic interactions between adjacent blades.
 For this reason, the main aerodynamic investigation is carried out using a 2D blade cascade, which better represents the flow through the fan rotor.
 
@@ -359,11 +360,11 @@ Following the C3 methodology, the mean forces were calculated using the last 200
 The resulting average force components are:
 
 $$
-F_x=0.03936\ \mathrm{N}
+F_x=-0.102209\ \mathrm{N}
 $$
 
 $$
-F_y=-0.0003742\ \mathrm{N}
+F_y=0.051145\ \mathrm{N}
 $$
 
 The mean flow angle is defined according to the Lewis cascade methodology used in the course:
@@ -382,11 +383,11 @@ $$
 Using the CFD outlet angle, the calculated values are:
 
 $$
-\beta_m\approx71.26^\circ
+\beta_m\approx70.88^\circ
 $$
 
 $$
-W_m\approx23.72\ \mathrm{m/s}
+W_m\approx23.266\ \mathrm{m/s}
 $$
 
 The forces are then projected onto the mean flow direction to obtain the lift and drag forces:
@@ -402,15 +403,14 @@ $$
 The aerodynamic coefficients are calculated using the mean relative dynamic pressure and the reference area $S=lb$:
 
 $$
-C_L=\frac{L}{\frac{1}{2}\rho W_m^2lb}=-0.07709
+C_L=\frac{L}{\frac{1}{2}\rho W_m^2lb}=0.19676
 $$
 
 $$
-C_D=\frac{D}{\frac{1}{2}\rho W_m^2lb}=0.02534
+C_D=\frac{D}{\frac{1}{2}\rho W_m^2lb}=0.02578
 $$
 
-The negative sign of the lift coefficient indicates that the resulting lift force is oriented opposite to the positive lift direction defined by the adopted reference frame.
-The reference implementation indicates that the axial force component is typically negative for a cascade configuration. However, the present simulation gives a positive axial force. This difference requires further verification of the force orientation and sign convention used in SimScale.
+
 
 #### 4. Diffusion factor
 
@@ -440,7 +440,7 @@ $$
 Using the inlet and CFD outlet angles, the calculated diffusion factor is:
 
 $$
-\boxed{DF=0.0141}
+\boxed{DF=0.10198}
 $$
 
 This value is significantly lower than $0.5$. According to the interpretation provided in the C3 course, this indicates a low level of diffusion and a comfortable operating region, far from the usual diffusion-related stall limit.
@@ -459,13 +459,13 @@ The statistics obtained are:
 
 | Quantity | Value |
 |---|---:|
-| Minimum $y^+$ | 0.244 |
-| Average $y^+$ | 1.718 |
-| Maximum $y^+$ | 12.07 |
+| Minimum $y^+$ | 0.2404 |
+| Average $y^+$ | 1.694 |
+| Maximum $y^+$ | 18.79|
 
 The average value is close to the target of $y^+\approx1$, which is appropriate for a wall-resolved SST $k-\omega$ approach.
 
-However, the maximum value reaches approximately $12.07$ near the trailing edge. This indicates that the near-wall resolution is locally less satisfactory in this region, which may be related to the difficulty of generating a suitable mesh around the trailing edge.
+However, the maximum value reaches approximately $18.79$ near the trailing edge. This indicates that the near-wall resolution is locally less satisfactory in this region, which may be related to the difficulty of generating a suitable mesh around the trailing edge.
 
 Overall, the wall resolution is encouraging, although the local maximum should be considered when interpreting the aerodynamic results. The mesh will be further assessed during the grid convergence study.
 
@@ -482,34 +482,24 @@ $$
 The hydraulic power was then obtained from the mean static pressure at the inlet:
 
 $$
-P_H = P_{\text{inlet}} \ Q
+P_H = P_{\text{inlet}} \ Q = 0.81599
 $$
 
-where $P_{\text{inlet}} = 8.46\ \text{Pa}$ corresponds to the area-averaged static pressure on the inlet boundary.
+where $P_{\text{inlet}} = 23.77\ \text{Pa}$ corresponds to the area-averaged static pressure on the inlet boundary.
 
 The mechanical power was calculated using the mean blade peripheral velocity and the tangential force:
 
 $$
-P_m = U_m \ F_y
+P_m = U_m \ F_y = 1.15229 W
 $$
 
 Finally, the mechanical efficiency was defined as:
 
 $$
-\eta = \frac{P_H}{P_m}
+\eta = \frac{P_H}{P_m} = 70.81 %
 $$
 
-Using the operating conditions of the cascade, the volumetric flow rate and hydraulic power were obtained:
-
-$$
-Q = 0.03436\ \text{m}^3/\text{s}
-$$
-
-$$
-P_H = 0.291\ \text{W}
-$$
-
-However, the calculated tangential force was negative, resulting in a negative mechanical power with the current force convention. Consequently, the efficiency cannot yet be interpreted as a physical efficiency. The force direction and sign convention must be checked before reporting a final efficiency value.
+The efficiency of 70.81% is still preliminary. It uses static pressure difference in absolute value whereas the measured static pressure decreases through the cascade.
 
 
 ### 3.3 Preliminary Design and CFD Assessment
@@ -518,16 +508,16 @@ The preliminary mean-line analysis provided the initial aerodynamic parameters r
 
 | Parameter | Theoretical value | CFD result |
 |---|---:|---:|
-| Outlet flow angle \(\beta_2\) | 67.97° | 71.21° |
-| Lift coefficient \(C_L\) | Target: 1.0 | -0.077 |
-| Drag coefficient $C_D$ | Target: 0.020| $0.02534$ |
-| Diffusion factor \(DF\) | Target: 0.40 | 0.014 |
-| Static pressure variation $\Delta p_s$ | -  | $-8.492\ \mathrm{Pa}$ |
-| Total pressure variation $\Delta p_0$ | - | $-9.927\ \mathrm{Pa}$ |
-| Average $y^+$ | Target: 1.0 | $1.718$ |
-| Maximum $y^+$ | - | $12.07$ |
+| Outlet flow angle $\beta_2$ | 67.97° | 70.43° |
+| Lift coefficient $C_L$ | Target: 0.80 | 0.197 |
+| Drag coefficient $C_D$ | Target: 0.020| $0.02578$ |
+| Diffusion factor $DF$ | Target: 0.40 | 0.10198 |
+| Static pressure variation $\Delta p_s$ | -  | $-23.77\ \mathrm{Pa}$ |
+| Total pressure variation $\Delta p_0$ | - | $-8.70\ \mathrm{Pa}$ |
+| Average $y^+$ | Target: 1.0 | $1.694$ |
+| Maximum $y^+$ | - | $18.79$ |
 
-The numerical results indicate that the cascade produces significantly less flow turning than expected. The very low lift coefficient and diffusion factor also suggest that the aerodynamic behaviour of the simulated cascade does not yet match the preliminary design.
+The numerical results indicate that the cascade produces less flow turning than expected. The very low lift coefficient and diffusion factor also suggest that the aerodynamic behaviour of the simulated cascade does not yet match the preliminary design.
 
 These discrepancies may be related to the blade geometry, its orientation or the inlet boundary conditions. Further checks are therefore required to ensure consistency between the theoretical design and the numerical model.
 
