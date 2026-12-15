@@ -175,15 +175,15 @@ For this reason, the main aerodynamic investigation is carried out using a 2D bl
 
 A Hex-dominant parametric mesh is used in SimScale and the resolution of the bounding box is 100x10x1. 
 The background mesh domain is defined as : 
-- In the upstream direction : 5 times the chord (0.18 m)
-- In the downstream direction : 15 times the chord (0.54 m)
+- In the upstream direction : 5 times the chord (0.22 m)
+- In the downstream direction : 15 times the chord (0.67 m)
 - In the top and bottom directions : from -s/2 to s/2 (56.3 mm)
 - In the z direction : airfoil dimension (0.04m)
 
 Three refinement strategies were used to improve the mesh resolution around the airfoil and in the wake region :
 - Wake region refinement (Level 2): A refinement box was defined downstream of the airfoil to capture the wake development, velocity gradients and flow separation.
 - Surface refinement (Level 4): The airfoil surface was locally refined to improve the representation of its geometry, particularly around the leading and trailing edges.
-- Boundary layer refinement: Inflation layers were added along the airfoil surface to capture boundary layer effects. The mesh was configured with 10 layers, an expansion ratio of 1.2 and a thickness parameter of 0.3.
+- Boundary layer refinement: Inflation layers were added along the airfoil surface to capture boundary layer effects. The mesh was configured with 10 layers, an expansion ratio of 1.2 and a thickness parameter of 0.2.
 
 ![mesh.png](images/mesh.png)
 ![meshzoom.png](images/meshzoom.png)
@@ -212,7 +212,7 @@ where $\tau_w$ is the wall shear stress and $\rho$ is the air density.
 For the present study, the Reynolds number based on the blade chord and the inlet relative velocity is:
 
 $$
-Re_l=\frac{\rho W_1 l}{\mu}\approx 5.67\times10^4
+Re_l=\frac{\rho W_1 l}{\mu}\approx 6.99\times10^4
 $$
 
 The first-layer height was selected to target a $y^+$ value close to 1, which is suitable for a wall-resolved SST $k-\omega$ turbulence model.
@@ -220,7 +220,7 @@ The first-layer height was selected to target a $y^+$ value close to 1, which is
 The theoretical first-cell-centre distance can be estimated from:
 
 $$
-y_1=\frac{y^+\nu}{u_\tau} \approx 0.011 mm
+y_1=\frac{y^+\nu}{u_\tau} \approx 0.0115 mm
 $$
 
 The actual $y^+$ will be checked from the CFD results, since the wall shear stress varies along the blade surface. 
@@ -263,27 +263,27 @@ The static pressure field shows different pressure levels on the two sides of th
 
 To quantify the pressure variation across the cascade, two cutting planes were positioned upstream and downstream of the airfoil. The average pressure values were extracted using the Statistics tool in SimScale.
 The measured average static pressures are:
-- Inlet: $p_{s,in}=8.421\ \mathrm{Pa}$
-- Outlet: $p_{s,out}=-0.0708\ \mathrm{Pa}$
+- Inlet: $p_{s,in}=-23.77\ \mathrm{Pa}$
+- Outlet: $p_{s,out}=0\ \mathrm{Pa}$
 
 The static pressure variation is therefore:
 
 $$
-\Delta p_s=p_{s,out}-p_{s,in}=-8.492\ \mathrm{Pa}
+\Delta p_s=p_{s,out}-p_{s,in}=-23.77\ \mathrm{Pa}
 $$
 
 The same procedure was applied to the total pressure field. The average values obtained are:
 
-- Inlet: $p_{0,in}=346.869\ \mathrm{Pa}$
-- Outlet: $p_{0,out}=336.943\ \mathrm{Pa}$
+- Inlet: $p_{0,in}=317.34\ \mathrm{Pa}$
+- Outlet: $p_{0,out}=308.64\ \mathrm{Pa}$
 
 The total pressure variation is:
 
 $$
-\Delta p_0=p_{0,out}-p_{0,in}=-9.927\ \mathrm{Pa}
+\Delta p_0=p_{0,out}-p_{0,in}=-8.70\ \mathrm{Pa}
 $$
 
-This corresponds to a total pressure decrease of approximately $2.86\%$ relative to the inlet value. This decrease is consistent with the presence of aerodynamic losses in a stationary cascade.
+This corresponds to a total pressure decrease. This decrease is consistent with the presence of aerodynamic losses in a stationary cascade.
 
 #### 2. Outlet flow angle
 
@@ -310,11 +310,11 @@ The integrals were evaluated numerically using the trapezoidal rule.
 The resulting velocity components are:
 
 $$
-\overline{W}_{2x}=7.6525\ \mathrm{m/s}
+\overline{W}_{2x}=7.6084\ \mathrm{m/s}
 $$
 
 $$
-\overline{W}_{2y}=22.4919\ \mathrm{m/s}
+\overline{W}_{2y}=22.4047\ \mathrm{m/s}
 $$
 
 The outlet relative flow angle is then obtained from:
