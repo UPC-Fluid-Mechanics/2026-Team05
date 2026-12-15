@@ -329,7 +329,7 @@ $$
 Therefore:
 
 $$
-\boxed{\beta_{2,\mathrm{CFD}}=71.21^\circ}
+\boxed{\beta_{2,\mathrm{CFD}}=70.43^\circ}
 $$
 
 The theoretical inlet and outlet angles obtained from the preliminary mean-line analysis are:
@@ -345,7 +345,7 @@ The CFD outlet angle is close to the inlet angle, resulting in a flow deviation 
 $$
 \Delta\beta_{\mathrm{CFD}}
 =\beta_1-\beta_{2,\mathrm{CFD}}
-\approx 0.11^\circ
+\approx 0.84^\circ
 $$
 
 This is significantly smaller than the deviation predicted by the preliminary mean-line analysis. The difference suggests that the cascade produces less flow turning than initially expected. This point will be investigated further during the critical analysis of the design.
