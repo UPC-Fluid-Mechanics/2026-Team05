@@ -161,7 +161,7 @@ The material is chsoen according to the technical information provided by [DOMO 
 | Pitch chord ratio $s/l$ | 2.5404  |
 | Pitch $s$ | 112.6261 mm |
 | Minimum chord $l_{min}$ | 34.5560 mm |
-| Chord for CL=0.8 | 44.3437 mm |
+| Chord for CL=0.8 | 44.3337 mm |
 | Camber angle  $\theta$ |  8.0386 deg |
 | Deviation angle $\delta$ | 4.6886 deg |
 | Stagger angle $\xi$ | 71.9893 deg |
@@ -177,7 +177,7 @@ These results represent a preliminary design and will be refined through the CFD
 
 ![airfoil.png](images/airfoil.png)
 
-A preliminary 2D airfoil model was considered as a first step in the CFD study. The selected blade profile is a NACA 66(1)-212 airfoil at the mean radius of the fan. Its chord has been rescaled to 35.92 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
+A preliminary 2D airfoil model was considered as a first step in the CFD study. The selected blade profile is a NACA 65(1)-212 airfoil at the mean radius of the fan. Its chord has been rescaled to 35.92 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
 This preliminary model provides a simplified geometry for mesh refinement. However, an isolated airfoil does not account for the aerodynamic interactions between adjacent blades.
 For this reason, the main aerodynamic investigation is carried out using a 2D blade cascade, which better represents the flow through the fan rotor.
 
