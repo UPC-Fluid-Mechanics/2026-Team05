@@ -164,6 +164,7 @@ These results represent a preliminary design and will be refined through the CFD
 ### 3.1 Preliminary airfoil study
 
 ![airfoil.png](images/airfoil.png)
+
 A preliminary 2D airfoil model was considered as a first step in the CFD study.
 A NACA 65 airfoil was selected for the blade geometry using the Python generation code provided. Unlike the initial NACA 65(1)-212 profile, this approach allows the mean camber to be directly adapted to the aerodynamic parameters obtained from the mean line analysis.
 Therefore, the generated blade profile, at the mean radius of the fan, is a NACA 65-C044-12 airfoil. Its chord has been rescaled to 44.3337 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
