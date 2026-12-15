@@ -512,7 +512,7 @@ The preliminary mean-line analysis provided the initial aerodynamic parameters r
 | Outlet flow angle $\beta_2$ | 67.97° | 70.43° |
 | Lift coefficient $C_L$ | Target: 0.80 | 0.197 |
 | Drag coefficient $C_D$ | Target: 0.020| $0.02578$ |
-| Diffusion factor $DF$ | Target: 0.40 | 0.10198 |
+| Diffusion factor $DF$ | Target: 0.3440 | 0.10198 |
 | Static pressure variation $\Delta p_s$ | -  | $-23.77\ \mathrm{Pa}$ |
 | Total pressure variation $\Delta p_0$ | - | $-8.70\ \mathrm{Pa}$ |
 | Average $y^+$ | Target: 1.0 | $1.694$ |
