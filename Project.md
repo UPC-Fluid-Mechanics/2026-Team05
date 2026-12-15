@@ -144,18 +144,6 @@ The material is chsoen according to the technical information provided by [DOMO 
 
 | Quantity | Preliminary result |
 |----------|-------------------|
-| Diffusion factor $DF$ | 0.40 |
-| Drag coefficient $C_D$ | 0.02 |
-| Pitch chord ratio $s/l$ | 3.1352  |
-| Pitch $s$ | 112.6261 mm |
-| Minimum chord $l_{min}$ | 34.5560 mm |
-| Chord for CL=1 | 35.9235 mm |
-| Camber angle  $\theta$ |  9.5156 deg |
-| Deviation angle $\delta$ | 6.1656 deg |
-| Stagger angle $\xi$ | 72.7278 deg |
-
-| Quantity | Preliminary result |
-|----------|-------------------|
 | Diffusion factor $DF$ | 0.3440 |
 | Drag coefficient $C_D$ | 0.02 |
 | Pitch chord ratio $s/l$ | 2.5404  |
