@@ -158,6 +158,7 @@ In the initial design phase, the complex 3D unsteady flow through the axial car 
   and the minimum chord $l = t / (t/l)$.
   
 - **Lift Coefficient ($C_L$)**: Ideal lift ($C_D = 0$) is $C_{L,\text{id}} = 2\,\frac{t}{l}\,\cos\beta_\infty(\tan\beta_1 - \tan\beta_2)$, and viscous-corrected lift ($C_D \approx 0.02$) is $C_L = C_{L,\text{id}} - C_D\tan\beta_\infty$, aiming around $C_L \approx 1.0$.
+
 - **Howell's Correlation & Blade Angles**: With zero incidence ($i = 0 \Rightarrow \beta'_1 = \beta_1$), deflection $\varepsilon = \beta_1 - \beta_2$, circular camber line ($a/l = 0.5$), and $n = 0.5$ for a fan cascade:
   $$m = 0.23\left(\frac{2a}{l}\right)^2 + \frac{\beta_2}{500}, \qquad \theta = \frac{\varepsilon}{1 - m(t/l)^n}, \qquad \delta = m\theta(t/l)^n$$
   With sign-corrected outlet blade angle $\beta'_2 = \beta_2 - \delta$ and stagger angle $\xi = \frac{1}{2}(\beta'_1 + \beta'_2)$.
@@ -185,9 +186,11 @@ For $\beta_1 = 71.32^\circ$, $\beta_2 = 67.97^\circ$, $r_m = 0.1434\ \text{m}$, 
 ### Critical Assessment & Limitations
 
 - **Choice of $DF_{\text{obj}} = 0.4$ over $0.5$**: Setting $DF_{\text{obj}} = 0.5$ pushes $C_L$ up to **$1.474$** (well above the recommended $C_L \approx 1.0$ threshold, risking high aerodynamic loading and stall) and gives a very thin chord ($24.78\ \text{mm}$) with an even higher $t/l \approx 4.55$. Lowering the target to **$DF_{\text{obj}} = 0.4$** brings $C_L$ right near **$1.042$** and provides a more realistic minimum chord of **$34.56\ \text{mm}$** for a compact car radiator fan.
+  
 - **Design Trade-Offs**: Lowering $DF_{\text{obj}}$ reduces $t/l$ (increases solidity $\sigma$) and lowers separation risk, but increases required blade chord/area, wetted-surface friction losses, mass, and packaging constraints. Conversely, raising $DF_{\text{obj}}$ reduces chord size at the cost of higher loading and stall risk.
 - **Sign Correction on Outlet Angle**: The outlet blade angle formula was corrected to $\beta'_2 = \beta_2 - \delta$ (yielding $\beta'_2 = 61.45^\circ$ and $\xi = 66.38^\circ$ for $DF_{\text{obj}} = 0.4$) so the blade curvature aligns physically with the flow deflection ($\beta_1 > \beta_2$).
-- **Howell's Correlation Limitation ($t/l \approx 3.26$–$4.55 > 1.5$)**: Howell's correlation was empirically fitted for pitch-to-chord ratios roughly in the **$0.5\text{–}1.5$** range. At **$t/l \approx 3.26$** (and even more at $4.55$), the cascade operates well outside its calibrated range with low solidity and widely spaced blades; therefore, the estimated deviation angle ($\delta$) and derived angles ($\theta$, $\beta'_2$, $\xi$) are **very uncertain** and should be cross-checked with isolated-airfoil theory or CFD.
+  
+- **Howell's Correlation Limitation ($t/l \approx 3.26 > 1.5$)**: Howell's correlation was empirically fitted for pitch-to-chord ratios roughly in the **$0.5\text{–}1.5$** range. At **$t/l \approx 3.26$** (and even more at $4.55$), the cascade operates well outside its calibrated range with low solidity and widely spaced blades; therefore, the estimated deviation angle ($\delta$) and derived angles ($\theta$, $\beta'_2$, $\xi$) are **very uncertain** and should be cross-checked with isolated-airfoil theory or CFD.
 
 
 
