@@ -142,84 +142,48 @@ The material is chsoen according to the technical information provided by [DOMO 
 
 ### 2.4 Mean line analysis
 
-| Quantity | Preliminary result |
-|----------|-------------------|
-| Diffusion factor $DF$ | 0.3440 |
-| Drag coefficient $C_D$ | 0.02 |
-| Pitch chord ratio $s/l$ | 2.5404  |
-| Pitch $s$ | 112.6261 mm |
-| Minimum chord $l_{min}$ | 34.5560 mm |
-| Chord for CL=0.8 | 44.3337 mm |
-| Camber angle  $\theta$ |  8.0386 deg |
-| Deviation angle $\delta$ | 4.6886 deg |
-| Stagger angle $\xi$ | 71.9893 deg |
 
-The mean line analysis is performed to obtain a preliminary aerodynamic design of the axial fan. 
-The blade geometry is characterised using aerodynamic parameters such as the diffusion factor, drag coefficient and pitch-to-chord ratio.
-The diffusion factor provides an indication of the aerodynamic loading and the risk of flow separation on the blade suction side and the pitch-to-chord ratio describes the spacing between adjacent blades relative to their chord length.
-These results represent a preliminary design and will be refined through the CFD analysis.
+### Theoretical Background & Methodology
 
+In the initial design phase, the complex 3D unsteady flow through the axial car radiator fan rotor is simplified via a cylindrical cut at the **mean radius** ($r_m = 0.1434\ \text{m}$, $Z = 8$ blades) unwrapped into a **2D cascade** of airfoils spaced by pitch $t$ (denoted $s$ in Dixon), using relative flow angles ($\beta_1 = 71.32^\circ$, $\beta_2 = 67.97^\circ$) and velocities:
 
-
-### Theoretical Background & Key Equations
-
-In the initial design phase, the complex 3D unsteady flow through the axial fan rotor is simplified by taking a cylindrical cut at the **mean radius** ($r_m = 0.1434\ \text{m}$) and unwrapping it into a **2D cascade** of identical airfoils spaced by the pitch $t$ (denoted $s$ in Dixon). All angles ($\beta_1, \beta_2$) and velocities are expressed in the **relative frame** of the rotor.
-
-#### 1. Drag & Total Pressure Loss
-In a viscous flow, friction and wakes produce a total pressure loss $\Delta p_0 = p_{01} - p_{02}$. Applying momentum conservation across a blade passage of pitch $t$, the profile drag force per unit span is:
-$$D = t\,\Delta p_0 \cos\beta_\infty$$
-where the **mean flow angle** $\beta_\infty$ (assuming constant axial velocity) is:
-$$\tan\beta_\infty = \frac{1}{2}\left(\tan\beta_1 + \tan\beta_2\right)$$
-
-#### 2. Diffusion Factor & Pitch-to-Chord Ratio (Lieblein, 1959)
-To prevent boundary-layer separation (stall) on the suction side of the blade, the deceleration of the relative flow must be limited. Lieblein's **Diffusion Factor ($DF$)** combines overall velocity deceleration and blade turning load:
-$$DF = \left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right) + \frac{1}{2}\frac{t}{l}\cos\beta_1\left(\tan\beta_1 - \tan\beta_2\right)$$
-To maintain comfortable operation without excessive losses or noise, $DF$ should stay below $\approx 0.6$ (here targeted at $DF_{\text{obj}} = 0.5$). Rearranging this equation gives the maximum **pitch-to-chord ratio** $t/l$, the **solidity** $\sigma = l/t$, the **pitch** $t$, and the **minimum chord length** $l$:
-$$\frac{t}{l} = \frac{DF - \left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right)}{\frac{1}{2}\cos\beta_1\left(\tan\beta_1 - \tan\beta_2\right)}, \qquad t = \frac{2\pi r_m}{Z}, \qquad l = \frac{t}{t/l}$$
-
-#### 3. Lift Coefficient ($C_L$)
-The aerodynamic force required to deflect the flow from $\beta_1$ to $\beta_2$ corresponds to an ideal lift coefficient ($C_D = 0$):
-$$C_{L,\text{id}} = 2\,\frac{t}{l}\,\cos\beta_\infty\left(\tan\beta_1 - \tan\beta_2\right)$$
-Accounting for profile drag ($C_D \approx 0.02$), the actual lift coefficient becomes:
-$$C_L = C_{L,\text{id}} - C_D \tan\beta_\infty$$
-To avoid excessive aerodynamic loading on the airfoil, $C_L$ should ideally remain near or below $1.0$.
-
-#### 4. Blade Geometry & Howell's Correlation
-Because the flow does not perfectly follow the trailing edge of the blade, there is a **deviation angle** $\delta = \beta_2 - \beta'_2$. With flow deflection $\varepsilon = \beta_1 - \beta_2$, incidence $i = \beta_1 - \beta'_1$ (assumed $i \approx 0 \Rightarrow \beta'_1 = \beta_1$), and camber $\theta = \beta'_1 - \beta'_2$, geometry yields $\varepsilon = \theta - \delta$.
-
-Using **Howell's empirical rule** ($n = 0.5$ for a fan rotor cascade, $a/l = 0.5$ for a circular camber line):
-$$\delta = m\,\theta\left(\frac{t}{l}\right)^n, \qquad m = 0.23\left(\frac{2a}{l}\right)^2 + \frac{\beta_2}{500}$$
-Substituting $\delta$ into $\varepsilon = \theta - \delta$ gives the required **camber angle** $\theta$ and the **stagger angle** $\xi$:
-$$\theta = \frac{\varepsilon}{1 - m\left(\frac{t}{l}\right)^n}, \qquad \beta'_2 = \beta_2 - \delta, \qquad \xi = \frac{1}{2}\left(\beta'_1 + \beta'_2\right)$$
+- **Drag & Total Pressure Loss**: Friction and wakes generate a total pressure loss $\Delta p_0 = p_{01} - p_{02}$, linked to profile drag per unit span by $D = t\,\Delta p_0 \cos\beta_\infty$, with $\tan\beta_\infty = \frac{1}{2}(\tan\beta_1 + \tan\beta_2)$.
+- **Diffusion Factor & Cascade Geometry (Lieblein, 1959)**: To limit suction-side deceleration and avoid boundary-layer separation (stall), the diffusion factor is constrained:
+  $$DF = \left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right) + \frac{1}{2}\frac{t}{l}\cos\beta_1\left(\tan\beta_1 - \tan\beta_2\right)$$
+  From a target $DF_{\text{obj}}$, we derive the maximum pitch-to-chord ratio $t/l$, solidity $\sigma = 1/(t/l)$, pitch $t = 2\pi r_m / Z$, and minimum chord $l = t / (t/l)$.
+- **Lift Coefficient ($C_L$)**: Ideal lift ($C_D = 0$) is $C_{L,\text{id}} = 2\,\frac{t}{l}\,\cos\beta_\infty(\tan\beta_1 - \tan\beta_2)$, and viscous-corrected lift ($C_D \approx 0.02$) is $C_L = C_{L,\text{id}} - C_D\tan\beta_\infty$, aiming around $C_L \approx 1.0$.
+- **Howell's Correlation & Blade Angles**: With zero incidence ($i = 0 \Rightarrow \beta'_1 = \beta_1$), deflection $\varepsilon = \beta_1 - \beta_2$, circular camber line ($a/l = 0.5$), and $n = 0.5$ for a fan cascade:
+  $$m = 0.23\left(\frac{2a}{l}\right)^2 + \frac{\beta_2}{500}, \qquad \theta = \frac{\varepsilon}{1 - m(t/l)^n}, \qquad \delta = m\theta(t/l)^n$$
+  With sign-corrected outlet blade angle $\beta'_2 = \beta_2 - \delta$ and stagger angle $\xi = \frac{1}{2}(\beta'_1 + \beta'_2)$.
 
 ---
 
-### Project Results Summary ($r_m = 0.1434\ \text{m}$, $Z = 8$, $\beta_1 = 71.32^\circ$, $\beta_2 = 67.97^\circ$, $C_D = 0.02$)
+### Comparison of Two Approaches ($DF_{\text{obj}} = 0.4$ vs. $DF_{\text{obj}} = 0.5$)
 
-| Parameter | Symbol | Value |
-| :--- | :---: | :---: |
-| Mean flow angle | $\beta_\infty$ | $69.78^\circ$ |
-| Pitch-to-chord ratio | $t/l$ | $3.259$ |
-| Solidity | $\sigma$ | $0.307$ |
-| Blade pitch | $t$ | $112.63\ \text{mm}$ |
-| Minimum chord length | $l$ | $34.56\ \text{mm}$ |
-| Ideal lift coefficient | $C_{L,\text{id}}$ | $1.096$ |
-| Design lift coefficient | $C_L$ | $1.042$ |
-| Inlet blade angle | $\beta'_1$ | $71.32^\circ$ |
-| Outlet blade angle | $\beta'_2$ | $61.45^\circ$ |
-| Camber angle | $\theta$ | $9.87^\circ$ |
-| Deviation angle | $\delta$ | $6.52^\circ$ |
-| Stagger angle | $\xi$ | $66.38^\circ$ |
+For $\beta_1 = 71.32^\circ$, $\beta_2 = 67.97^\circ$, $r_m = 0.1434\ \text{m}$, $Z = 8$ ($t = 112.63\ \text{mm}$, $\beta_\infty = 69.78^\circ$, $\tan\beta_\infty = 2.7145$), and $C_D = 0.02$:
+
+| Parameter | Symbol | Approach 1: $DF_{\text{obj}} = 0.4$ (Selected) | Approach 2: $DF_{\text{obj}} = 0.5$ |
+| :--- | :---: | :---: | :---: |
+| Pitch-to-chord ratio | $t/l$ | **$3.259$** | $4.545$ |
+| Solidity | $\sigma$ | **$0.307$** | $0.220$ |
+| Minimum chord length | $l_{\min}$ | **$34.56\ \text{mm}$** | $24.78\ \text{mm}$ |
+| Ideal lift coefficient | $C_{L,\text{id}}$ | **$1.096$** | $1.528$ |
+| Design lift coefficient | $C_L$ | **$1.042$** | $1.474$ |
+| Camber angle (Howell) | $\theta$ | **$9.87^\circ$** | $11.55^\circ$ |
+| Deviation angle (Howell) | $\delta$ | **$6.52^\circ$** | $8.20^\circ$ |
+| Outlet blade angle | $\beta'_2$ | **$61.45^\circ$** | $59.77^\circ$ |
+| Stagger angle | $\xi$ | **$66.38^\circ$** | $65.55^\circ$ |
 
 ---
 
 ### Critical Assessment & Limitations
 
-* **Aerodynamic Loading ($C_L = 1.042$)**: The drag-corrected lift coefficient is very close to the target $C_L \approx 1.0$ ($C_{L,\text{id}} = 1.096$, drag reduction $\approx 0.054$), confirming that the blade loading stays near the recommended design limit.
-* **Geometry & Chord Consistency ($l = 34.56\ \text{mm}$, $t = 112.63\ \text{mm}$)**: The resulting minimum chord is physically plausible for a compact axial car radiator fan with $8$ blades at $r_m = 143.4\ \text{mm}$, though structural stiffness and blade thickness must be checked.
-* **Sign Correction on Outlet Angle**: The outlet blade angle calculation was corrected to $\beta'_2 = \beta_2 - \delta = 61.45^\circ$ (giving $\xi = 66.38^\circ$), ensuring physical consistency with the flow deflection ($\beta_1 > \beta_2$).
-* **Diffusion Factor Trade-Off**: Lowering $DF$ reduces $t/l$ (higher solidity $\sigma$) and lowers separation risk, but requires a longer chord or more blades—increasing wetted-area friction losses, weight, and manufacturing cost.
-* **Howell's Correlation Limitation ($t/l \approx 3.26 > 1.5$)**: Howell's correlation was empirically fitted for pitch-to-chord ratios of roughly **$0.5\text{–}1.5$**. At **$t/l \approx 3.26$** (low solidity, widely spaced blades), the cascade is well outside this calibrated range; therefore, the estimated deviation angle ($\delta = 6.52^\circ$) and derived blade angles ($\theta$, $\beta'_2$, $\xi$) are **very uncertain** and should be validated using isolated-airfoil data or CFD.
+- **Choice of $DF_{\text{obj}} = 0.4$ over $0.5$**: Setting $DF_{\text{obj}} = 0.5$ pushes $C_L$ up to **$1.474$** (well above the recommended $C_L \approx 1.0$ threshold, risking high aerodynamic loading and stall) and gives a very thin chord ($24.78\ \text{mm}$) with an even higher $t/l \approx 4.55$. Lowering the target to **$DF_{\text{obj}} = 0.4$** brings $C_L$ right near **$1.042$** and provides a more realistic minimum chord of **$34.56\ \text{mm}$** for a compact car radiator fan.
+- **Design Trade-Offs**: Lowering $DF_{\text{obj}}$ reduces $t/l$ (increases solidity $\sigma$) and lowers separation risk, but increases required blade chord/area, wetted-surface friction losses, mass, and packaging constraints. Conversely, raising $DF_{\text{obj}}$ reduces chord size at the cost of higher loading and stall risk.
+- **Sign Correction on Outlet Angle**: The outlet blade angle formula was corrected to $\beta'_2 = \beta_2 - \delta$ (yielding $\beta'_2 = 61.45^\circ$ and $\xi = 66.38^\circ$ for $DF_{\text{obj}} = 0.4$) so the blade curvature aligns physically with the flow deflection ($\beta_1 > \beta_2$).
+- **Howell's Correlation Limitation ($t/l \approx 3.26$–$4.55 > 1.5$)**: Howell's correlation was empirically fitted for pitch-to-chord ratios roughly in the **$0.5\text{–}1.5$** range. At **$t/l \approx 3.26$** (and even more at $4.55$), the cascade operates well outside its calibrated range with low solidity and widely spaced blades; therefore, the estimated deviation angle ($\delta$) and derived angles ($\theta$, $\beta'_2$, $\xi$) are **very uncertain** and should be cross-checked with isolated-airfoil theory or CFD.
+
+
 
 
 
