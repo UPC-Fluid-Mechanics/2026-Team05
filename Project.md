@@ -147,9 +147,8 @@ The material is chsoen according to the technical information provided by [DOMO 
 
 In the initial design phase, the complex 3D unsteady flow through the axial car radiator fan rotor is simplified via a cylindrical cut at the **mean radius** ($r_m = 0.1434\ \text{m}$, $Z = 8$ blades) unwrapped into a **2D cascade** of airfoils spaced by pitch $t$ (denoted $s$ in Dixon), using relative flow angles ($\beta_1 = 71.32^\circ$, $\beta_2 = 67.97^\circ$) and velocities:
 
-- **Drag & Total Pressure Loss**: Friction and wakes generate a total pressure loss $\Delta p_0 = p_{01} - p_{02}$, linked to profile drag per unit span by $D = t\,\Delta p_0 \cos\beta_\infty$, with $\tan\beta_\infty = \frac{1}{2}(\tan\beta_1 + \tan\beta_2)$.
-- **Diffusion Factor & Cascade Geometry (Lieblein, 1959)**: To limit suction-side deceleration and avoid boundary-layer separation (stall), the diffusion factor is constrained:
-  $$DF = \left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right) + \frac{1}{2}\frac{t}{l}\cos\beta_1\left(\tan\beta_1 - \tan\beta_2\right)$$
+- **Diffusion Factor & Cascade Geometry**: To limit suction-side deceleration and avoid boundary-layer separation (stall), the diffusion factor is constrained:\\
+ $$DF = \left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right) + \frac{1}{2}\frac{t}{l}\cos\beta_1\left(\tan\beta_1 - \tan\beta_2\right)$$
   From a target $DF_{\text{obj}}$, we derive the maximum pitch-to-chord ratio $t/l$, solidity $\sigma = 1/(t/l)$, pitch $t = 2\pi r_m / Z$, and minimum chord $l = t / (t/l)$.
 - **Lift Coefficient ($C_L$)**: Ideal lift ($C_D = 0$) is $C_{L,\text{id}} = 2\,\frac{t}{l}\,\cos\beta_\infty(\tan\beta_1 - \tan\beta_2)$, and viscous-corrected lift ($C_D \approx 0.02$) is $C_L = C_{L,\text{id}} - C_D\tan\beta_\infty$, aiming around $C_L \approx 1.0$.
 - **Howell's Correlation & Blade Angles**: With zero incidence ($i = 0 \Rightarrow \beta'_1 = \beta_1$), deflection $\varepsilon = \beta_1 - \beta_2$, circular camber line ($a/l = 0.5$), and $n = 0.5$ for a fan cascade:
