@@ -313,7 +313,7 @@ The airfoil is generated with a relative thickness of 12% and 201 points and the
 Unlike the initial NACA 65(1)-212 profile, this approach allows the mean camber to be directly adapted to the aerodynamic parameters obtained from the mean line analysis.
 Therefore, the generated blade profile, at the mean radius of the fan, is a NACA 65-C054-12 airfoil. Its chord has been rescaled to 34.56 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
 This preliminary model provides a simplified geometry for mesh refinement. However, an isolated airfoil does not account for the aerodynamic interactions between adjacent blades.
-For this reason, the main aerodynamic investigation is carried out using a 2D blade cascade, which better represents the flow through the fan rotor.
+For this reason, the main aerodynamic investigation is carried out using a 2D blade cascade, which better represents the flow through the fan rotor. So the airfoil is rotated by the stagger angle 66.38degrees around the z-axis.
 
 ### 3.2 2D Cascade simulation
 
