@@ -243,24 +243,18 @@ $$\sigma = \frac{\cos\beta_1(\tan\beta_1 - \tan\beta_2)}{2\,DF - 2\left[1 - \fra
 - **Spanwise loading & net pressure**: Lift is strongly skewed from $C_L = 0.089$ at the hub to $C_L = 1.239$ at the tip (increasing tip stall and noise risk), while viscous losses pull the average net pressure rise down to $93.48\ \text{Pa}$, so reaching $100\ \text{Pa}$ net requires iterating on the target Euler pressure rise (or $B$).
 
 
-### Reference Notebook Comparison & Direct Verification (Free Vortex)
+### Direct Radial Equilibrium Method & Inverse–Direct Verification
 
-#### 1. Theoretical Reference Notebook (D3 — Lewis *RE-DES* Baseline)
-The professor's reference notebook (`D3_RadialEquilibriumDesign.ipynb`) implements the same inverse radial equilibrium framework—solving $c_x(r) = \sqrt{f(r) + k}$ with $f(r) = 2\int_{r_h}^{r}(\omega - c_\theta/r)\,\mathrm{d}(rc_\theta)$ and refining $k$ via `brentq` on $Q_{\text{data}} - Q(k) = 0$—but is configured on a smaller baseline operating point:
+#### 1. Method & Purpose
+The direct radial equilibrium solver reformulates the rotor equilibrium problem in differential form to reconstruct the spanwise axial velocity $c_x(r)$ from a prescribed relative outlet flow-angle distribution $\beta_2(r)$ (interpolated via `CubicSpline` onto $m = 600$ radial points). At each iteration, the integral term $L(r)$ is updated with under-relaxation alongside $(K_1, K_2)$ until convergence ($\text{tol} = 10^{-6}$), from which the tangential velocity $c_\theta(r) = \omega r - c_x\tan\beta_2$ and local Euler pressure rise $\Delta p_0(r) = \rho\omega r c_\theta(r)$ are recovered.
 
-- **Reference geometry & operating point**: $D_h = 0.064\ \text{m}$ ($r_h = 0.032\ \text{m}$), $D_t = 0.25\ \text{m}$ ($r_t = 0.125\ \text{m}$, $h = 0.2560$), $r_{\text{rms}} = 0.0912\ \text{m}$, $Z = 5$ blades, $Q_{\text{data}} = 1716/3600 = 0.4767\ \text{m}^3/\text{s}$, $\omega = 2275\ \text{rpm}$, $\Delta p_{0,\text{target}} = 70\ \text{Pa}$.
-- **Reference design assumptions**: Uses $DF_{\text{target}} = 0.3$ and $C_D = 0.05$ in the baseline cells, and includes a `table` option with example `c_theta_array` values tied to that reference grid rather than the radiator fan.
-- **Role in this project**: Used as a methodological and numerical benchmark (verifying the `brentq` mass-flow constraint and the inverse-to-direct workflow) before evaluating the car radiator fan operating point ($Q = 0.789\ \text{m}^3/\text{s}$, $\omega = 1500\ \text{rpm}$, $\Delta p_{0,\text{target}} = 100\ \text{Pa}$, $Z = 8$, $h = 0.3325$).
+Running this direct check after the inverse free-vortex design serves two purposes:
+- **Numerical closure**: Confirming that the discretization, spline interpolation, and root-finding/iterative constants do not introduce drift between the design specification and the resulting flow field.
+- **Physical consistency**: Verifying that the $\beta_2(r)$ blade-exit angle distribution actually sustains the target mass flow rate ($Q = 0.789\ \text{m}^3/\text{s}$, $2840.4\ \text{m}^3/\text{h}$) and area-weighted pressure rise ($\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$) under radial equilibrium.
 
----
-
-#### 2. Direct Radial Equilibrium Verification on the Radiator Fan
-To verify that the inverse free-vortex rotor geometry is self-consistent, the spanwise outlet angles $\beta_2(r)$ from the inverse run were fed into the iterative direct radial equilibrium solver ($m = 600$, under-relaxation on $L(r)$, $(K_1, K_2)$ convergence tolerance $10^{-6}$):
-
+#### 2. Convergence & Global Agreement with the Inverse Design
 - **Convergence**: Reached in **15 iterations** ($K_1 = 7.619752$, $K_2 = 7.619748$, final error `9.05e-05 %`).
-- **Global closure**:
-  - Flow rate: $Q_{\text{calc}} = 2840.4\ \text{m}^3/\text{h}$ ($0.789\ \text{m}^3/\text{s}$, error `6.98e-05 %` vs. target).
-  - Area-weighted Euler pressure rise: $\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$ (error `0.00 %` vs. target).
+- **Mass flow & head**: $Q_{\text{calc}} = 2840.4\ \text{m}^3/\text{h}$ (`error = 6.98e-05 %` vs. target) and $\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$ (`error = 0.00 %` vs. target), matching the `0.0e+00 %` flow error obtained in the inverse `brentq` formulation.
 
 | Station | $r$ (m) | $c_x$ (m/s) | $c_\theta$ (m/s) | $\beta_1$ (deg) | $\beta_2$ (deg) | Local $\Delta p_0$ (Pa) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -275,47 +269,13 @@ To verify that the inverse free-vortex rotor geometry is self-consistent, the sp
 | 8 | 0.178 | 7.620 | 2.977 | 74.774 | 73.061 | 99.997 |
 | 9 | 0.193 | 7.620 | 2.756 | 75.856 | 74.503 | 99.998 |
 
----
-### Reference Notebook Comparison & Direct Verification (Free Vortex)
+#### 3. Analysis of Results vs. Inverse Design
+- **Spanwise fidelity**: Across all ten stations, $c_x$ stays flat at $7.620\ \text{m/s}$, $c_\theta$ decays strictly as $B/r$ (from $8.289\ \text{m/s}$ at the hub to $2.756\ \text{m/s}$ at the tip), and $\beta_1$ matches the inverse angles to three decimal places.
+- **Residual discretization ripple**: Local $\Delta p_0$ sits at $99.996\text{–}100.000\ \text{Pa}$ (`~0.004 %` max deviation), showing minor spline/finite-difference sensitivity on $\mathrm{d}(r\tan\beta_2)/\mathrm{d}r$ that has no practical impact on performance.
+- **What the check does not resolve**: Because the direct solver evaluates Euler equilibrium from $\beta_2(r)$ without profile-loss feedback, it confirms mathematical invertibility of the free-vortex kinematics rather than manufacturability—leaving hub chord/solidity, tip-skewed $C_L$, and the $93.48\ \text{Pa}$ net pressure rise as open design constraints.
 
-#### 1. Theoretical Reference Notebook (D3 — Lewis *RE-DES* Baseline)
-The professor's reference notebook (`D3_RadialEquilibriumDesign.ipynb`) implements the same inverse radial equilibrium framework—solving $c_x(r) = \sqrt{f(r) + k}$ with $f(r) = 2\int_{r_h}^{r}(\omega - c_\theta/r)\,\mathrm{d}(rc_\theta)$ and refining $k$ via `brentq` on $Q_{\text{data}} - Q(k) = 0$—but is configured on a smaller baseline operating point:
 
-- **Reference geometry & operating point**: $D_h = 0.064\ \text{m}$ ($r_h = 0.032\ \text{m}$), $D_t = 0.25\ \text{m}$ ($r_t = 0.125\ \text{m}$, $h = 0.2560$), $r_{\text{rms}} = 0.0912\ \text{m}$, $Z = 5$ blades, $Q_{\text{data}} = 1716/3600 = 0.4767\ \text{m}^3/\text{s}$, $\omega = 2275\ \text{rpm}$, $\Delta p_{0,\text{target}} = 70\ \text{Pa}$.
-- **Reference design assumptions**: Uses $DF_{\text{target}} = 0.3$ and $C_D = 0.05$ in the baseline cells, and includes a `table` option with example `c_theta_array` values tied to that reference grid rather than the radiator fan.
-- **Role in this project**: Used as a methodological and numerical benchmark (verifying the `brentq` mass-flow constraint and the inverse-to-direct workflow) before evaluating the car radiator fan operating point ($Q = 0.789\ \text{m}^3/\text{s}$, $\omega = 1500\ \text{rpm}$, $\Delta p_{0,\text{target}} = 100\ \text{Pa}$, $Z = 8$, $h = 0.3325$).
-
----
-
-#### 2. Direct Radial Equilibrium Verification on the Radiator Fan
-To verify that the inverse free-vortex rotor geometry is self-consistent, the spanwise outlet angles $\beta_2(r)$ from the inverse run were fed into the iterative direct radial equilibrium solver ($m = 600$, under-relaxation on $L(r)$, $(K_1, K_2)$ convergence tolerance $10^{-6}$):
-
-- **Convergence**: Reached in **15 iterations** ($K_1 = 7.619752$, $K_2 = 7.619748$, final error `9.05e-05 %`).
-- **Global closure**:
-  - Flow rate: $Q_{\text{calc}} = 2840.4\ \text{m}^3/\text{h}$ ($0.789\ \text{m}^3/\text{s}$, error `6.98e-05 %` vs. target).
-  - Area-weighted Euler pressure rise: $\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$ (error `0.00 %` vs. target).
-
-| Station | $r$ (m) | $c_x$ (m/s) | $c_\theta$ (m/s) | $\beta_1$ (deg) | $\beta_2$ (deg) | Local $\Delta p_0$ (Pa) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | 0.064 | 7.620 | 8.289 | 52.840 | 13.033 | 100.000 |
-| 1 | 0.078 | 7.620 | 6.777 | 58.214 | 35.914 | 100.000 |
-| 2 | 0.093 | 7.620 | 5.732 | 62.340 | 49.133 | 99.998 |
-| 3 | 0.107 | 7.620 | 4.966 | 65.579 | 57.183 | 99.996 |
-| 4 | 0.121 | 7.620 | 4.380 | 68.172 | 62.510 | 99.998 |
-| 5 | 0.135 | 7.620 | 3.918 | 70.288 | 66.288 | 99.997 |
-| 6 | 0.150 | 7.620 | 3.545 | 72.042 | 69.110 | 99.998 |
-| 7 | 0.164 | 7.620 | 3.236 | 73.517 | 71.304 | 99.996 |
-| 8 | 0.178 | 7.620 | 2.977 | 74.774 | 73.061 | 99.997 |
-| 9 | 0.193 | 7.620 | 2.756 | 75.856 | 74.503 | 99.998 |
-
----
-
-#### 3. Synthesis & Analysis of Your Results
-- **Numerical closure is validated**: Both the inverse `brentq` formulation (`0.0e+00 %` flow error) and the direct iterative solver (`6.98e-05 %` flow error, `0.00 %` Euler head error) reproduce the exact same free-vortex kinematics ($c_x \approx 7.620\ \text{m/s}$, $\Delta p_0 \approx 100\ \text{Pa}$).
-- **Reference vs. radiator fan scaling**: Compared with the professor's smaller baseline ($h = 0.2560$, $Z = 5$, $\Delta p_0 = 70\ \text{Pa}$), scaling to the radiator fan operating point preserves smooth convergence in the direct check, confirming the implementation is not overfitted to the template parameters.
-- **Remaining engineering caveats**: The direct verification only checks inviscid/Euler equilibrium from $\beta_2(r)$; it does not resolve the free-vortex hub geometry limitations (high solidity/chord near $r_h$, tip-skewed $C_L$, and the $93.48\ \text{Pa}$ net pressure rise after $C_D$ losses), which still need geometric/swirl refinement before CAD or CFD.
-
-- 
+ 
 ## 3. CFD
 
 ### 3.1 Preliminary airfoil study
