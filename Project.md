@@ -306,7 +306,7 @@ $$
 \frac{f_{\max}}{l}=\frac{1}{2}\tan\left(\frac{\theta}{4}\right)\approx 0.02155
 $$
 
-Therefore, the maximum camber is approximately 2.15% of the chord.
+Therefore, the maximum camber is approximately 2.16% of the chord.
 
 The Python generator uses a parameter called `design_CL` to control the camber geometry. By adjusting this parameter, a value of approximately 0.542 is selected to obtain the required maximum camber.
 The airfoil is generated with a relative thickness of 12% and 201 points and then imported into Onshape.
