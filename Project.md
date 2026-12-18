@@ -358,7 +358,7 @@ where $\tau_w$ is the wall shear stress and $\rho$ is the air density.
 For the present study, the Reynolds number based on the blade chord and the inlet relative velocity is:
 
 $$
-Re_l=\frac{\rho W_1 l}{\mu}\approx 6.99\times10^4
+Re_l=\frac{\rho W_1 l}{\mu}\approx 5.45\times10^4
 $$
 
 The first-layer height was selected to target a $y^+$ value close to 1, which is suitable for a wall-resolved SST $k-\omega$ turbulence model.
