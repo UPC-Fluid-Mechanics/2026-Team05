@@ -59,6 +59,20 @@ The following values are preliminary design assumptions. Some are taken from the
 | $\Delta p_s$ | 73.5 Pa | Static pressure at the nominal operating point | SPAL performance curve |
 | $\Delta p_0$ | 100 Pa | Preliminary pressure rise | Total pressure rise required for the mean-line analysis | To be established |
 
+The nominal static pressure rise of the reference SPAL fan is $73.5\ \mathrm{Pa}$. An approximate total pressure rise can be estimated using Bernoulli's equation:
+
+$$
+\Delta p_0 \approx \Delta p_s + \frac{1}{2}\rho V^2
+$$
+
+Assuming an air density of $1.2\ \mathrm{kg/m^3}$ and an axial velocity of $7.62\ \mathrm{m/s}$, this gives:
+
+$$
+\Delta p_0 \approx 73.5 + \frac{1}{2}(1.2)(7.62)^2
+=108.33\ \mathrm{Pa}
+$$
+
+However, this is a simplified estimate because the outlet velocity contribution is not included due to the lack of available outlet data. Therefore, a total pressure rise of **100 Pa** is adopted as a preliminary design assumption, as it is close to the estimated value while accounting for this uncertainty.
 
 ### Method
 
