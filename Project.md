@@ -604,9 +604,9 @@ The statistics obtained are:
 
 | Quantity | Value |
 |---|---:|
-| Minimum $y^+$ | 0.2404 |
-| Average $y^+$ | 1.694 |
-| Maximum $y^+$ | 18.79|
+| Minimum $y^+$ | 0.353 |
+| Average $y^+$ | 1.779 |
+| Maximum $y^+$ | 15.45|
 
 The average value is close to the target of $y^+\approx1$, which is appropriate for a wall-resolved SST $k-\omega$ approach.
 
