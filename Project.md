@@ -311,7 +311,7 @@ Therefore, the maximum camber is approximately 2.16% of the chord.
 The Python generator uses a parameter called `design_CL` to control the camber geometry. By adjusting this parameter, a value of approximately 0.542 is selected to obtain the required maximum camber.
 The airfoil is generated with a relative thickness of 12% and 201 points and then imported into Onshape.
 Unlike the initial NACA 65(1)-212 profile, this approach allows the mean camber to be directly adapted to the aerodynamic parameters obtained from the mean line analysis.
-Therefore, the generated blade profile, at the mean radius of the fan, is a NACA 65-C044-12 airfoil. Its chord has been rescaled to 34.56 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
+Therefore, the generated blade profile, at the mean radius of the fan, is a NACA 65-C054-12 airfoil. Its chord has been rescaled to 34.56 mm, corresponding to the chord obtained from the preliminary mean-line analysis. The spanwise dimension of the model is 40 mm.
 This preliminary model provides a simplified geometry for mesh refinement. However, an isolated airfoil does not account for the aerodynamic interactions between adjacent blades.
 For this reason, the main aerodynamic investigation is carried out using a 2D blade cascade, which better represents the flow through the fan rotor.
 
@@ -321,8 +321,8 @@ For this reason, the main aerodynamic investigation is carried out using a 2D bl
 
 A Hex-dominant parametric mesh is used in SimScale and the resolution of the bounding box is 100x10x1. 
 The background mesh domain is defined as : 
-- In the upstream direction : 5 times the chord (0.22 m)
-- In the downstream direction : 15 times the chord (0.67 m)
+- In the upstream direction : 5 times the chord (0.17 m)
+- In the downstream direction : 15 times the chord (0.52 m)
 - In the top and bottom directions : from -s/2 to s/2 (56.3 mm)
 - In the z direction : airfoil dimension (0.04m)
 
