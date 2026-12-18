@@ -193,8 +193,50 @@ For $\beta_1 = 71.32^\circ$, $\beta_2 = 67.97^\circ$, $r_m = 0.1434\ \text{m}$, 
 - **Howell's Correlation Limitation ($t/l \approx 3.26 > 1.5$)**: Howell's correlation was empirically fitted for pitch-to-chord ratios roughly in the **$0.5\text{–}1.5$** range. At **$t/l \approx 3.26$** (and even more at $4.55$), the cascade operates well outside its calibrated range with low solidity and widely spaced blades; therefore, the estimated deviation angle ($\delta$) and derived angles ($\theta$, $\beta'_2$, $\xi$) are **very uncertain** and should be cross-checked with isolated-airfoil theory or CFD.
 
 
+### D3 — Radial Equilibrium Design (Free Vortex Analysis)
 
+#### 1. Theoretical Framework (Adapted from Lewis, *RE-DES*)
+In the inverse radial equilibrium formulation for a rotor, the axial velocity profile $c_x(r)$ is obtained from the prescribed swirl distribution $c_\theta(r)$:
 
+$$\frac{\mathrm{d}}{\mathrm{d}r}\,c_x(r)^2 = 2\left(\omega - \frac{c_\theta(r)}{r}\right)\frac{\mathrm{d}(r c_\theta(r))}{\mathrm{d}r}$$
+
+$$c_x(r) = \sqrt{f(r) + k}, \qquad f(r) = 2\int_{r_h}^{r}\left(\omega - \frac{c_\theta(r)}{r}\right)\mathrm{d}(r c_\theta(r))$$
+
+Under a **free vortex** law ($c_\theta r = B = c_{\theta,\mathrm{rms}} r_{\mathrm{rms}}$), the radial integral term $f(r)$ stays flat along the span, so the axial velocity remains uniform. Solidity $\sigma$ and lift coefficient $C_L$ are then computed along the blade from the diffusion factor constraint ($DF < 0.6$) and drag assumption:
+
+$$\sigma = \frac{\cos\beta_1(\tan\beta_1 - \tan\beta_2)}{2\,DF - 2\left[1 - \frac{\cos\beta_1}{\cos\beta_2}\right]}, \qquad C_L = \frac{2\cos\beta_m(\tan\beta_1 - \tan\beta_2)}{\sigma} - C_D\tan\beta_m$$
+
+- **Initial vs. refined $k$**: The first estimate $k = c_{x,\mathrm{rms}}^2 - f(r_{\mathrm{rms}})$ already gives $58.0595\ \text{m}^2/\text{s}^2$, and `brentq` root-finding on $Q_{\mathrm{data}} - Q(k) = 0$ confirms the same constant to match $Q = 0.789\ \text{m}^3/\text{s}$.
+
+---
+
+#### 2. Operating Point & Global Results
+- **Geometry & kinematics**: $r_h = 0.064\ \text{m}$, $r_t = 0.1925\ \text{m}$ ($h = 0.3325$), $r_{\mathrm{rms}} = 0.1434\ \text{m}$, $Z = 8$, $\omega = 1500\ \text{rpm}$, $c_{\theta,\mathrm{rms}} = 3.6984\ \text{m/s}$, $c_{x,\mathrm{rms}} = 7.6197\ \text{m/s}$.
+- **Swirl law**: Free vortex with $B = 0.5305\ \text{m}^2/\text{s}$ and $k = 58.0595\ \text{m}^2/\text{s}^2$.
+- **Flow & pressure performance**:
+  - $Q = 0.789\ \text{m}^3/\text{s}$ (`error = 0.0e+00 %`)
+  - $\Delta p_{0,\mathrm{avg}} = 100.00\ \text{Pa}$ (Euler)
+  - $\Delta p_{0,\mathrm{avg,net}} = 93.48\ \text{Pa}$ (`error = 6.5e+00 %` vs. $100\ \text{Pa}$ target)
+  - $\eta_{\mathrm{avg}} = 93.48\ \%$
+
+---
+
+#### 3. Spanwise Summary (Selected Stations)
+
+| Station | $r$ (m) | $c_\theta$ (m/s) | $c_x$ (m/s) | $\beta_1$ (deg) | $\beta_2$ (deg) | $\sigma$ | $C_L$ | Chord (mm) | $\Delta p_{0,\mathrm{net}}$ (Pa) | $\eta$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 (Hub) | 0.064 | 8.289 | 7.620 | 52.840 | 13.033 | 16.416 | 0.089 | 825 | 76.826 | 0.768 |
+| 2 | 0.093 | 5.732 | 7.620 | 62.341 | 49.133 | 1.595 | 0.485 | 116 | 93.197 | 0.932 |
+| 5 (Mid) | 0.135 | 3.918 | 7.620 | 70.288 | 66.288 | 0.363 | 0.989 | 39 | 94.884 | 0.949 |
+| 7 | 0.164 | 3.236 | 7.620 | 73.517 | 71.304 | 0.211 | 1.147 | 27 | 94.605 | 0.946 |
+| 9 (Tip) | 0.193 | 2.756 | 7.620 | 75.856 | 74.503 | 0.140 | 1.239 | 21 | 94.116 | 0.941 |
+
+---
+
+#### 4. Critical Discussion
+- **Mass flow & radial equilibrium**: The free vortex law keeps $c_x = 7.620\ \text{m/s}$ uniform and satisfies the target flow rate with zero error (`0.0e+00 %`) and a uniform Euler head of $100.00\ \text{Pa}$.
+- **Hub geometry & solidity**: High inner swirl ($c_\theta = 8.289\ \text{m/s}$) and large deflection ($\beta_1 - \beta_2 \approx 39.8^\circ$) produce $\sigma = 16.416$ and a chord of $825\ \text{mm}$ at the hub, which is impractical for packaging and blade spacing.
+- **Spanwise loading & net pressure**: Lift is strongly skewed from $C_L = 0.089$ at the hub to $C_L = 1.239$ at the tip (increasing tip stall and noise risk), while viscous losses pull the average net pressure rise down to $93.48\ \text{Pa}$, so reaching $100\ \text{Pa}$ net requires iterating on the target Euler pressure rise (or $B$).
 
 
 
