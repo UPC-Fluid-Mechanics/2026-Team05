@@ -72,7 +72,7 @@ $$
 =108.33\ \mathrm{Pa}
 $$
 
-However, this is a simplified estimate because the outlet velocity contribution is not included due to the lack of available outlet data. Therefore, a total pressure rise of **100 Pa** is adopted as a preliminary design assumption, as it is close to the estimated value while accounting for this uncertainty.
+However, this is a simplified estimate because the outlet velocity contribution is not included due to the lack of available outlet data. Therefore, a total pressure rise of 100 Pa is adopted as a preliminary design assumption, as it is close to the estimated value while accounting for this uncertainty.
 
 ### Method
 
