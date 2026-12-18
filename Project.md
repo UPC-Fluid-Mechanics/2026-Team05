@@ -329,7 +329,7 @@ The background mesh domain is defined as :
 Three refinement strategies were used to improve the mesh resolution around the airfoil and in the wake region :
 - Wake region refinement (Level 2): A refinement box was defined downstream of the airfoil to capture the wake development, velocity gradients and flow separation.
 - Surface refinement (Level 4): The airfoil surface was locally refined to improve the representation of its geometry, particularly around the leading and trailing edges.
-- Boundary layer refinement: Inflation layers were added along the airfoil surface to capture boundary layer effects. The mesh was configured with 10 layers, an expansion ratio of 1.2 and a thickness parameter of 0.2.
+- Boundary layer refinement: Inflation layers were added along the airfoil surface to capture boundary layer effects. The mesh was configured with 10 layers, an expansion ratio of 1.2 and a thickness parameter of 0.3.
 
 ![mesh.png](images/mesh.png)
 ![meshzoom.png](images/meshzoom.png)
@@ -366,7 +366,7 @@ The first-layer height was selected to target a $y^+$ value close to 1, which is
 The theoretical first-cell-centre distance can be estimated from:
 
 $$
-y_1=\frac{y^+\nu}{u_\tau} \approx 0.0115 mm
+y_1=\frac{y^+\nu}{u_\tau} \approx 0.011 mm
 $$
 
 The actual $y^+$ will be checked from the CFD results, since the wall shear stress varies along the blade surface. 
