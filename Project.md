@@ -667,7 +667,7 @@ For each simulation, the mean aerodynamic forces were extracted. The lift and dr
 
 The results show that the lift coefficient varies from $0.8275$ on the coarse mesh to $0.8624$ on the medium mesh, before decreasing to $0.7266$ on the fine mesh. Similarly, the drag coefficient decreases from $0.0392$ to $0.0324$ between the coarse and medium meshes, but increases to $0.0486$ on the fine mesh.
 
-Richardson extrapolation and the Grid Convergence Index were used to estimate the remaining discretization uncertainty. The apparent orders of convergence were $2.104$ for the lift coefficient and $1.363$ for the drag coefficient. The fine-grid GCI values were $12.12\%$ for lift and $41.42\%$ for drag.
+Richardson extrapolation and the Grid Convergence Index were used to estimate the remaining discretization uncertainty. The apparent orders of convergence were $2.104$ for the lift coefficient and $1.363$ for the drag coefficient. The fine-grid GCI values were 12.12% for lift and 41.42% for drag.
 
 These results indicate that neither coefficient has reached a clearly mesh-independent value. The non-monotonic evolution of the coefficients, together with the asymptotic ratios of $6.67$ for lift and $1.70$ for drag, suggests that the solutions are not yet within a reliable asymptotic convergence range. The drag coefficient is particularly sensitive to mesh resolution.
 
