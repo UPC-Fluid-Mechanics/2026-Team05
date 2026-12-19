@@ -648,7 +648,7 @@ $$
 The efficiency of 82.28% is still preliminary. It uses static pressure difference.
 
 
-#### 7.Grid Convergence Index (GCI) Analysis
+#### 7. Grid Convergence Index (GCI) Analysis
 
 A grid convergence study was performed to evaluate the sensitivity of the aerodynamic force coefficients to the mesh resolution. Following the methodology presented in the course notebook C2, three meshes were considered: coarse, medium and fine.
 
@@ -661,6 +661,9 @@ $$
 The resulting characteristic mesh sizes were 1.3729, 1.0000 and 0.6002 for the coarse, medium and fine meshes, respectively.
 
 For each simulation, the mean aerodynamic forces were extracted. The lift and drag coefficients were then calculated using the same reference conditions for all three meshes.
+
+![gci_lift.png](images/gci_lift.png)
+![gci_drag.png](images/gci_drag.png)
 
 The results show that the lift coefficient varies from $0.8275$ on the coarse mesh to $0.8624$ on the medium mesh, before decreasing to $0.7266$ on the fine mesh. Similarly, the drag coefficient decreases from $0.0392$ to $0.0324$ between the coarse and medium meshes, but increases to $0.0486$ on the fine mesh.
 
@@ -689,9 +692,9 @@ The 2D cascade simulation provides a first assessment of the aerodynamic behavio
 
 The CFD results show a static pressure increase of 72.57 Pa between the inlet and outlet, which is close to the reference fan's nominal static pressure rise of 73.5 Pa. However, the total pressure decreases by 6.73 Pa. This is consistent with the presence of aerodynamic losses in a stationary cascade: the blades redirect the flow and contribute to static pressure recovery, but they do not supply mechanical energy to the fluid.
 
-The outlet velocity components are \(W_{2x}=7.63\ \mathrm{m/s}\) and \(W_{2y}=19.49\ \mathrm{m/s}\), corresponding to an outlet flow angle of 68.62°. This is close to the theoretical mean-line value of 67.97°, with a difference of approximately 0.65°. This agreement suggests that the cascade achieves the intended flow deflection.
+The outlet velocity components are $\(W_{2x}=7.63\ \mathrm{m/s}\)$ and $\(W_{2y}=19.49\ \mathrm{m/s}\)$, corresponding to an outlet flow angle of 68.62°. This is close to the theoretical mean-line value of 67.97°, with a difference of approximately 0.65°. This agreement suggests that the cascade achieves the intended flow deflection.
 
-The calculated lift and drag coefficients are respectively \(C_L=0.862\) close to the target and \(C_D=0.0325\), while the diffusion factor is 0.331, compared with the initial design target of 0.4. These results provide useful information about the aerodynamic loading and losses associated with the selected blade profile.
+The calculated lift and drag coefficients are respectively $\(C_L=0.862\)$ close to the target and $\(C_D=0.0325\)$, while the diffusion factor is 0.331, compared with the initial design target of 0.4. These results provide useful information about the aerodynamic loading and losses associated with the selected blade profile.
 
 Nevertheless, the 2D cascade model has important limitations. It represents a stationary blade row and does not account for the actual rotation of the fan, radial variations in blade speed. Consequently, the static pressure rise obtained in the cascade cannot directly be interpreted as the total pressure rise or overall performance of the rotating fan.
 
