@@ -60,7 +60,7 @@ We met togheter before the Release 1 deadline to align all sections. Emma and Ro
 
 ____________________________________________________________________________________________________________________________________________________________
 
-## 2026-12-10: 3D radial design completion, 2D/3D CFD progress and sensor selection 
+## 2026-12-10: 3D radial design completion, 2D CFD progress and sensor selection 
 
 ### Attendees 
 - Emma
@@ -71,22 +71,42 @@ ________________________________________________________________________________
 ### Notes 
 We met to review our progress towards Release 2. 
 - Emma completed the 3D blade design calculations based on the Radial Equilibrium Equation (D3), applying the inverse design approach  and verifying it with the direct analysis approach.
-- Romane completed the 2D CFD setup and calculations and started setting up the 3D CFD analysis.
+- Romane completed the 2D CFD setup and calculations.
 - Filippo wrote the missing logbooks pointed out by the professor and completed the research on the experimental sensors, specifying the exact brands and models.
 
  
 ### Decisions made 
-- Validated the 3D blade geometry (chord, angles, and swirl distribution) from the D3 radial equilibrium calculations.
-- Confirmed the transition from 2D to 3D CFD setup based on the updated blade parameters.
+- Discussed the 3D blade geometry (chord, angles, and swirl distribution) from the D3 radial equilibrium calculations.
 - Approved the final list of sensors with specific brands and models for the experimental test bench.
 
 
 ### Assigned tasks 
 - Task 1: Finalize the 3D radial analysis documentation and overall expected performance curves (assigned to: Emma)
-- Task 2: Continue the 3D CFD simulation setup and boundary conditions (assigned to: Romane)
+- Task 2: Continue the 2D CFD simulation setup and boundary conditions and begin the 3D CFD simulation (assigned to: Romane)
 - Task 3: Integrate the selected sensor models into the Release 2 experimental section and start the error propagation analysis (assigned to: Filippo)
 
 
+____________________________________________________________________________________________________________________________________________________________
 
+## 2026-12-15: 3D radial design completion, 2D/3D CFD progress
+
+### Attendees 
+- Emma
+- Filippo
+- Romane
+
+### Notes 
+We talk about our progress towards Release 2. 
+We decided to correct our wrong calculations, do the 2D simulation again with the new values.
+We discussed about a way to do the fan CAD from the D3 and D4 calculations.
+
+### Decisions made 
+- Do our mean line calculations again
+- Do the 2D simulation again with new values
+- How to make the blade from the design results at different profiles
+
+### Assigned tasks 
+- Task 1: Correct the mean line analysis and write the results of the D3 on the repository (assigned to: Emma)
+- Task 2: Do the 2D CFD simulation again with the new values and do the 3D CFD simulation (assigned to: Romane)
 
 
