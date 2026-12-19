@@ -671,7 +671,7 @@ Richardson extrapolation and the Grid Convergence Index were used to estimate th
 
 These results indicate that neither coefficient has reached a clearly mesh-independent value. The non-monotonic evolution of the coefficients, together with the asymptotic ratios of $6.67$ for lift and $1.70$ for drag, suggests that the solutions are not yet within a reliable asymptotic convergence range. The drag coefficient is particularly sensitive to mesh resolution.
 
-Therefore, the finest mesh is retained as the most refined available configuration, but its aerodynamic coefficients should still be considered subject to significant discretization uncertainty. A further refinement study would be required to establish grid independence, especially for drag. Given the computational time available, the present GCI analysis is used to quantify this limitation rather than to pursue additional mesh refinements.
+Therefore, the finest mesh is retained as the most refined available configuration, but its aerodynamic coefficients should still be considered subject to significant discretization uncertainty. A further refinement study would be required to establish grid independence, especially for drag. Given the time available, the present GCI analysis is used to quantify this limitation rather than to pursue additional mesh refinements.
 
 
 ### 3.3 Preliminary Design and CFD Assessment
