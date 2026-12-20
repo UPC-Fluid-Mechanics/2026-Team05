@@ -788,6 +788,91 @@ The velocity magnitude field shows an acceleration of the flow through the rotor
 
 ![velocityfan.png](images/velocityfan.png)
 
+
+#### 4. Performance curves
+
+To characterize the fan performance, several CFD simulations were performed at a constant rotational speed of 1500 rpm. The outlet static pressure was progressively varied using the following values: 0, 20, 30, 40, 50, 70, 90, 100 and 110 Pa. For each operating point, the corresponding flow rate, total pressure rise and rotor torque were extracted from SimScale.
+
+The Python code provided with the course was completed and adapted to process the simulation results and generate the fan performance curves.
+
+The main quantities were calculated as follows:
+
+**Volumetric flow rate:**
+
+$$
+Q = \overline{c_x} A_2
+$$
+
+where $\overline{c_x}$ is the average axial velocity at the outlet and $A_2$ is the annular outlet area.
+
+**Total pressure rise:**
+
+$$
+\Delta p_0 = \overline{p_{0,2}}-\overline{p_{0,1}}
+$$
+
+**Mechanical power:**
+
+$$
+P_m = |M_x|\omega
+\qquad \text{with} \qquad
+\omega = \frac{2\pi N}{60}
+$$
+
+where $M_x$ is the torque around the fan rotation axis.
+
+**Overall efficiency:**
+
+$$
+\eta = \frac{Q\Delta p_0}{P_m}
+$$
+
+The results obtained for the nine operating points are summarized in the following table.
+
+| Outlet static pressure (Pa) | Flow rate (m³/s) | Total pressure rise (Pa) | Torque (N·m) | Mechanical power (W) | Efficiency (%) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0.8167 | 34.33 | -0.4572 | 71.82 | 39.04 |
+| 20 | 0.7177 | 49.19 | -0.4980 | 78.22 | 45.13 |
+| 30 | 0.6491 | 55.95 | -0.5072 | 79.66 | **45.59** |
+| 40 | 0.5270 | 59.39 | -0.4804 | 75.46 | 41.48 |
+| 50 | 0.4116 | 64.66 | -0.4781 | 75.10 | 35.44 |
+| 70 | 0.2889 | 81.09 | -0.5066 | 79.58 | 29.44 |
+| 90 | 0.1824 | 97.70 | -0.5335 | 83.80 | 21.27 |
+| 100 | 0.1186 | 105.45 | -0.5444 | 85.51 | 14.62 |
+| 110 | 0.0780 | 112.92 | -0.5627 | 88.39 | 9.97 |
+
+
+The results were then used to plot the pressure-flow, mechanical power-flow and efficiency-flow characteristic curves. 
+
+![performancecurve.png](images/performancecurve.png)
+
+The total pressure rise increases as the volumetric flow rate decreases. This behaviour is consistent with the expected characteristics of an axial fan operating against increasing outlet resistance.
+
+The static pressure rise can also be estimated from the difference between the average outlet and inlet static pressures. Since the inlet static pressure remains close to zero (-0.01 Pa), the static pressure rise is approximately equal to the imposed outlet pressure.
+
+The mechanical power varies between approximately 71.8 W and 88.4 W. It does not follow a strictly monotonic trend, reaching a local maximum around intermediate flow rates before decreasing and increasing again. This variation reflects changes in the aerodynamic torque acting on the rotor.
+
+The efficiency reaches its highest value of approximately 45.6% at a flow rate of 0.649 m³/s, corresponding to an outlet static pressure of 30 Pa. This operating point is identified as the Best Efficiency Point (BEP) among the nine simulated cases.
+
+Beyond this point, the efficiency decreases as the flow rate is reduced. At higher flow rates, the efficiency is also slightly lower, indicating that the fan operates most efficiently within an intermediate flow-rate range.
+
+Overall, the results provide the preliminary performance characteristics of the designed axial fan and identify its best-efficiency operating region.
+
+
+### Comparison with the commercial SPAL fan
+
+The designed fan was compared with the commercial SPAL VA18-AP71/LL-59A fan using the manufacturer's performance data in the suction configuration. This corresponds to a puller installation, where the fan is positioned behind the radiator and draws air through it.
+
+The static pressure-flow characteristic of the commercial fan was plotted together with the CFD results to compare their aerodynamic performance.
+
+![comparaisonSPAL.png](images/comparaisonSPAL.png)
+
+The comparison highlights a significant difference between the two fans. At the reference operating point of 0.789 m³/s and 73.5 Pa, the CFD design achieves only approximately 0.27 m³/s at the same static pressure. Although the free-delivery flow rate is relatively close to the SPAL reference, the designed fan does not generate sufficient static pressure to reproduce its nominal performance.
+But the commercial fan was used as a reference to establish the design specifications and assess the order of magnitude of the expected performance. 
+The objective was to develop an original axial fan design using the aerodynamic design rather than reproduce the commercial geometry exactly. 
+Therefore, the comparison mainly highlights the remaining performance gap and provides useful guidance for further design improvements.
+
+
 ## 4. Experimentation
 
 To characterise and evaluate fan performance in accordance with ISO 5801 and AMCA 210, a set of primary variables must be recorded on the test bench and the corresponding derived quantities computed. These are grouped below into ambient conditions and fluid properties, machine operating quantities, and synthetic indicators and dimensionless parameters.
