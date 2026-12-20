@@ -771,13 +771,17 @@ For each operating point, the volumetric flow rate Q is extracted. These results
 
 The residuals progressively decrease and stabilize around $10^{-4}$ for most variables, indicating satisfactory numerical convergence. Overall, the solution shows good convergence.
 
-#### 2. Near-Wall Mesh Assessment
+#### 2. Near-wall mesh assessment
 
 The near-wall mesh resolution was assessed using the dimensionless wall distance $y^+$ at the free-delivery operating point. The obtained average value is 3.24, while the maximum reaches 42.04.
 
 Most of the blade surfaces exhibit relatively low $y^+\$ values, which is suitable for the SST $k\text{-}\omega$ turbulence model. However, some localized regions present higher values, indicating that the boundary layer is not uniformly resolved across the entire rotor surface.
 
 Overall, the results suggest a reasonably fine near-wall mesh.
+
+#### 3. Velocity Field at free-delivery operating point
+
+The velocity magnitude field shows an acceleration of the flow through the rotor. Downstream of the rotor, a low-velocity wake develops behind the hub, surrounded by regions of higher velocity. This wake is associated with aerodynamic losses and flow mixing. The velocity distribution highlights the non-uniformity of the flow downstream of the fan.
 
 ## 4. Experimentation
 
