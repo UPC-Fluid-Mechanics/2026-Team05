@@ -768,6 +768,7 @@ For each operating point, the volumetric flow rate Q is extracted. These results
 
 #### 1. Convergence
 
+![residuals.png](images/residuals.png)
 
 The residuals progressively decrease and stabilize around $10^{-4}$ for most variables, indicating satisfactory numerical convergence. Overall, the solution shows good convergence.
 
@@ -779,9 +780,13 @@ Most of the blade surfaces exhibit relatively low $y^+\$ values, which is suitab
 
 Overall, the results suggest a reasonably fine near-wall mesh.
 
+![yplusfan.png](images/yplusfan.png)
+
 #### 3. Velocity Field at free-delivery operating point
 
 The velocity magnitude field shows an acceleration of the flow through the rotor. Downstream of the rotor, a low-velocity wake develops behind the hub, surrounded by regions of higher velocity. This wake is associated with aerodynamic losses and flow mixing. The velocity distribution highlights the non-uniformity of the flow downstream of the fan.
+
+![velocityfan.png](images/velosityfan.png)
 
 ## 4. Experimentation
 
