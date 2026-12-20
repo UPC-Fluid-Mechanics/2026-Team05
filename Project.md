@@ -765,7 +765,13 @@ The boundary conditions are summarized below:
 For each operating point, the volumetric flow rate \(Q\) is extracted. These results are then used to construct the fan characteristic curve, relating the pressure rise to the flow rate.
 
 ### Simulation results
-#### 1. Near-Wall Mesh Assessment
+
+#### 1. Convergence
+
+
+The residuals progressively decrease and stabilize around $10^{-4}$ for most variables, indicating satisfactory numerical convergence. Overall, the solution shows good convergence.
+
+#### 2. Near-Wall Mesh Assessment
 
 The near-wall mesh resolution was assessed using the dimensionless wall distance $\(y^+\)$ at the free-delivery operating point. The obtained average value is 3.24, while the maximum reaches 42.04.
 
