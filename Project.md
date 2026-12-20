@@ -737,15 +737,32 @@ This fluid volume will be used to define the computational domain for the 3D CFD
 
 #### Mesh description
 
-The computational domain is discretised using a three-dimensional mesh. 
+The computational domain was meshed using SimScale, resulting in a hybrid mesh of 465,433 cells and 119,384 nodes. The mesh consists mainly of tetrahedral elements, with additional prismatic layers for near-wall resolution.
+
+The maximum non-orthogonality reaches 85.5° so three non-orthogonal correctors are used in the solver to improve numerical stability and compensate for non-orthogonal mesh effects.
+
+The mesh quality will be further assessed through solver convergence and wall \(y^+\) values.
 
 ![meshfan.png](images/meshfan.png)
 
 #### Boundary conditions
 
-Air is defined as the working fluid. The rotor is modelled using a rotating reference frame (MRF), with a rotational speed of 1500 rpm. The hub, blades and casing are defined as no-slip walls. 
-A pressure driven configuration is adopted, with a total pressure inlet of 0 Pa and a static pressure outlet of 0 Pa.
-The simulation will be used to analyse the velocity and pressure fields and to evaluate the aerodynamic performance of the designed rotor.
+Air is defined as the working fluid. The rotor is modelled using a rotating reference frame (MRF), with a rotational speed of 1500 rpm. 
+The objective of the simulations is to determine the fan volumetric flow rate and obtain its characteristic curve. A pressure driven configuration is adopted : the inlet total pressure is set to 0 Pa (gauge), while the outlet static pressure is progressively increased from 0 to 250 Pa. For each outlet pressure, the resulting volumetric flow rate is recorded.
+A cylindrical rotating region surrounding the rotor rotates at 1500 rpm using the Multiple Reference Frame (MRF) approach. The surrounding plenum and duct remain stationary. The SST \(k\text{-}\omega\) turbulence model is used.
+The boundary conditions are summarized below:
+
+| Boundary | Type | Condition |
+|---|---|---|
+| Inlet | Total pressure inlet | 0 Pa (gauge) |
+| Outlet | Static pressure outlet | 0, 50, 100, 150, 200 and 250 Pa (gauge) |
+| Hub | wall | No-slip |
+| Blades | wall | No-slip |
+| Shroud | wall | No-slip |
+| Plenum | wall | No-slip |
+| Cylinder | MRF rotating zone | 1500 rpm |
+
+For each operating point, the volumetric flow rate \(Q\) is extracted. These results are then used to construct the fan characteristic curve, relating the pressure rise to the flow rate.
 
 ## 4. Experimentation
 
