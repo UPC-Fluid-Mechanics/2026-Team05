@@ -705,8 +705,23 @@ The 2D results will thus serve as a reference for assessing the blade profile an
 #### CAD description
 
 The 3D geometry of the axial fan will be designed using the methodology presented in the C4 course session. The CAD model consists of a central hub and eight uniformly distributed blades.
-The blade geometry is based on the preliminary parameters obtained in the design part.
 The main geometrical dimensions are based on the selected SPAL reference: an external diameter of 385 mm and a hub diameter of 128 mm.
+The blade geometry is created using the loft tool of Onshape. It uses five sections to create the solid that smothly connect all of them. 
+
+The local blade stagger angle is calculated as:
+
+$$
+\xi_i = \beta_{1,i} - \alpha_{\mathrm{design},i}
+$$
+
+| Section | Radius $r$ (m) | Chord $l$ (mm) | $\beta_1$ (°) | $\alpha_{\mathrm{design}}$ (°) | Stagger $\xi$ (°) |
+|:---:|---:|---:|---:|---:|---:|
+| r0 | 0.064 | 42 | 77.69 | 7.03 | **70.66** |
+| r3 | 0.107 | 28 | 76.24 | 8.72 | **67.52** |
+| r5 | 0.135 | 29 | 72.21 | 6.98 | **65.23** |
+| r7 | 0.164 | 36 | 69.43 | 5.02 | **64.41** |
+| r9 | 0.193 | 45 | 67.49 | 3.81 | **63.68** |
+
 
 #### Mesh description
 
