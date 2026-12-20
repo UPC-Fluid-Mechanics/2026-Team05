@@ -741,7 +741,7 @@ The computational domain was meshed using SimScale, resulting in a hybrid mesh o
 
 The maximum non-orthogonality reaches 85.5° so three non-orthogonal correctors are used in the solver to improve numerical stability and compensate for non-orthogonal mesh effects.
 
-The mesh quality will be further assessed through solver convergence and wall $\(y^+\)$ values.
+The mesh quality will be further assessed through solver convergence and wall $y^+$ values.
 
 ![meshfan.png](images/meshfan.png)
 
@@ -749,7 +749,7 @@ The mesh quality will be further assessed through solver convergence and wall $\
 
 Air is defined as the working fluid. The rotor is modelled using a rotating reference frame (MRF), with a rotational speed of 1500 rpm. 
 The objective of the simulations is to determine the fan volumetric flow rate and obtain its characteristic curve. A pressure driven configuration is adopted : the inlet total pressure is set to 0 Pa (gauge), while the outlet static pressure is progressively increased from 0 to 250 Pa. For each outlet pressure, the resulting volumetric flow rate is recorded.
-A cylindrical rotating region surrounding the rotor rotates at 1500 rpm using the Multiple Reference Frame (MRF) approach. The surrounding plenum and duct remain stationary. The SST $\(k\text{-}\omega\)$ turbulence model is used.
+A cylindrical rotating region surrounding the rotor rotates at 1500 rpm using the Multiple Reference Frame (MRF) approach. The surrounding plenum and duct remain stationary. The SST $k\text{-}\omega$ turbulence model is used.
 The boundary conditions are summarized below:
 
 | Boundary | Type | Condition |
@@ -762,7 +762,7 @@ The boundary conditions are summarized below:
 | Plenum | wall | No-slip |
 | Cylinder | MRF rotating zone | 1500 rpm |
 
-For each operating point, the volumetric flow rate \(Q\) is extracted. These results are then used to construct the fan characteristic curve, relating the pressure rise to the flow rate.
+For each operating point, the volumetric flow rate Q is extracted. These results are then used to construct the fan characteristic curve, relating the pressure rise to the flow rate.
 
 ### Simulation results
 
@@ -773,9 +773,9 @@ The residuals progressively decrease and stabilize around $10^{-4}$ for most var
 
 #### 2. Near-Wall Mesh Assessment
 
-The near-wall mesh resolution was assessed using the dimensionless wall distance $\(y^+\)$ at the free-delivery operating point. The obtained average value is 3.24, while the maximum reaches 42.04.
+The near-wall mesh resolution was assessed using the dimensionless wall distance $y^+$ at the free-delivery operating point. The obtained average value is 3.24, while the maximum reaches 42.04.
 
-Most of the blade surfaces exhibit relatively low $\(y^+\)$ values, which is suitable for the SST $\(k\text{-}\omega\)$ turbulence model. However, some localized regions present higher values, indicating that the boundary layer is not uniformly resolved across the entire rotor surface.
+Most of the blade surfaces exhibit relatively low $y^+\$ values, which is suitable for the SST $k\text{-}\omega$ turbulence model. However, some localized regions present higher values, indicating that the boundary layer is not uniformly resolved across the entire rotor surface.
 
 Overall, the results suggest a reasonably fine near-wall mesh.
 
