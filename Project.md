@@ -844,7 +844,7 @@ The results obtained for the nine operating points are summarized in the followi
 
 The results were then used to plot the pressure-flow, mechanical power-flow and efficiency-flow characteristic curves. 
 
-![performancecurve.png](images/performancecurve.png
+![performancecurve.png](images/performancecurve.png=
 
 The total pressure rise increases as the volumetric flow rate decreases. This behaviour is consistent with the expected characteristics of an axial fan operating against increasing outlet resistance.
 
@@ -865,7 +865,7 @@ The designed fan was compared with the commercial SPAL VA18-AP71/LL-59A fan usin
 
 The static pressure-flow characteristic of the commercial fan was plotted together with the CFD results to compare their aerodynamic performance.
 
-
+![comparaisonSPAL.png](images/comparaisonSPAL.png)
 
 The comparison highlights a significant difference between the two fans. At the reference operating point of 0.789 m³/s and 73.5 Pa, the CFD design achieves only approximately 0.27 m³/s at the same static pressure. Although the free-delivery flow rate is relatively close to the SPAL reference, the designed fan does not generate sufficient static pressure to reproduce its nominal performance.
 But the commercial fan was used as a reference to establish the design specifications and assess the order of magnitude of the expected performance. 
