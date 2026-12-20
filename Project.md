@@ -786,7 +786,7 @@ Overall, the results suggest a reasonably fine near-wall mesh.
 
 The velocity magnitude field shows an acceleration of the flow through the rotor. Downstream of the rotor, a low-velocity wake develops behind the hub, surrounded by regions of higher velocity. This wake is associated with aerodynamic losses and flow mixing. The velocity distribution highlights the non-uniformity of the flow downstream of the fan.
 
-![velocityfan.png](images/velosityfan.png)
+![velocityfan.png](images/velocityfan.png)
 
 ## 4. Experimentation
 
