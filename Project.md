@@ -646,7 +646,7 @@ $$
 The efficiency of 82.28% is still preliminary. It uses static pressure difference.
 
 
-#### 7. Grid Convergence Index (GCI) Analysis
+### Grid Convergence Index (GCI) Analysis
 
 A grid convergence study was performed to evaluate the sensitivity of the aerodynamic force coefficients to the mesh resolution. Following the methodology presented in the course notebook C2, three meshes were considered: coarse, medium and fine.
 
@@ -859,7 +859,7 @@ Beyond this point, the efficiency decreases as the flow rate is reduced. At high
 Overall, the results provide the preliminary performance characteristics of the designed axial fan and identify its best-efficiency operating region.
 
 
-### Comparison with the commercial SPAL fan
+### 3.5 Comparison with the commercial SPAL fan
 
 The designed fan was compared with the commercial SPAL VA18-AP71/LL-59A fan using the manufacturer's performance data in the suction configuration. This corresponds to a puller installation, where the fan is positioned behind the radiator and draws air through it.
 
