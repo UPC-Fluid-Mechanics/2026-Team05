@@ -704,9 +704,7 @@ The 2D results will thus serve as a reference for assessing the blade profile an
 
 #### CAD description
 
-The 3D geometry of the axial fan will be designed using the methodology presented in the C4 course session. The CAD model consists of a central hub and eight uniformly distributed blades.
-The main geometrical dimensions are based on the selected SPAL reference: an external diameter of 385 mm and a hub diameter of 128 mm.
-The blade geometry is created using the loft tool of Onshape. It uses five sections to create the solid that smothly connect all of them. 
+The 3D rotor geometry was developed following the methodology presented in the C4 course assignment. The blade geometry was generated using five radial airfoil sections, from hub to tip, based on the NACA 65 profiles designed and analysed in D4. Each section has its own chord, camber and stagger angle, determined from the local aerodynamic conditions.
 
 The local blade stagger angle is calculated as:
 
@@ -721,6 +719,20 @@ $$
 | r5 | 0.135 | 29 | 72.21 | 6.98 | **65.23** |
 | r7 | 0.164 | 36 | 69.43 | 5.02 | **64.41** |
 | r9 | 0.193 | 45 | 67.49 | 3.81 | **63.68** |
+
+The five airfoil sections were imported into the CAD environment and positioned at their corresponding radial locations. A loft operation was then used to connect the sections and generate the three-dimensional blade geometry. The resulting blade was then replicated using a circular pattern to obtain the eight-blade rotor.
+
+![blades.png](images/blades.png)
+
+The central hub was designed to support the blades. Its main dimensions and axial extension were inspired by the commercial SPAL fan geometry, in particular the hub diameter and the rear extension required for motor mounting.
+
+![sketch.png](images/sketch.png)
+
+
+Finally, the fluid domain was created following the general approach of the C4 methodology. It includes an upstream region and a downstream region (the rotor region is made in Simscale). Its geometry was adapted to the selected fan configuration.
+This fluid volume will be used to define the computational domain for the 3D CFD simulation.
+
+![fanCAD.png](images/fanCAD.png)
 
 
 #### Mesh description
