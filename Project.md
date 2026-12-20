@@ -844,7 +844,7 @@ The results obtained for the nine operating points are summarized in the followi
 
 The results were then used to plot the pressure-flow, mechanical power-flow and efficiency-flow characteristic curves. 
 
-![performancecurve.png](images/performancecurve.png=
+![performancecurve.png](images/performancecurve.png)
 
 The total pressure rise increases as the volumetric flow rate decreases. This behaviour is consistent with the expected characteristics of an axial fan operating against increasing outlet resistance.
 
