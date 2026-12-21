@@ -170,7 +170,7 @@ In the initial design phase, the complex 3D unsteady flow through the axial car 
   the pitch $t = 2\pi r_m / Z$,
   and the minimum chord $l = t / (t/l)$.
   
-- **Lift Coefficient ($C_L$)**: Ideal lift ($C_D = 0$) is $C_{L,\text{id}} = 2\,\frac{t}{l}\,\cos\beta_\infty(\tan\beta_1 - \tan\beta_2)$, and viscous-corrected lift ($C_D \approx 0.02$) is $C_L = C_{L,\text{id}} - C_D\tan\beta_\infty$, aiming around $C_L \approx 1.0$.
+- **Lift Coefficient ($C_L$)**: Ideal lift ($C_D = 0$) is $C_{L,\text{id}} = 2\frac{t}{l}\cos\beta_\infty(\tan\beta_1 - \tan\beta_2)$, and viscous-corrected lift ($C_D \approx 0.02$) is $C_L = C_{L,\text{id}} - C_D\tan\beta_\infty$, aiming around $C_L \approx 1.0$.
 
 - **Howell's Correlation & Blade Angles**: With zero incidence ($i = 0 \Rightarrow \beta'_1 = \beta_1$), deflection $\varepsilon = \beta_1 - \beta_2$, circular camber line ($a/l = 0.5$), and $n = 0.5$ for a fan cascade:
   $$m = 0.23\left(\frac{2a}{l}\right)^2 + \frac{\beta_2}{500}, \qquad \theta = \frac{\varepsilon}{1 - m(t/l)^n}, \qquad \delta = m\theta(t/l)^n$$
