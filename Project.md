@@ -121,6 +121,7 @@ For the selected nominal flow rate, using the SPAL reference dimensions and a ro
 | Annulus area $A$ | 0.10355 m² |
 | Angular speed $\omega$ | 157.08 rad/s |
 | Axial velocity $c_x$ | 7.62 m/s |
+| Outlet tangential velocity $c_{\theta 2}$ | 3.70 m/s |
 | Mean radius $r_m$ | 0.1434 m |
 | Blade speed $U_m$ (mean) | 22.53 m/s |
 | Blade speed $U_{\mathrm{tip}}$ | 30.24 m/s |
