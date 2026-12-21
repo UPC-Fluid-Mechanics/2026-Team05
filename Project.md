@@ -285,7 +285,7 @@ The main geometrical characteristics are summarized :
 | Fan | Outer diameter | $D$ | 385 mm |
 | Fan | Hub diameter | $D_h$ | 128 mm |
 | Fan | Number of blades | $Z$ | 8 |
-| Hub | Axial length | $L_h$ | 110 mm* |
+| Hub | Axial length | $L_h$ | 110 mm |
 | Blades | Airfoil family | – | NACA 65 |
 | Blades | Number of radial sections | – | 5 |
 | Blades | Relative thickness | $t/c$ | 12% |
