@@ -13,6 +13,8 @@ The objective of this project is to design an axial fan for a car radiator and t
 - SPAL VA18-AP71/LL-59A, Commercial 12 V automotive axial fan - [VA18-AP71-LL-59A-42S.pdf](References/VA18-AP71-LL-59A-42S.pdf)
 - Domo PA66 technical information - [Domo_PA66_TECHNYL_A_218_V30_BK_34NG.pdf](References/Domo_PA66_TECHNYL_A_218_V30_BK_34NG.pdf)
 
+![SPAL.png](images/SPAL.png)
+
 ### 1.2 Target specifications
 
 The SPAL VA18-AP71/LL-59A is used as a commercial benchmark. Its external dimensions and performance curve provide a reference, while the blade geometry will be independently designed.
