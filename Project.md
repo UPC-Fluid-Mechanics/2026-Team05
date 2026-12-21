@@ -673,32 +673,6 @@ $$
 The efficiency of 82.28% is still preliminary. It uses static pressure difference.
 
 
-### Grid Convergence Index (GCI) Analysis
-
-A grid convergence study was performed to evaluate the sensitivity of the aerodynamic force coefficients to the mesh resolution. Following the methodology presented in the course notebook C2, three meshes were considered: coarse, medium and fine.
-
-Since the computational domain is geometrically three-dimensional but represents a two-dimensional flow, the number of faces on the $z$-boundary was used to estimate the number of two-dimensional cells. The corresponding mesh sizes were normalized using the medium mesh as reference:
-
-$$
-h_c=\sqrt{\frac{N_m}{N_c}}, \qquad h_m=1, \qquad h_f=\sqrt{\frac{N_m}{N_f}}
-$$
-
-The resulting characteristic mesh sizes were 1.3729, 1.0000 and 0.6002 for the coarse, medium and fine meshes, respectively.
-
-For each simulation, the mean aerodynamic forces were extracted. The lift and drag coefficients were then calculated using the same reference conditions for all three meshes.
-
-![gci_lift.png](images/gci_lift.png)
-![gci_drag.png](images/gci_drag.png)
-
-The results show that the lift coefficient varies from $0.8275$ on the coarse mesh to $0.8624$ on the medium mesh, before decreasing to $0.7266$ on the fine mesh. Similarly, the drag coefficient decreases from $0.0392$ to $0.0324$ between the coarse and medium meshes, but increases to $0.0486$ on the fine mesh.
-
-Richardson extrapolation and the Grid Convergence Index were used to estimate the remaining discretization uncertainty. The apparent orders of convergence were $2.104$ for the lift coefficient and $1.363$ for the drag coefficient. The fine-grid GCI values were 12.12% for lift and 41.42% for drag.
-
-These results indicate that neither coefficient has reached a clearly mesh-independent value. The non-monotonic evolution of the coefficients, together with the asymptotic ratios of $6.67$ for lift and $1.70$ for drag, suggests that the solutions are not yet within a reliable asymptotic convergence range. The drag coefficient is particularly sensitive to mesh resolution.
-
-Therefore, the finest mesh is retained as the most refined available configuration, but its aerodynamic coefficients should still be considered subject to significant discretization uncertainty. A further refinement study would be required to establish grid independence, especially for drag. Given the time available, the present GCI analysis is used to quantify this limitation rather than to pursue additional mesh refinements.
-
-
 ### 3.3 Preliminary Design and CFD Assessment
 
 | Parameter | Theoretical value | CFD result |
@@ -727,7 +701,33 @@ The next step is therefore to perform a 3D simulation of the complete rotating f
 
 The 2D results will thus serve as a reference for assessing the blade profile and its aerodynamic behaviour, while the 3D simulation will determine whether the complete fan can achieve the required operating point.
 
-### 3.4 3D Fan simulation
+
+### 3.4 Grid Convergence Index (GCI) Analysis
+
+A grid convergence study was performed to evaluate the sensitivity of the aerodynamic force coefficients to the mesh resolution. Following the methodology presented in the course notebook C2, three meshes were considered: coarse, medium and fine.
+
+Since the computational domain is geometrically three-dimensional but represents a two-dimensional flow, the number of faces on the $z$-boundary was used to estimate the number of two-dimensional cells. The corresponding mesh sizes were normalized using the medium mesh as reference:
+
+$$
+h_c=\sqrt{\frac{N_m}{N_c}}, \qquad h_m=1, \qquad h_f=\sqrt{\frac{N_m}{N_f}}
+$$
+
+The resulting characteristic mesh sizes were 1.3729, 1.0000 and 0.6002 for the coarse, medium and fine meshes, respectively.
+
+For each simulation, the mean aerodynamic forces were extracted. The lift and drag coefficients were then calculated using the same reference conditions for all three meshes.
+
+![gci_lift.png](images/gci_lift.png)
+![gci_drag.png](images/gci_drag.png)
+
+The results show that the lift coefficient varies from $0.8275$ on the coarse mesh to $0.8624$ on the medium mesh, before decreasing to $0.7266$ on the fine mesh. Similarly, the drag coefficient decreases from $0.0392$ to $0.0324$ between the coarse and medium meshes, but increases to $0.0486$ on the fine mesh.
+
+Richardson extrapolation and the Grid Convergence Index were used to estimate the remaining discretization uncertainty. The apparent orders of convergence were $2.104$ for the lift coefficient and $1.363$ for the drag coefficient. The fine-grid GCI values were 12.12% for lift and 41.42% for drag.
+
+These results indicate that neither coefficient has reached a clearly mesh-independent value. The non-monotonic evolution of the coefficients, together with the asymptotic ratios of $6.67$ for lift and $1.70$ for drag, suggests that the solutions are not yet within a reliable asymptotic convergence range. The drag coefficient is particularly sensitive to mesh resolution.
+
+Therefore, the finest mesh is retained as the most refined available configuration, but its aerodynamic coefficients should still be considered subject to significant discretization uncertainty. A further refinement study would be required to establish grid independence, especially for drag. Given the time available, the present GCI analysis is used to quantify this limitation rather than to pursue additional mesh refinements.
+
+### 3.5 3D Fan simulation
 
 ### CAD description
 
@@ -890,7 +890,7 @@ Beyond this point, the efficiency decreases as the flow rate is reduced. At high
 Overall, the results provide the preliminary performance characteristics of the designed axial fan and identify its best-efficiency operating region.
 
 
-### 3.5 Comparison with the commercial SPAL fan
+### 3.6 Comparison with the commercial SPAL fan
 
 The designed fan was compared with the commercial SPAL VA18-AP71/LL-59A fan using the manufacturer's performance data in the suction configuration. This corresponds to a puller installation, where the fan is positioned behind the radiator and draws air through it.
 
