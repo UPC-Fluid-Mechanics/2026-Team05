@@ -918,7 +918,7 @@ The instruments proposed for each physical quantity, together with their technic
 
 | Physical quantity | Proposed device | Specifications and installation | Rationale / checks |
 |---|---|---|---|
-| Volumetric flow rate, $Q$ | Bellmouth inlet nozzle, 250 mm throat | At the plenum intake; $C_d \approx 0.98$ (assumed) | Low pressure loss; $Q$ is obtained from the throat pressure differential |
+| Volumetric flow rate, $Q$ | Bellmouth inlet nozzle, 350 mm throat | At the plenum intake; $C_d \approx 0.98$ (assumed) | Low pressure loss; $Q$ is obtained from the throat pressure differential |
 | Flow differential pressure, $\Delta p_Q$ (DPT #1) | [WIKA A2G-50](https://www.wika.com/media/Data-sheets/Pressure/Pressure-sensors/ds_pe8802_en_co.pdf), analogue variant 1 | Ambient to bellmouth throat; 0–10 V; initially 0–250 Pa | 250 Pa corresponds to $Q \approx 0.98$ m³/s (ρ = 1.2 kg/m³); use 0–500 Pa for higher flow rates (up to ≈1.39 m³/s) |
 | Fan differential pressure, $\Delta p_s$ (DPT #2) | WIKA A2G-50, analogue variant 1 | Between upstream and downstream static taps; 0–10 V; provisionally 0–250 Pa | Check peak and sign over the full gate sweep; total pressure rise (≈100 Pa, preliminary) is calculated, not measured directly |
 | Static pressure | Wall static taps | Normal to the wall, burr-free, $d \le 1.5$ mm, $L/d \ge 1.5$ | Limits flow disturbance at the hole |
@@ -940,7 +940,7 @@ For a low-pressure, high-flow axial fan, the most suitable standardised configur
 Ambient → Bellmouth → Plenum chamber    → Fan under test → Blast gate  → Exhaust
                       (honeycomb grid)    (axial fan unit)   (throttle)
 
-IMMAGINE
+![figure3_test_bench_iso5801_v3.png](images/figure3_test_bench_iso5801_v3.png)
 
 *Figure 2. Schematic layout of the plenum-chamber test rig.*
 
@@ -1007,11 +1007,11 @@ Inputs are assumed uncorrelated unless stated. The propagation is first-order: t
 |---|---|---|---|---|---|---|
 | Barometric pressure P_a (Pa) | s/√n | u_cal (TBD) | q/√12 | TBD | Barometer room vs. air at bellmouth inlet | Enters only via ρ: 1 Pa gives ≈ 1.2×10⁻⁵ kg/m³ |
 | Air temperature T_a (K) | s/√n | u_cal (TBD, Pt100) | q/√12 | TBD | Sensor position in intake stream, stratification, motor radiation | T_K = T_°C + 273.15; 1 K gives ≈ 4.1×10⁻³ kg/m³ |
-| Nozzle pressure Δp_n (Pa), ambient to throat taps | s/√n | u_cal (TBD) | q/√12 | TBD (zero drift) | Throat taps (burrs, d < 1.5 mm, L/d < 1.5), tubing leaks, draughts at the reference | Δp_n ≈ 161 Pa; 1 Pa gives ≈ 0.31 % in Q (≈ 0.77 % at 65 Pa) |
-| Fan pressure channel Δp_f (Pa), ambient to plenum taps | s/√n | u_cal (TBD) | q/√12 | TBD (zero drift) | Plenum wall taps, plenum leaks, ambient reference | Separate transducer and taps from Δp_n; 73.5 Pa is the nominal SPAL static pressure, not a bench reading |
+| Nozzle pressure Δp_n (Pa), ambient to throat taps | s/√n | u_cal (TBD) | q/√12 | TBD (zero drift) | Throat taps (burrs, d < 1.5 mm, L/d < 1.5), tubing leaks, draughts at the reference | Δp_n ≈ 142 Pa; 1 Pa gives ≈ 0.31 % in Q (≈ 0.77 % at 17 Pa) |
+| Fan pressure channel Δp_f (Pa), plane 1 to plane 2 taps | s/√n | u_cal (TBD) | q/√12 | TBD (zero drift) | Plenum wall taps, plenum leaks, ambient reference | Separate transducer and taps from Δp_n |
 | Rotational speed N (rpm) | s/√n | u_cal (TBD) | q/√12 (pulses/rev, gate time) | TBD | Alignment of optical head or encoder | ω = 2πN/60 = 157.08 rad/s at 1500 rpm; u_ω/ω = u_N/N |
 | Shaft torque M (N·m) | s/√n | u_cal (TBD) | q/√12 | TBD (zero and thermal) | Coupling misalignment, bearing friction and windage (tare); access TBD | Ideal lower bound M ≥ P_air/ω ≈ 0.51 N·m |
-| Nozzle throat diameter D_n (m) | Spread over positions and angles | u_cal (TBD) | q/√12 | Negligible if thermally stable | Out-of-round throat, surface finish | Nominal 250 mm; 1 mm gives ≈ 0.8 % in Q |
+| Nozzle throat diameter D_n (m) | Spread over positions and angles | u_cal (TBD) | q/√12 | Negligible if thermally stable | Out-of-round throat, surface finish | Nominal 350 mm; 1 mm gives ≈ 0.8 % in Q |
 | Discharge coefficient C_d | Not measured (assumed value) | u_Cd (TBD: calibration or literature) | – | – | Upstream disturbances, bellmouth contour, leaks bypassing the nozzle | Assumed 0.98; Reynolds dependence unchecked (Re_throat ≈ 2.7×10⁵) |
 | DAQ (all electrical channels) | Noise: s/√n | Gain and offset error (TBD) | LSB/√12 | Reference drift (TBD) | Shunt tolerance (4–20 mA), cabling pickup, shared references that may correlate channels | Add once per channel unless the datasheet already includes it |
 
@@ -1088,7 +1088,7 @@ Each bar combines the Type A spread from repeated sweeps with the Type B terms o
 
 ### 4.5.1 Layout and dimensions (preliminary)
 
-IMMAGINE
+![Test_bench_onshape.png](images/Test_bench_onshape.png)
 
 Flow path: ambient → bellmouth → inlet plenum with honeycomb → fan → blast gate → atmosphere. "TBD" marks unconfirmed values.
 
@@ -1098,10 +1098,10 @@ The outlet duct discharges to the atmosphere. As the blast gate is progressively
 Derived quantities at the nominal point:
 
 - Plenum-to-fan-disc area ratio = 1.21 / 0.1164 ≈ 10.4:1 (marginal against the "greater than 10:1" criterion in Section 4.3.1)
-- Plenum-to-nozzle area ratio ≈ 24.7:1
+- Plenum-to-nozzle area ratio ≈ 12.6:1
 - Mean plenum velocity ≈ 0.65 m/s (dynamic pressure ≈ 0.26 Pa)
 - Axial velocity at the fan annulus ≈ 7.62 m/s
-- Throat velocity ≈ 16.4 m/s
+- Throat velocity ≈ 8.4 m/s
 
 ### 4.5.2 Pressure tap planes, references and pressure relations
 
@@ -1120,7 +1120,7 @@ $$\Delta p_0 = \Delta p_s + \tfrac12\rho c_2^2$$
 
 consistent with Eq. (3). In this conditional nominal example: 73.5 + 27.6 = 101.1 Pa (disc) or 73.5 + 34.8 = 108.3 Pa (annulus). Both are close to the ~100 Pa preliminary estimate, but the SPAL static-pressure convention and test configuration are unverified.
 
-Tap construction follows Section 4.2 and *02-Pressure_Measurements.pdf*, pp. 28–35 (small diameter, burr-free, normal to the wall).
+Tap construction follows Section 4.2 (small diameter, burr-free, normal to the wall).
 
 
 ### 4.5.3 User's guide (short)
