@@ -127,34 +127,15 @@ For the selected nominal flow rate, using the SPAL reference dimensions and a ro
 | Flow coefficient $\phi$ | 0.0880 |
 | Pressure coefficient $\psi$ | 0.0228 |
 | Pressure power $Q\Delta p$ | 78.9 W |
+| Inlet relative angle $\beta_1$ | 71.32 deg |
+| Outlet relative angle $\beta_2$ | 67.97 deg |
 
 ### Dimensionless performance coefficients
 ![diagramme_phi_psi.png](images/diagramme_phi_psi.png)
 
 The dimensionless flow coefficient ($\phi$) and pressure coefficient ($\psi$) are used to characterize the operating range of different turbomachines. This operating point lies within the axial fan region of the diagram. This confirms that the selected design parameters are consistent with the expected operating range of an axial fan.
 
-
-### 2.2 Geometry description of all parts of the axial fan
-| Geometry | Preliminary result |
-|----------|-------------------|
-| Tip diameter $D$ | 0.385 m |
-| Hub diameter $D_h$ | 0.128 m |
-| Number of blades | 8 |
-| Inlet relative angle $\beta_1$ | 71.32 deg |
-| Outlet relative angle $\beta_2$ | 67.97 deg |
-
-The axial fan geometry is based on the dimensions of the commercial SPAL VA18-AP71/LL-59A fan.
-The fan has an external diameter of 385 mm and a hub diameter of approximately 128 mm.
-The preliminary design has eight blades distributed uniformly around the hub.
-The blade inlet and outlet angles are determined from the preliminary velocity triangle analysis at the mean radius. 
-
-### 2.3 Materials and characteristics
-
-The fan blades can be made of PA66-GF30 (30% glass fibre reinforced polyamide 66). This material is commonly used in automotive applications, including cooling fans. It offers good mechanical strength, stiffness and thermal resistance, making it suitable for the operating conditions of an automotive radiator fan.
-The material is chsoen according to the technical information provided by [DOMO Chemicals – TECHNYL](https://www.domochemicals.com/).
-
-### 2.4 Mean line analysis
-
+### 2.2 Mean line analysis
 
 ### Theoretical Background & Methodology
 
@@ -206,9 +187,9 @@ For $\beta_1 = 71.32^\circ$, $\beta_2 = 67.97^\circ$, $r_m = 0.1434\ \text{m}$, 
 - **Howell's Correlation Limitation ($t/l \approx 3.26 > 1.5$)**: Howell's correlation was empirically fitted for pitch-to-chord ratios roughly in the **$0.5\text{–}1.5$** range. At **$t/l \approx 3.26$** (and even more at $4.55$), the cascade operates well outside its calibrated range with low solidity and widely spaced blades; therefore, the estimated deviation angle ($\delta$) and derived angles ($\theta$, $\beta'_2$, $\xi$) are **very uncertain** and should be cross-checked with isolated-airfoil theory or CFD.
 
 
-### D3 — Radial Equilibrium Design (Free Vortex Analysis)
+### 2.3 Radial Equilibrium Design (Free Vortex Analysis)
 
-#### 1. Theoretical Framework (Adapted from Lewis, *RE-DES*)
+### Theoretical Framework (Adapted from Lewis, *RE-DES*)
 In the inverse radial equilibrium formulation for a rotor, the axial velocity profile $c_x(r)$ is obtained from the prescribed swirl distribution $c_\theta(r)$:
 
 $$\frac{\mathrm{d}}{\mathrm{d}r}\,c_x(r)^2 = 2\left(\omega - \frac{c_\theta(r)}{r}\right)\frac{\mathrm{d}(r c_\theta(r))}{\mathrm{d}r}$$
@@ -223,7 +204,7 @@ $$\sigma = \frac{\cos\beta_1(\tan\beta_1 - \tan\beta_2)}{2\,DF - 2\left[1 - \fra
 
 ---
 
-#### 2. Operating Point & Global Results
+### Operating Point & Global Results
 - **Geometry & kinematics**: $r_h = 0.064\ \text{m}$, $r_t = 0.1925\ \text{m}$ ($h = 0.3325$), $r_{\mathrm{rms}} = 0.1434\ \text{m}$, $Z = 8$, $\omega = 1500\ \text{rpm}$, $c_{\theta,\mathrm{rms}} = 3.6984\ \text{m/s}$, $c_{x,\mathrm{rms}} = 7.6197\ \text{m/s}$.
 - **Swirl law**: Free vortex with $B = 0.5305\ \text{m}^2/\text{s}$ and $k = 58.0595\ \text{m}^2/\text{s}^2$.
 - **Flow & pressure performance**:
@@ -234,7 +215,7 @@ $$\sigma = \frac{\cos\beta_1(\tan\beta_1 - \tan\beta_2)}{2\,DF - 2\left[1 - \fra
 
 ---
 
-#### 3. Spanwise Summary (All Stations)
+### Spanwise Summary (All Stations)
 
 | Sec | Radius (m) | c_theta (m/s) | c_x (m/s) | alpha_2 (deg) | beta_1 (deg) | beta_2 (deg) | beta_m (deg) | Solidity | CL | Chord (mm) | Wm (m/s) | Delta p0_Euler (Pa) | Delta_p0_loss (Pa) | Delta_p0_net (Pa) | efficiency | Reynolds number |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -254,16 +235,16 @@ $$\sigma = \frac{\cos\beta_1(\tan\beta_1 - \tan\beta_2)}{2\,DF - 2\left[1 - \fra
 - **Spanwise loading & net pressure**: Lift is strongly skewed from $C_L = 0.089$ at the hub to $C_L = 1.239$ at the tip (increasing tip stall and noise risk), while viscous losses pull the average net pressure rise down to $93.48\ \text{Pa}$, so reaching $100\ \text{Pa}$ net requires iterating on the target Euler pressure rise (or $B$).
 
 
-### Direct Radial Equilibrium Method & Inverse–Direct Verification
+### 2.4 Direct Radial Equilibrium Method & Inverse–Direct Verification
 
-#### 1. Method & Purpose
+### Method & Purpose
 The direct radial equilibrium solver reformulates the rotor equilibrium problem in differential form to reconstruct the spanwise axial velocity $c_x(r)$ from a prescribed relative outlet flow-angle distribution $\beta_2(r)$ (interpolated via `CubicSpline` onto $m = 600$ radial points). At each iteration, the integral term $L(r)$ is updated with under-relaxation alongside $(K_1, K_2)$ until convergence ($\text{tol} = 10^{-6}$), from which the tangential velocity $c_\theta(r) = \omega r - c_x\tan\beta_2$ and local Euler pressure rise $\Delta p_0(r) = \rho\omega r c_\theta(r)$ are recovered.
 
 Running this direct check after the inverse free-vortex design serves two purposes:
 - **Numerical closure**: Confirming that the discretization, spline interpolation, and root-finding/iterative constants do not introduce drift between the design specification and the resulting flow field.
 - **Physical consistency**: Verifying that the $\beta_2(r)$ blade-exit angle distribution actually sustains the target mass flow rate ($Q = 0.789\ \text{m}^3/\text{s}$, $2840.4\ \text{m}^3/\text{h}$) and area-weighted pressure rise ($\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$) under radial equilibrium.
 
-#### 2. Convergence & Global Agreement with the Inverse Design
+### Convergence & Global Agreement with the Inverse Design
 - **Convergence**: Reached in **15 iterations** ($K_1 = 7.619752$, $K_2 = 7.619748$, final error `9.05e-05 %`).
 - **Mass flow & head**: $Q_{\text{calc}} = 2840.4\ \text{m}^3/\text{h}$ (`error = 6.98e-05 %` vs. target) and $\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$ (`error = 0.00 %` vs. target), matching the `0.0e+00 %` flow error obtained in the inverse `brentq` formulation.
 
@@ -280,10 +261,49 @@ Running this direct check after the inverse free-vortex design serves two purpos
 | 8 | 0.178 | 7.620 | 2.977 | 74.774 | 73.061 | 99.997 |
 | 9 | 0.193 | 7.620 | 2.756 | 75.856 | 74.503 | 99.998 |
 
-#### 3. Analysis of Results vs. Inverse Design
+### Analysis of Results vs. Inverse Design
 - **Spanwise fidelity**: Across all ten stations, $c_x$ stays flat at $7.620\ \text{m/s}$, $c_\theta$ decays strictly as $B/r$ (from $8.289\ \text{m/s}$ at the hub to $2.756\ \text{m/s}$ at the tip), and $\beta_1$ matches the inverse angles to three decimal places.
 - **Residual discretization ripple**: Local $\Delta p_0$ sits at $99.996\text{–}100.000\ \text{Pa}$ (`~0.004 %` max deviation), showing minor spline/finite-difference sensitivity on $\mathrm{d}(r\tan\beta_2)/\mathrm{d}r$ that has no practical impact on performance.
 - **What the check does not resolve**: Because the direct solver evaluates Euler equilibrium from $\beta_2(r)$ without profile-loss feedback, it confirms mathematical invertibility of the free-vortex kinematics rather than manufacturability—leaving hub chord/solidity, tip-skewed $C_L$, and the $93.48\ \text{Pa}$ net pressure rise as open design constraints.
+
+
+### 2.5 Geometry description of all parts of the axial fan
+
+The designed fan is inspired by the commercial SPAL VA18-AP71/LL-59A, used as a dimensional and performance reference.
+
+The fan consists of a central hub and eight equally spaced blades. The blades will be designed using five radial NACA 65 airfoil sections, with spanwise variations in chord length, camber and stagger angle.
+The main components of the assembly are:
+- **Hub:** central cylindrical body supporting the blades, with a rear axial extension intended to accommodate the motor.
+- **Blades:** eight twisted and cambered blades designed from the radial aerodynamic analysis.
+- **Shroud:** outer enclosure surrounding the rotor and guiding the airflow.
+- **Motor and supports:** intended to complete the mechanical assembly. They are not explicitly included in the current aerodynamic CFD model.
+
+The main geometrical characteristics are summarized :
+
+| Component | Parameter | Symbol | Value |
+|---|---|---|---:|
+| Fan | Outer diameter | $D$ | 385 mm |
+| Fan | Hub diameter | $D_h$ | 128 mm |
+| Fan | Number of blades | $Z$ | 8 |
+| Hub | Axial length | $L_h$ | 110 mm* |
+| Blades | Airfoil family | – | NACA 65 |
+| Blades | Number of radial sections | – | 5 |
+| Blades | Relative thickness | $t/c$ | 12% |
+| Blades | Chord length range | $c$ | 28–45 mm |
+| Blades | Stagger angle range | $\xi$ | 63.68–70.66° |
+| Blades | Maximum camber range | $f_{\max}/c$ | 1.99–3.11% |
+
+The blade profiles were generated using a NACA 65-based geometry with a relative thickness of 12%  using the NeuralFoil aerodynamic analysis tool. For each section, a target lift coefficient was selected according to the local design conditions, and the corresponding camber and design angle of attack were determined.
+
+The lift coefficient was evaluated as a function of the angle of attack to identify a suitable operating point on the pre-stall part of the aerodynamic curve. The resulting camber varies along the blade span, from 1.99% to 3.11% of the chord. 
+
+
+
+
+### 2.6 Materials and characteristics
+
+The fan blades can be made of PA66-GF30 (30% glass fibre reinforced polyamide 66). This material is commonly used in automotive applications, including cooling fans. It offers good mechanical strength, stiffness and thermal resistance, making it suitable for the operating conditions of an automotive radiator fan.
+The material is chsoen according to the technical information provided by [DOMO Chemicals – TECHNYL](https://www.domochemicals.com/). Its mechanical properties are not directly considered in the present CFD simulations, which assume rigid surfaces.
 
 
  
@@ -728,8 +748,12 @@ The central hub was designed to support the blades. Its main dimensions and axia
 
 ![sketch.png](images/sketch.png)
 
+The fluid domain was created following the C4 methodology and adapted to the selected suction configuration, with the fan positioned downstream of the radiator.
+It consists of three main regions:
+- **Upstream plenum:** a large-volume region allowing the incoming flow to develop before reaching the rotor. It has a length of 0.55 m and a height of 0.70 m.
+- **Rotating region:** a cylindrical fluid volume surrounding the rotor, with an axial width of 0.03 m and a radius of 0.193 m. It is defined separately in SimScale and modelled using the Multiple Reference Frame (MRF) approach.
+- **Downstream duct:** a narrower passage guiding the flow after the rotor. It has a length of 0.60 m and a height of 0.196 m.
 
-Finally, the fluid domain was created following the general approach of the C4 methodology. It includes an upstream region and a downstream region (the rotor region is made in Simscale). Its geometry was adapted to the selected fan configuration.
 This fluid volume will be used to define the computational domain for the 3D CFD simulation.
 
 ![fanCAD.png](images/fanCAD.png)
