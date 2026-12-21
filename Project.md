@@ -297,7 +297,7 @@ The blade profiles were generated using a NACA 65-based geometry with a relative
 
 The lift coefficient was evaluated as a function of the angle of attack to identify a suitable operating point on the pre-stall part of the aerodynamic curve. The resulting camber varies along the blade span, from 1.99% to 3.11% of the chord. 
 
-
+![exnaca.png](images/exnaca.png)
 
 
 ### 2.6 Materials and characteristics
