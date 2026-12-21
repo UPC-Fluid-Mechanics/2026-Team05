@@ -134,35 +134,7 @@ For the selected nominal flow rate, using the SPAL reference dimensions and a ro
 | Outlet relative angle $\beta_2$ | 67.97 deg |
 
 
-<table>
-  <tr>
-    <td width="50%" valign="middle">
-
-      <table>
-        <tr><th>Quantity</th><th>Preliminary result</th></tr>
-        <tr><td>Annulus area $A$</td><td>0.10355 m²</td></tr>
-        <tr><td>Angular speed $\omega$</td><td>157.08 rad/s</td></tr>
-        <tr><td>Axial velocity $c_x$</td><td>7.62 m/s</td></tr>
-        <tr><td>Outlet tangential velocity $c_{\theta 2}$</td><td>3.70 m/s</td></tr>
-        <tr><td>Mean radius $r_m$</td><td>0.1434 m</td></tr>
-        <tr><td>Mean blade speed $U_m$</td><td>22.53 m/s</td></tr>
-        <tr><td>Tip blade speed $U_{\mathrm{tip}}$</td><td>30.24 m/s</td></tr>
-        <tr><td>Inlet relative velocity $W_1$</td><td>23.79 m/s</td></tr>
-        <tr><td>Outlet relative velocity $W_2$</td><td>20.32 m/s</td></tr>
-        <tr><td>Flow coefficient $\phi$</td><td>0.0880</td></tr>
-        <tr><td>Pressure coefficient $\psi$</td><td>0.0228</td></tr>
-        <tr><td>Pressure power $Q\Delta p$</td><td>78.9 W</td></tr>
-        <tr><td>Inlet relative angle $\beta_1$</td><td>71.32°</td></tr>
-        <tr><td>Outlet relative angle $\beta_2$</td><td>67.97°</td></tr>
-      </table>
-
-    </td>
-    <td width="50%" valign="middle" align="center">
-      <img src="images/velocity_triangle.png" width="100%">
-    </td>
-  </tr>
-</table>
-
+![velocity_triangle.png](images/velocity_triangle.png)
 
 
 ### Dimensionless performance coefficients
