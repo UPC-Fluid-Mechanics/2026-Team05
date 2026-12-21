@@ -912,26 +912,21 @@ To characterise and evaluate fan performance in accordance with ISO 5801 and AMC
 
 ### 4.2 Proposed Instrumentation for Measurement and Data Acquisition
 
-The measurement chain follows the standard logical flow: physical sensor → analogue transducer → data acquisition (DAQ) system → post-processing and error analysis (Figure 1).
-
-```text
-Physical sensor  →  Analogue transducer  →  DAQ board                →  Processing
-                                            (e.g. National Instruments)   (Python / PC)
-```
-
-*Figure 1. Measurement and data acquisition chain.*
+The measurement chain follows the standard logical flow: physical sensor → analogue transducer → data acquisition (DAQ) system → post-processing and error analysis.
 
 The instruments proposed for each physical quantity, together with their technical specifications and the rationale for their selection, are listed in Table 2.
 
-| Physical quantity | Proposed device / sensor | Specifications and rationale |
-|---|---|---|
-| Volumetric flow rate, $Q$ | Bellmouth inlet nozzle | Installed at the intake of the plenum chamber. The bellmouth offers a high discharge coefficient ($C_d \approx 0.98$) and minimal pressure loss, avoiding throttling of the flow at high flow rates (0.5-2.5 m³/s). |
-| Differential pressure, $\Delta p$ | WIKA differential pressure transmitter (air2guide A2G-50 or DPT-10/20 series) | High-accuracy piezoresistive sensor for low differential pressures in air. Selectable full scale 0–250 Pa or 0–500 Pa; analogue output 4–20 mA or 0–10 V. The selected range must be verified against the design pressure rise ($\Delta p_0 \approx$ 100–120 Pa). |
-| Static pressure taps | Wall static taps | Holes normal to the chamber wall, small diameter ($d < 1.5$ mm) with burr-free edges to avoid recirculation or parasitic vortices in the cavity that would alter the measurement ($L/d < 1.5$). |
-| Temperature, $T_a$ | Pt100 resistance thermometer (or Type T/K thermocouple) | High-accuracy sensor (±0.1 °C) placed in the intake flow to continuously correct air density and viscosity. |
-| Rotational speed, $N$ | Laser optical tachometer / incremental encoder | Contactless speed detection on the shaft, so as not to introduce parasitic friction in the torque measurement. |
-| Torque, $M$ | Strain-gauge dynamic torque transducer | Flanged between the driving electric motor and the fan shaft. |
-| Data acquisition (DAQ) | Multifunction DAQ board (e.g. National Instruments / Modbus) | Converts analogue signals into digital inputs, which are distributed and processed in Python. |
+| Physical quantity | Proposed device | Specifications and installation | Rationale / checks |
+|---|---|---|---|
+| Volumetric flow rate, $Q$ | Bellmouth inlet nozzle, 250 mm throat | At the plenum intake; $C_d \approx 0.98$ (assumed) | Low pressure loss; $Q$ is obtained from the throat pressure differential |
+| Flow differential pressure, $\Delta p_Q$ (DPT #1) | [WIKA A2G-50](https://www.wika.com/media/Data-sheets/Pressure/Pressure-sensors/ds_pe8802_en_co.pdf), analogue variant 1 | Ambient to bellmouth throat; 0–10 V; initially 0–250 Pa | 250 Pa corresponds to $Q \approx 0.98$ m³/s (ρ = 1.2 kg/m³); use 0–500 Pa for higher flow rates (up to ≈1.39 m³/s) |
+| Fan differential pressure, $\Delta p_s$ (DPT #2) | WIKA A2G-50, analogue variant 1 | Between upstream and downstream static taps; 0–10 V; provisionally 0–250 Pa | Check peak and sign over the full gate sweep; total pressure rise (≈100 Pa, preliminary) is calculated, not measured directly |
+| Static pressure | Wall static taps | Normal to the wall, burr-free, $d \le 1.5$ mm, $L/d \ge 1.5$ | Limits flow disturbance at the hole |
+| Barometric pressure, $P_a$ | [Vaisala PTB110](https://docs.vaisala.com/api/khub/documents/1Y1omF5yuNgz35TAIYUPJg/content) | 600–1100 hPa absolute; 0–5 V; in the test room, away from intake and discharge jet | Needed for air density |
+| Air temperature, $T_a$ | [WIKA TR40](https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6040_en_co.pdf), Pt100 Class AA, 4-wire | In the incoming air upstream of the bellmouth, clear of walls | Probe tolerance ±0.134 °C at 20 °C; accuracy of the full chain still to be verified |
+| Rotational speed, $N$ | [Monarch ROS-W](https://monarchinstrument.com/product/ros-remote-optical-led-sensor/) optical LED sensor | One reflective mark on the hub; 1 pulse/rev (25 Hz at 1500 rpm) | Non-contact, adds no load to the shaft |
+| Torque, $M$ | [HBK T22](https://www.hbkworld.com/en/products/transducers/torque/rotating/t22), 2 or 5 N·m | Between motor and fan shaft, with suitable couplings; ±10 V | Only if the shaft is accessible; select rating from peak torque, including start-up. Without it, shaft power and efficiency cannot be determined |
+| Data acquisition | [NI cDAQ-9174](https://www.ni.com/en-gb/shop/model/cdaq-9174.html) | [NI-9205](https://www.ni.com/docs/en-US/bundle/ni-9205-specs/page/specs.html): 3 voltage channels (4 with torque); [NI-9217](https://www.ni.com/en/shop/hardware/temperature/model-ni-9217): Pt100; [NI-9401](https://www.ni.com/en/support/documentation/supplemental/18/cdaq-module-support-for-accessing-on-board-counters.html): speed pulses | Data processed in Python; external sensor supplies required; check ROS-W output against 5 V TTL input |
 
 *Table 2. Proposed instrumentation*
 
@@ -941,10 +936,11 @@ The instruments proposed for each physical quantity, together with their technic
 
 For a low-pressure, high-flow axial fan, the most suitable standardised configuration according to ISO 5801:2019 is the plenum-chamber test rig on the inlet side (Installation Category A or C). The layout is shown schematically in Figure 2.
 
-```text
+
 Ambient → Bellmouth → Plenum chamber    → Fan under test → Blast gate  → Exhaust
                       (honeycomb grid)    (axial fan unit)   (throttle)
-```
+
+IMMAGINE
 
 *Figure 2. Schematic layout of the plenum-chamber test rig.*
 
@@ -983,3 +979,155 @@ $$
 Equation (10b) follows from (10a) since $Y = \Delta p_0 / \rho$ and the density is unchanged by the rescaling. Equation (12) states that the efficiency is invariant under the rescaling.
 
 Rescaled points are then used to build the performance curves of the fan at the reference speed: total pressure rise $\Delta p_0$ versus $Q$, absorbed power $P_m$ versus $Q$, and efficiency $\eta$ versus $Q$.
+
+## 4.4 Errors Identification and Propagation
+
+### 4.4.1 Basis and status of the nominal point
+
+The uncertainty analysis is evaluated at the nominal point of Sections 1.2 and 2.1:
+
+- Flow rate Q = 0.789 m³/s
+- Static pressure Δp_s = 73.5 Pa
+- Total pressure Δp_0 ≈ 100 Pa (preliminary estimate)
+- Reference speed N₀ = 1500 rpm
+- Tip / hub diameters 385 / 128 mm
+
+Where instrument specifications are unknown, uncertainties are kept symbolic. No accuracy values are assumed.
+
+**Method** Each input has a standard uncertainty u(x) that combines:
+
+- **Type A:** repeatability, s/√n from n repeated readings.
+- **Type B:** calibration, resolution (step q gives q/√12, rectangular), drift and installation effects.
+
+Inputs are assumed uncorrelated unless stated. The propagation is first-order: the uncertainty of a result is the quadrature sum of each input uncertainty multiplied by its sensitivity coefficient. The Type B distributions and the coverage factor are to be confirmed against E2.
+
+### 4.4.2 Uncertainty budget
+
+| Input | Type A (repeatability) | Type B: calibration | Type B: resolution | Type B: drift | Installation effects | Notes at nominal point |
+|---|---|---|---|---|---|---|
+| Barometric pressure P_a (Pa) | s/√n | u_cal (TBD) | q/√12 | TBD | Barometer room vs. air at bellmouth inlet | Enters only via ρ: 1 Pa gives ≈ 1.2×10⁻⁵ kg/m³ |
+| Air temperature T_a (K) | s/√n | u_cal (TBD, Pt100) | q/√12 | TBD | Sensor position in intake stream, stratification, motor radiation | T_K = T_°C + 273.15; 1 K gives ≈ 4.1×10⁻³ kg/m³ |
+| Nozzle pressure Δp_n (Pa), ambient to throat taps | s/√n | u_cal (TBD) | q/√12 | TBD (zero drift) | Throat taps (burrs, d < 1.5 mm, L/d < 1.5), tubing leaks, draughts at the reference | Δp_n ≈ 161 Pa; 1 Pa gives ≈ 0.31 % in Q (≈ 0.77 % at 65 Pa) |
+| Fan pressure channel Δp_f (Pa), ambient to plenum taps | s/√n | u_cal (TBD) | q/√12 | TBD (zero drift) | Plenum wall taps, plenum leaks, ambient reference | Separate transducer and taps from Δp_n; 73.5 Pa is the nominal SPAL static pressure, not a bench reading |
+| Rotational speed N (rpm) | s/√n | u_cal (TBD) | q/√12 (pulses/rev, gate time) | TBD | Alignment of optical head or encoder | ω = 2πN/60 = 157.08 rad/s at 1500 rpm; u_ω/ω = u_N/N |
+| Shaft torque M (N·m) | s/√n | u_cal (TBD) | q/√12 | TBD (zero and thermal) | Coupling misalignment, bearing friction and windage (tare); access TBD | Ideal lower bound M ≥ P_air/ω ≈ 0.51 N·m |
+| Nozzle throat diameter D_n (m) | Spread over positions and angles | u_cal (TBD) | q/√12 | Negligible if thermally stable | Out-of-round throat, surface finish | Nominal 250 mm; 1 mm gives ≈ 0.8 % in Q |
+| Discharge coefficient C_d | Not measured (assumed value) | u_Cd (TBD: calibration or literature) | – | – | Upstream disturbances, bellmouth contour, leaks bypassing the nozzle | Assumed 0.98; Reynolds dependence unchecked (Re_throat ≈ 2.7×10⁵) |
+| DAQ (all electrical channels) | Noise: s/√n | Gain and offset error (TBD) | LSB/√12 | Reference drift (TBD) | Shunt tolerance (4–20 mA), cabling pickup, shared references that may correlate channels | Add once per channel unless the datasheet already includes it |
+
+Two installation effects are carried through the propagation:
+
+- **Plenum leakage:** Q_fan = Q_n + Q_leak, so leaks bias the nozzle flow low. It enters as a one-sided correction with uncertainty u_leak, measured by the leak check of Section 4.5.5.
+- **Pressure taps:** each tap set adds its own installation term to its own channel.
+
+### 4.4.3 First-order propagation
+
+**Density and viscosity.** T_a in kelvin for density and in °C for the viscosity correlation:
+
+$$\rho = \frac{P_a}{R\,T_a}, \qquad \mu = (17.1 + 0.048\,T_{°C})\times10^{-6}$$
+
+The relative uncertainty of ρ is the quadrature sum of u(P_a)/P_a and u(T_a)/T_a. At about 20 °C, u_μ/μ ≈ 0.27 % per kelvin of u_T. The viscosity enters only the Reynolds-number check.
+
+**Volumetric flow** (A_n = πD_n²/4):
+
+$$Q = C_d A_n \sqrt{\frac{2\Delta p_n}{\rho}}$$
+
+Relative contributions to u_Q/Q: u_Cd/C_d, 2·u_D/D_n, ½·u_Δpn/Δp_n, ½·u_ρ/ρ, and u_leak/Q, combined in quadrature. A compressibility correction of order 0.06 % at 161 Pa is to be included or bounded.
+
+**Fan total pressure.** If p_s2 ≈ p_a at the fan outlet and p_t1 ≈ p_1 in the plenum (Section 4.5.2), Δp_0 ≈ Δp_f + T. Under those conditions, the dynamic term, with c₂ = Q/A₂, is independent of ρ:
+
+$$T = \tfrac12\rho c_2^2 = C_d^2\left(\frac{A_n}{A_2}\right)^2\Delta p_n \approx 27.6\ \text{Pa}\ \ (A_2 = \text{tip disc})$$
+
+Writing T this way avoids counting the shared inputs (ρ, C_d, D_n, Δp_n) twice. u(Δp_0) combines u(Δp_f) with u(T), where u(T)/T collects 2·u_Cd/C_d, 4·u_D/D_n, 2·u_A2/A₂ and u_Δpn/Δp_n.
+
+**Shaft power.** Computed as torque × angular speed only, never from electrical power:
+
+$$P_m = M\omega, \qquad \frac{u_{P_m}}{P_m} = \sqrt{\left(\frac{u_M}{M}\right)^2 + \left(\frac{u_N}{N}\right)^2}$$
+
+If torque cannot be measured, P_m and η are not reported. Report the Q curve and, where Δp_0 can be determined, the Δp_0 curve (air power Q·Δp_0 ≈ 79.8 W in the nominal example).
+
+**Efficiency.** η = Δp_0·Q/(M·ω). For the nominal pressure approximation above, differentiating with respect to the independent inputs gives the sensitivity coefficients below, with f = T/Δp_0 ≈ 0.27. These multiply the relative uncertainty of each input before the quadrature sum, so shared inputs are not double-counted.
+
+| Input | Coefficient on u_x/x | At nominal |
+|---|---:|---:|
+| Δp_f | Δp_f/Δp_0 = 1 − f | 0.73 |
+| Δp_n | f + ½ | 0.77 |
+| C_d | 2f + 1 | 1.55 |
+| D_n | 4f + 2 | 3.09 |
+| A₂ | 2f | 0.55 |
+| ρ | ½ | 0.50 |
+| M | 1 | 1.00 |
+| N | 1 | 1.00 |
+
+The nozzle geometry and C_d dominate unless the transmitters are poor. Leakage adds u_leak/Q as a further term.
+
+**Speed correction to N₀.** Eqs. (9)–(12) are applied to the propagated quantities, with N₀ a fixed setpoint (u_N0 = 0):
+
+| Corrected quantity | Scaling | Added term from N |
+|---|---|---|
+| Q₀ | × (N₀/N)¹ | u_N/N |
+| Δp_0,0 | × (N₀/N)² | 2·u_N/N |
+| P_m,0 | × (N₀/N)³ | **net exponent 2**, so 2·u_N/N |
+| η₀ | invariant | sensitivity to N stays −1 |
+
+The power exponent is net 2 because P_m = Mω already contains N. Propagating u_Pm and then multiplying by 3 would double-count u_N.
+
+### 4.4.4 Specification of the future performance curves
+
+No data are plotted here. When test data exist, the curves are drawn at N₀ with uncertainty bars at every point (the relative sensitivity grows at low Δp_n):
+
+- **Δp_0,0 vs Q₀:** horizontal bars u_Q0, vertical bars u_Δp0,0.
+- **P_m,0 vs Q₀:** vertical bars, only if torque is available.
+- **η vs Q₀:** vertical bars, only if torque is available.
+
+Each bar combines the Type A spread from repeated sweeps with the Type B terms of the budget. The expanded uncertainty and coverage factor are confirmed with E2. SPAL points are overlaid with a distinct marker and labelled as manufacturer reference, not lab data.
+
+---
+
+## 4.5 Design of Test Bench and User's Guide
+
+### 4.5.1 Layout and dimensions (preliminary)
+
+IMMAGINE
+
+Flow path: ambient → bellmouth → inlet plenum with honeycomb → fan → blast gate → atmosphere. "TBD" marks unconfirmed values.
+
+The outlet duct discharges to the atmosphere. As the blast gate is progressively closed, the flow resistance increases, shifting the fan operating point and allowing measurements at different flow rates.
+
+
+Derived quantities at the nominal point:
+
+- Plenum-to-fan-disc area ratio = 1.21 / 0.1164 ≈ 10.4:1 (marginal against the "greater than 10:1" criterion in Section 4.3.1)
+- Plenum-to-nozzle area ratio ≈ 24.7:1
+- Mean plenum velocity ≈ 0.65 m/s (dynamic pressure ≈ 0.26 Pa)
+- Axial velocity at the fan annulus ≈ 7.62 m/s
+- Throat velocity ≈ 16.4 m/s
+
+### 4.5.2 Pressure tap planes, references and pressure relations
+
+| Plane | Location | Measures |
+|---|---|---|
+| 0 | Ambient, outside the rig | Reference for both transducers; P_a and T_a. All gauge pressures are relative to p_a |
+| N | Nozzle throat, wall static taps | Δp_n = p_a − p_N, giving Q |
+| 1 | Plenum wall, downstream of the honeycomb, near the fan, low-velocity region | Δp_f = p_a − p_1; dynamic pressure negligible, so p_t1 ≈ p_1 |
+| 2 | Fan outlet, upstream of blast gate | p_s2 is not assumed equal to p_a across the sweep |
+
+**Outlet area A₂ (TBD):** either the full tip disc, 0.1164 m² (c₂ = 6.78 m/s, ½ρc₂² = 27.6 Pa), or the annulus, 0.1036 m² (c₂ = 7.62 m/s, ½ρc₂² = 34.8 Pa).
+
+The outlet duct discharges to the atmosphere, but this does not fix the static pressure at the fan outlet upstream of the blast gate. The ambient-to-plenum channel Δp_f does not by itself give the fan static pressure. For illustration only, if p_s2 ≈ p_a and p_t1 ≈ p_1, then p_t2 ≈ ½ρc₂² (gauge), Δp_s ≈ Δp_f, and
+
+$$\Delta p_0 = \Delta p_s + \tfrac12\rho c_2^2$$
+
+consistent with Eq. (3). In this conditional nominal example: 73.5 + 27.6 = 101.1 Pa (disc) or 73.5 + 34.8 = 108.3 Pa (annulus). Both are close to the ~100 Pa preliminary estimate, but the SPAL static-pressure convention and test configuration are unverified.
+
+Tap construction follows Section 4.2 and *02-Pressure_Measurements.pdf*, pp. 28–35 (small diameter, burr-free, normal to the wall).
+
+
+### 4.5.3 User's guide (short)
+
+1. **Mount and guard.** Fit the fan to the plenum wall opening and secure the connections. Fit inlet and outlet guards (tip speed ≈ 30.2 m/s at 1500 rpm). Lock out the 12 V supply, with an emergency stop and a cleared test area.
+2. **Leak check.** Blank the throat, depress the plenum to the test envelope and check pressure hold. Trace leaks with a smoke pencil and seal them. The acceptance leak level is TBD and is recorded as u_leak.
+3. **Zero and calibrate.** Fan off and doors closed, open both ports of each transmitter to the same ambient reference and log offsets after thermal settling. Check the Pt100, tachometer and torque zero (and calibration, if available). Measure D_n at several positions. Record P_a and T_a.
+4. **Vary load within safe limits.** Run at N₀ = 1500 rpm after warm-up. Adjust the blast gate through the planned points, keeping every reading below transmitter full scale and motor limits (TBD). Avoid prolonged operation near blocked conditions. The number of points is a team choice (TBD).
+5. **Log stable repeat readings.** At each point, wait for N and the pressures to stabilise (threshold TBD), then log n repeats of P_a, T_a, Δp_n, Δp_f, N and M (n and sampling rate TBD). Repeat the sweep in both directions to check hysteresis.
+6. **Process.** Compute ρ, μ, Q, Δp_0, ω, P_m and η where the required measurements are available, then rescale to N₀ with Eqs. (9)–(12). Use the pressure approximation in Section 4.5.2 only where its assumptions are verified. Propagate uncertainties as in Section 4.4 and plot the curves with bars. Check the throat Reynolds number against the assumed C_d.
