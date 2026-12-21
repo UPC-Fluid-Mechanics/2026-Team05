@@ -1103,18 +1103,6 @@ The nozzle geometry and C_d dominate unless the transmitters are poor. Leakage a
 
 The power exponent is net 2 because P_m = Mω already contains N. Propagating u_Pm and then multiplying by 3 would double-count u_N.
 
-### 4.4.4 Specification of the future performance curves
-
-No data are plotted here. When test data exist, the curves are drawn at N₀ with uncertainty bars at every point (the relative sensitivity grows at low Δp_n):
-
-- **Δp_0,0 vs Q₀:** horizontal bars u_Q0, vertical bars u_Δp0,0.
-- **P_m,0 vs Q₀:** vertical bars, only if torque is available.
-- **η vs Q₀:** vertical bars, only if torque is available.
-
-Each bar combines the Type A spread from repeated sweeps with the Type B terms of the budget. The expanded uncertainty and coverage factor are confirmed with E2. SPAL points are overlaid with a distinct marker and labelled as manufacturer reference, not lab data.
-
----
-
 ## 4.5 Design of Test Bench and User's Guide
 
 ### 4.5.1 Layout and dimensions (preliminary)
