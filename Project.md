@@ -142,11 +142,26 @@ For the selected nominal flow rate, using the SPAL reference dimensions and a ro
 
 The dimensionless flow coefficient ($\phi$) and pressure coefficient ($\psi$) are used to characterize the operating range of different turbomachines. This operating point lies within the axial fan region of the diagram. This confirms that the selected design parameters are consistent with the expected operating range of an axial fan.
 
-## Mean-Line 2D Cascade Sizing & Velocity Triangles
+## Mean-Line 2D Cascade Sizing (D2)
 
-This section documents the preliminary mean-line sizing ($r_m = 0.1434\text{ m}$, $Z = 8$, $N = 1500\text{ RPM}$) and the resulting velocity triangles for the axial radiator fan rotor.
+This section documents the velocity triangles at the mean radius ($r_m = 0.1434\text{ m}$, $Z = 8$, $N = 1500\text{ RPM}$) and the preliminary two-dimensional cascade sizing for the radiator fan rotor, following the diffusion-factor and lift-loading workflow from Dixon & Hall and Lewis (1996).
 
-### 1. Velocity Triangles ($N = 1500\text{ RPM}$)
+### 1. Design Inputs
+
+| Parameter | Symbol | Value |
+| :--- | :---: | :---: |
+| Blade count | $Z$ | `8` |
+| Mean radius | $r_m$ | `0.1434 m` |
+| Rotational speed | $N$ | `1500 RPM` |
+| Inlet relative flow angle | $\beta_1$ | `71.32°` |
+| Outlet relative flow angle | $\beta_2$ | `67.97°` |
+| Assumed drag coefficient | $C_D$ | `0.02` |
+| Target lift coefficient | $C_{L,\text{target}}$ | `0.80` |
+| Baseline diffusion factor limit | $DF_{\text{obj}}$ | `0.50` |
+
+---
+
+### 2. Velocity Triangles ($N = 1500\text{ RPM}$)
 
 Assuming pure axial inlet flow ($\alpha_1 = 0^\circ$) and constant axial velocity ($c_x = c_{a1} = c_{a2}$):
 
@@ -168,22 +183,65 @@ Assuming pure axial inlet flow ($\alpha_1 = 0^\circ$) and constant axial velocit
 | Relative velocity $W$ | `23.78` | `20.31` | m/s |
 | Relative flow angle $\beta$ | `71.32°` | `67.97°` | deg |
 
-### 2. Pitch, Diffusion Limit (`DF_obj = 0.50`) & Chord Selection
+![Velocity Triangles at Mean Radius](path/to/velocity_triangles_mean_radius.png)
 
-- Blade pitch at mean radius:
-  $$s = \frac{2\pi r_m}{Z} = \frac{2\pi(0.1434)}{8} = 112.64\text{ mm}$$
-- Diffusion-limited minimum chord (`DF_obj = 0.50`):
+---
+
+### 3. Methodology & Sizing Steps
+
+1. **Mean flow angle and cascade pitch**  
+   At the mean radius, the circumferential pitch between adjacent blades is:
+
+$$s = \frac{2\pi r_m}{Z} = \frac{2\pi(0.1434)}{8} = 0.11264\text{ m} = 112.64\text{ mm}$$
+
+   Using the inlet and outlet relative angles, the mean flow angle $\beta_m$ is obtained from $\tan\beta_m = \frac{1}{2}(\tan\beta_1 + \tan\beta_2) \approx 2.715$, giving $\beta_m \approx 69.78^\circ$ ($\cos\beta_m \approx 0.346$).
+
+2. **Diffusion-limited minimum chord (`DF_obj = 0.50`)**  
+   To prevent suction-side boundary layer separation and keep acoustic noise under control, the Lieblein diffusion factor is written as:
 
 $$DF = \left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right) + \frac{1}{2}\frac{s}{l}\cos\beta_1(\tan\beta_1 - \tan\beta_2)$$
 
-  With the axial deceleration term around `0.146`, `DF_obj = 0.50` gives $(s/l)_{\max} \approx 4.54$ and:
+   Here, the axial deceleration term is approximately `0.146`. Starting from the baseline target `DF_obj = 0.50` sets a maximum pitch-to-chord ratio of $(s/l)_{\max} \approx 4.54$ and a minimum anti-stall chord of:
 
 $$l_{\min,DF} = \frac{s}{(s/l)_{\max}} \approx 24.8\text{ mm}$$
 
-  At this lower bound, loading reaches $C_L \approx 1.47$ ($> 1.0$), so `chord_min` acts only as an anti-stall floor.
-- Final chord selection (`CL_target = 0.80`, $C_D = 0.02$):
-  $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
-  Selecting **$l = 45.0\text{ mm}$** gives $s/l = 2.503$, $\sigma = 0.400$, **$C_L \approx 0.787$**, and **$DF_{\text{final}} \approx 0.341$** ($\le 0.50$).
+   At this minimum chord, the blade loading reaches $C_L \approx 1.47$, which exceeds the recommended limit ($C_L \le 1.0$).
+
+3. **Final chord selection driven by aerodynamic loading (`CL_target = 0.80`)**  
+   The notebook recommends keeping $C_L \lesssim 1.0$. To add margin against off-design conditions typical of automotive radiator fans (core wake, varying flow rates), the chord is sized for $C_{L,\text{target}} = 0.80$ ($C_D = 0.02$) using:
+
+$$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
+
+   Solving for the required pitch-to-chord ratio gives $(s/l)_{\text{req}} \approx 2.54$, which corresponds to a required chord of **$44.3\text{ mm}$**. Rounding up slightly to a practical manufacturing value yields **$l = 45.0\text{ mm}$**.
+
+4. **Verification of final solidity and diffusion factor**  
+   With $l = 45.0\text{ mm}$:
+   * Pitch-to-chord ratio: $s/l = 112.64 / 45.0 = 2.503$
+   * Solidity: $\sigma = l/s = 0.400$
+   * Actual lift coefficient: $C_L \approx 0.787$ (within target, below $1.0$)
+   * Resulting diffusion factor: $DF_{\text{final}} \approx 0.341$ (comfortably below the `0.50` limit and well below the `0.60` stall threshold)
+
+---
+
+### 4. Summary of Selected Geometry
+
+| Quantity | Value | Check |
+| :--- | :---: | :--- |
+| Blade count $Z$ | `8` | Fixed |
+| Pitch $s$ | `112.64 mm` | At $r_m = 0.1434\text{ m}$ |
+| Minimum chord $l_{\min,DF}$ (`DF_obj = 0.50`) | `24.8 mm` | Lower bound (stall) |
+| Lift at minimum chord $C_L(l_{\min,DF})$ | `1.47` | Too high ($> 1.0$) |
+| **Selected chord $l$** | **`45.0 mm`** | $l > l_{\min,DF}$ |
+| Pitch-to-chord ratio $s/l$ | `2.503` | — |
+| Solidity $\sigma = l/s$ | `0.400` | — |
+| Lift coefficient $C_L$ | `0.787` | $\le 1.0$ (OK) |
+| Final diffusion factor $DF_{\text{final}}$ | `0.341` | $\le 0.50$ (OK) |
+
+### 5. Engineering Takeaway
+
+The final chord ($45.0\text{ mm}$) satisfies both aerodynamic constraints simultaneously: it is **larger than the diffusion-limited minimum ($24.8\text{ mm}$)** and keeps blade loading comfortably below unity (**$C_L = 0.787$**). The resulting **$DF_{\text{final}} = 0.341$** provides a healthy margin against flow separation under disturbed radiator inflow without excessively increasing solidity and wetted-surface drag.
+
+*(Note: Once the exact inlet relative velocity $w_1$, fluid density $\rho$, and dynamic viscosity $\mu$ are plugged in, the chord-based Reynolds number should be checked with $Re_l = \rho w_1 l / \mu$.)*
 
 ### 2.3 Radial Equilibrium Design (Free Vortex Analysis)
 
