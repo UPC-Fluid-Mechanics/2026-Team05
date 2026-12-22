@@ -286,6 +286,52 @@ $$c_\theta(r) = \frac{B}{r}, \qquad B = c_{\theta,\text{rms}}\,r_{\text{rms}}$$
 - **Mid-span comparison:** Section `6` ($r = 0.150\text{ m}$) is closest to the D2 mean radius ($0.1434\text{ m}$), with $\beta_1 = 70.687^\circ$, $\beta_2 = 68.384^\circ$, and $C_L = 0.780$, though its chord (`32.0 mm`) differs from D2 (`45.0 mm`) because D3 sizes $\sigma$ from its diffusion target rather than `CL_target = 0.80`.
 - **Low-$Re_l$ inner sections:** Sections `0`–`5` operate below $Re_l \approx 4.2 \times 10^4$, where laminar separation/transition effects can make constant-$C_D$ loss estimates optimistic.
 - **Note on `chord_data` interpolation:** In `solve_fan`, `chord_data` is computed from interpolated `solidity_data` and `bladespace_data` rather than directly interpolating `chord`, which is worth noting for reproducibility.
+-
+-
+## Radial Equilibrium & Spanwise Blade Distribution (D3)
+
+This section documents the inverse radial-equilibrium workflow adapted from Lewis's **RE-DES** formulation (`brentq` flow-rate closure) and summarizes the resulting 10-station spanwise table. It complements—rather than replaces—the D2 mean-line baseline ($Z = 8$, $r_m = 0.1434\text{ m}$, $N = 1500\text{ RPM}$, $l = 45.0\text{ mm}$, $C_L \approx 0.787$, $DF_{\text{final}} \approx 0.341$), since the spanwise table reflects a distinct D3 operating/geometry configuration (e.g., different `DF_target`, `CD`, blade count, or speed in the notebook inputs).
+
+### 1. Swirl Law Choice: Free Vortex
+
+A **free vortex** swirl distribution imposes a constant angular momentum (circulation) along the span:
+
+$$c_\theta(r) = \frac{B}{r}, \qquad B = c_{\theta,\text{rms}}\,r_{\text{rms}}$$
+
+**Why free vortex was selected for this design:**
+- **Uniform work / radial loading consistency:** With constant $r c_\theta$ at rotor exit (assuming uniform axial inlet), the Euler work input $\Delta h_0 = \omega r c_\theta$ stays balanced across the span without forcing extreme hub/tip swirl gradients.
+- **Simplified radial equilibrium:** In inviscid radial equilibrium, a free-vortex distribution naturally favors a flatter axial velocity profile $c_x(r)$ than forced or mixed vortices, reducing spanwise flow distortion across the radiator core.
+- **Acoustic & off-design margin:** Avoiding high tip swirl helps limit tip-vortex strength and tonal noise, while remaining a standard reference baseline before testing forced, mixed, or prescribed distributions.
+
+*(Note: The code snippet in D3 also includes `forced`, `constant`, `mixed`, `arbitrary`, and `table` options; in the notebook JSON excerpt, `flow_type = "mixed"` was shown as a template example, whereas the design choice documented here is **free vortex**.)*
+
+### 2. Numerical Method
+
+1. **Swirl & integral term:** Using the free-vortex law $c_\theta(r) = B/r$, the integral term $f(r)$ is evaluated via `cumulative_trapezoid`.
+2. **Constant $k$ & flow-rate matching:** An initial $k$ at $r_{\text{rms}}$ is refined with `scipy.optimize.brentq` so that $Q = 2\pi \int_{r_h}^{r_t} r c_x(r)\,\text{d}r$ matches the target flow rate.
+3. **Spanwise aerodynamics:** At each station, the code computes $\alpha_2$, $\beta_1$, $\beta_2$, $\beta_m$, solidity $\sigma$ (from the D3 diffusion target), chord $l = \sigma (2\pi r / Z)$, lift coefficient $C_L$ (accounting for $C_D$), Euler pressure rise $\Delta p_{0,\text{Euler}} = \rho \omega r c_\theta$, loss $\Delta p_{0,\text{loss}}$, net pressure rise $\Delta p_{0,\text{net}}$, efficiency, and $Re_l$.
+
+### 3. Spanwise Results Table
+
+| Sec | Radius (m) | $c_\theta$ (m/s) | $c_x$ (m/s) | $\alpha_2$ (deg) | $\beta_1$ (deg) | $\beta_2$ (deg) | $\beta_m$ (deg) | Solidity | $C_L$ | Chord (mm) | $W_m$ (m/s) | $\Delta p_{0,\text{Euler}}$ (Pa) | $\Delta p_{0,\text{loss}}$ (Pa) | $\Delta p_{0,\text{net}}$ (Pa) | Efficiency | $Re_l$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0` | `0.064` | `2.790` | `2.194` | `51.809` | `77.686` | `73.189` | `75.778` | `0.836` | `0.500` | `42.0` | `8.932` | `33.653` | `5.889` | `27.764` | `0.825` | `25156` |
+| `1` | `0.078` | `2.273` | `2.168` | `46.354` | `80.002` | `77.796` | `79.007` | `0.571` | `0.560` | `35.0` | `11.368` | `33.534` | `5.030` | `28.504` | `0.850` | `26680` |
+| `2` | `0.093` | `2.082` | `2.937` | `35.341` | `78.581` | `76.735` | `77.726` | `0.431` | `0.607` | `31.0` | `13.813` | `36.330` | `4.643` | `31.687` | `0.872` | `28859` |
+| `3` | `0.107` | `2.088` | `4.109` | `26.932` | `76.241` | `74.376` | `75.366` | `0.330` | `0.701` | `28.0` | `16.265` | `42.040` | `4.146` | `37.894` | `0.901` | `30021` |
+| `4` | `0.121` | `2.219` | `5.435` | `22.212` | `74.055` | `72.077` | `73.122` | `0.291` | `0.749` | `28.0` | `18.721` | `50.665` | `4.217` | `46.448` | `0.917` | `34556` |
+| `5` | `0.135` | `2.437` | `6.823` | `19.658` | `72.212` | `70.081` | `71.204` | `0.277` | `0.771` | `29.0` | `21.177` | `62.204` | `4.634` | `57.570` | `0.926` | `41645` |
+| `6` | `0.150` | `2.717` | `8.239` | `18.253` | `70.687` | `68.384` | `69.598` | `0.276` | `0.780` | `32.0` | `23.634` | `76.658` | `5.302` | `71.356` | `0.931` | `51069` |
+| `7` | `0.164` | `3.043` | `9.667` | `17.472` | `69.425` | `66.942` | `68.251` | `0.280` | `0.782` | `36.0` | `26.088` | `94.027` | `6.179` | `87.848` | `0.934` | `62781` |
+| `8` | `0.178` | `3.403` | `11.099` | `17.044` | `68.373` | `65.709` | `67.114` | `0.288` | `0.780` | `40.0` | `28.540` | `114.310` | `7.247` | `107.063` | `0.937` | `76792` |
+| `9` | `0.193` | `3.790` | `12.533` | `16.823` | `67.486` | `64.644` | `66.145` | `0.298` | `0.775` | `45.0` | `30.991` | `137.508` | `8.497` | `129.011` | `0.938` | `93135` |
+
+### 4. Key Observations & Caveats
+
+- **Spanwise trends:** Axial velocity $c_x$ rises from hub (`2.194 m/s`) to tip (`12.533 m/s`), while $\Delta p_{0,\text{net}}$ increases from `27.764 Pa` to `129.011 Pa`.
+- **Mid-span comparison:** Section `6` ($r = 0.150\text{ m}$) is closest to the D2 mean radius ($0.1434\text{ m}$), with $\beta_1 = 70.687^\circ$, $\beta_2 = 68.384^\circ$, and $C_L = 0.780$, though its chord (`32.0 mm`) differs from D2 (`45.0 mm`) because D3 sizes $\sigma$ from its diffusion target rather than `CL_target = 0.80`.
+- **Low-$Re_l$ inner sections:** Sections `0`–`5` operate below $Re_l \approx 4.2 \times 10^4$, where laminar separation/transition effects can make constant-$C_D$ loss estimates optimistic.
+- **Note on `chord_data` interpolation:** In `solve_fan`, `chord_data` is computed from interpolated `solidity_data` and `bladespace_data` rather than directly interpolating `chord`, which is worth noting for reproducibility.
 
 ### 2.3 Radial Equilibrium Design (Free Vortex Analysis)
 
