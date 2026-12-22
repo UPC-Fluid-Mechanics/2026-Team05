@@ -369,8 +369,16 @@ The lift coefficient was evaluated as a function of the angle of attack to ident
 
 ### 2.6 Materials and characteristics
 
-The fan blades can be made of PA66-GF30 (30% glass fibre reinforced polyamide 66). This material is commonly used in automotive applications, including cooling fans. It offers good mechanical strength, stiffness and thermal resistance, making it suitable for the operating conditions of an automotive radiator fan.
-The material is chsoen according to the technical information provided by [DOMO Chemicals – TECHNYL](https://www.domochemicals.com/). Its mechanical properties are not directly considered in the present CFD simulations, which assume rigid surfaces.
+Material selection for the radiator fan assembly covers the rotor blades as well as the surrounding structural and mounting components, based on automotive thermal and mechanical requirements.
+
+| Component | Candidate Material | Key Characteristics & Notes |
+| :--- | :--- | :--- |
+| Rotor blades | PA66-GF30 (DOMO Chemicals – TECHNYL) | High stiffness, mechanical strength, and under-hood thermal resistance; treated as rigid walls in current CFD simulations |
+| Hub & boss / inserts | PA66-GF30 (with metallic inserts if needed) | Dimensional stability and torque-load transfer to the shaft |
+| Shroud / casing | PP-GF or PA/ABS composite | Lightweight, impact resistance, and tip-clearance stability |
+| Motor housing & fasteners | Die-cast aluminum / corrosion-resistant steel | Heat dissipation, structural rigidity, and vibration resistance |
+
+
 
 
  
