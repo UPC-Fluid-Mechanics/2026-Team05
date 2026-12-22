@@ -171,10 +171,16 @@ This section summarizes the preliminary two-dimensional cascade design at the me
 
 2. **Diffusion-limited minimum chord ($DF$ check)**  
    To prevent suction-side boundary layer separation and keep acoustic noise under control, the Lieblein diffusion factor is written as:
-   $$DF = \underbrace{\left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right)}_{\approx\,0.146} + \frac{1}{2}\frac{s}{l}\cos\beta_1(\tan\beta_1 - \tan\beta_2)$$
-   Starting from a baseline `DF_target = 0.50` yielded an excessive lift coefficient ($C_L > 1.0$). Lowering the limit to `DF_target = 0.40` sets a maximum pitch-to-chord ratio of $(s/l)_{\max} \approx 3.26$ and a minimum anti-stall chord of:
-   $$l_{\min,DF} = \frac{s}{(s/l)_{\max}} \approx 34.5\text{ mm}$$
 
+$$
+DF = \left(1 - \frac{\cos\beta_1}{\cos\beta_2}\right) + \frac{1}{2}\frac{s}{l}\cos\beta_1(\tan\beta_1 - \tan\beta_2)
+$$
+
+Here, the axial deceleration term is approximately `0.146`. Starting from a baseline `DF_target = 0.50` yielded an excessive lift coefficient ($C_L > 1.0$). Lowering the limit to `DF_target = 0.40` sets a maximum pitch-to-chord ratio of $(s/l)_{\max} \approx 3.26$ and a minimum anti-stall chord of:
+
+$$
+l_{\min,DF} = \frac{s}{(s/l)_{\max}} \approx 34.5\text{ mm}
+$$
 3. **Final chord selection driven by aerodynamic loading ($C_L$)**  
    The notebook recommends keeping $C_L \lesssim 1.0$. To add margin against off-design conditions typical of automotive radiator fans (core wake, varying flow rates), the chord is sized for $C_{L,\text{target}} = 0.80$ using:
    $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
