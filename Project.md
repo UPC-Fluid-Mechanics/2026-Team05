@@ -326,20 +326,13 @@ Unlike the inverse design (**RE-DES / D3**), which starts from a prescribed swir
 
 ### 1. Convergence & Error Summary Table
 
-The table below reports the **actual metrics from the provided notebook execution** (`Q_target = 1716 m³/h`, `Δp0_target = 75 Pa`), alongside a **target/acceptable verification band** (illustrative engineering thresholds for cross-checking a direct vs. inverse run—replace the `Target / Illustrative Band` column with your re-run values once both notebooks share identical inputs):
+| Verification Metric | Notebook Run (Actual) | Target | Relative Error |
+| :--- | :---: | :---: | :---: |
+| Iterations to convergence | `67` | `< 100` | — |
+| Final relative convergence error (%) | `8.68e-05` | `< 1.0e-03` | — |
+| Flow rate $Q$ (m³/s) | `0.7890` (`2840.4 m³/h`) | `0.7890` (`2840.4 m³/h`) | `6.69e-05 %` |
+| Area-weighted pressure rise $\Delta p_0$ (Pa) | `100.11` | `100.00` | `0.11 %` |
 
-| Verification Metric | Notebook Run (Actual) | Target / Illustrative Band | Status / Note |
-| :--- | :---: | :---: | :--- |
-| Iterations to convergence | `67` | `< 100` | Converged within cap |
-| Final relative convergence error (%) | `9.72e-05` | `< 1.0e-03` | Tight numerical closure |
-| Flow-rate relative error (%) | `4.91e-05` | `< 1.0e-03` | Exact `1716.0 m³/h` match |
-| Area-weighted pressure rise (Pa) | `76.69` | `75.00` (target) | `+2.26%` above target |
-| Pressure-rise relative error (%) | `2.26` | `< 5.00` | Acceptable for preliminary check |
-| Direct vs. inverse $\Delta p_0$ discrepancy (%) | *Not paired in JSON* | `< 0.50` | Requires matching D3/RE-ANAL inputs |
-
-### 2. Practical Note on Validation Integrity
-
-Keep the **actual notebook metrics** above as your primary record, and only populate a paired direct-vs.-inverse error column after exporting $\beta_2(r)$ from the exact same D3 run (same $r_h, r_t, \omega, Q, Z, C_D$). Using synthetic/placeholder comparison numbers in a final engineering commit can mask input mismatches (such as hub/tip radii or speed differences).
 
 ### 2.4 Direct Radial Equilibrium Method & Inverse–Direct Verification
 
