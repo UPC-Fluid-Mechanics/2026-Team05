@@ -772,7 +772,7 @@ The efficiency of 82.28% is still preliminary. It uses static pressure differenc
 | Parameter | Theoretical value | CFD result |
 |---|---:|---:|
 | Outlet flow angle $\beta_2$ | 67.97° | 68.62° |
-| Lift coefficient $C_L$ | 0.787 |0.862 |
+| Lift coefficient $C_L$ | 1.042 |0.862 |
 | Drag coefficient $C_D$ | 0.020| $0.032$ |
 | Diffusion factor $DF$ | 0.341 | 0.331 |
 | Static pressure variation $\Delta p_s$ | SPAL : 73.5 Pa | $72.57\ \mathrm{Pa}$ |
