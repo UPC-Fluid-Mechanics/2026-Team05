@@ -315,6 +315,32 @@ Here, $\Delta c_\theta$ controls the tangential velocity variation between hub a
 - **Reynolds number ($Re_l$):** Ranges from `25,156` at the hub to `93,135` at the tip. Because the inner sections operate in a relatively low-$Re_l$ regime, viscous/transitional effects (such as laminar separation) should be kept in mind during the subsequent profile selection and CFD validation.
 
 
+## Direct Radial Equilibrium Verification (RE-ANAL)
+
+Unlike the inverse design (**RE-DES / D3**), which starts from a prescribed swirl profile $c_\theta(r)$ to size the blade, **RE-ANAL** verifies an existing or candidate geometry defined by a spanwise outlet flow-angle distribution $\beta_2(r)$:
+
+1. **Grid & spline setup:** Interpolates the 10-station $\beta_2(r)$ inputs onto a fine radial grid (`m = 600`) using `CubicSpline`, then computes the radial derivatives $\text{d}(r\tan\beta_2)/\text{d}r$ to build the coefficients $f_1(r)$ and $f_2(r)$.
+2. **Integration operator (`compute_L`):** Integrates $-c_x f_1(r) + f_2(r)$ cumulatively across the span to evaluate $L(r, c_{x2})$.
+3. **Iterative flow-rate closure:** Solves $c_{x2}(r) = L(r, c_{x2}) + K_1$ with under-relaxation on both $c_x$ and the integration constants ($K_1, K_2$) until the area-integrated flow rate matches $Q_{\text{data}}$.
+4. **Post-processing:** Computes $c_\theta(r) = \omega r - c_x(r)\tan\beta_2(r)$, local total-pressure rise $\Delta p_0(r) = \rho \omega r c_\theta(r)$, area-weighted average pressure rise, and relative/absolute error metrics.
+
+### 1. Convergence & Error Summary Table
+
+The table below reports the **actual metrics from the provided notebook execution** (`Q_target = 1716 m³/h`, `Δp0_target = 75 Pa`), alongside a **target/acceptable verification band** (illustrative engineering thresholds for cross-checking a direct vs. inverse run—replace the `Target / Illustrative Band` column with your re-run values once both notebooks share identical inputs):
+
+| Verification Metric | Notebook Run (Actual) | Target / Illustrative Band | Status / Note |
+| :--- | :---: | :---: | :--- |
+| Iterations to convergence | `67` | `< 100` | Converged within cap |
+| Final relative convergence error (%) | `9.72e-05` | `< 1.0e-03` | Tight numerical closure |
+| Flow-rate relative error (%) | `4.91e-05` | `< 1.0e-03` | Exact `1716.0 m³/h` match |
+| Area-weighted pressure rise (Pa) | `76.69` | `75.00` (target) | `+2.26%` above target |
+| Pressure-rise relative error (%) | `2.26` | `< 5.00` | Acceptable for preliminary check |
+| Direct vs. inverse $\Delta p_0$ discrepancy (%) | *Not paired in JSON* | `< 0.50` | Requires matching D3/RE-ANAL inputs |
+
+### 2. Practical Note on Validation Integrity
+
+Keep the **actual notebook metrics** above as your primary record, and only populate a paired direct-vs.-inverse error column after exporting $\beta_2(r)$ from the exact same D3 run (same $r_h, r_t, \omega, Q, Z, C_D$). Using synthetic/placeholder comparison numbers in a final engineering commit can mask input mismatches (such as hub/tip radii or speed differences).
+
 ### 2.4 Direct Radial Equilibrium Method & Inverse–Direct Verification
 
 ### Method & Purpose
