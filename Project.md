@@ -165,9 +165,9 @@ This section summarizes the preliminary two-dimensional cascade design at the me
 1. **Mean flow angle and cascade pitch**  
    At the mean radius, the circumferential pitch between adjacent blades is:
 
-   $$
+$$
    s = \frac{2\pi r_m}{Z} = \frac{2\pi(0.1434)}{8} = 0.11264\text{ m} = 112.64\text{ mm}
-   $$
+$$
 
    Using the inlet and outlet relative angles, the mean flow angle $\beta_m$ is obtained from $\tan\beta_m = \frac{1}{2}(\tan\beta_1 + \tan\beta_2) \approx 2.715$, giving $\beta_m \approx 69.78^\circ$ ($\cos\beta_m \approx 0.346$).
 
