@@ -334,38 +334,6 @@ Unlike the inverse design (**RE-DES / D3**), which starts from a prescribed swir
 | Area-weighted pressure rise $\Delta p_0$ (Pa) | `100.11` | `100.00` | `0.11 %` |
 
 
-### 2.4 Direct Radial Equilibrium Method & Inverse–Direct Verification
-
-### Method & Purpose
-The direct radial equilibrium solver reformulates the rotor equilibrium problem in differential form to reconstruct the spanwise axial velocity $c_x(r)$ from a prescribed relative outlet flow-angle distribution $\beta_2(r)$ (interpolated via `CubicSpline` onto $m = 600$ radial points). At each iteration, the integral term $L(r)$ is updated with under-relaxation alongside $(K_1, K_2)$ until convergence ($\text{tol} = 10^{-6}$), from which the tangential velocity $c_\theta(r) = \omega r - c_x\tan\beta_2$ and local Euler pressure rise $\Delta p_0(r) = \rho\omega r c_\theta(r)$ are recovered.
-
-Running this direct check after the inverse free-vortex design serves two purposes:
-- **Numerical closure**: Confirming that the discretization, spline interpolation, and root-finding/iterative constants do not introduce drift between the design specification and the resulting flow field.
-- **Physical consistency**: Verifying that the $\beta_2(r)$ blade-exit angle distribution actually sustains the target mass flow rate ($Q = 0.789\ \text{m}^3/\text{s}$, $2840.4\ \text{m}^3/\text{h}$) and area-weighted pressure rise ($\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$) under radial equilibrium.
-
-### Convergence & Global Agreement with the Inverse Design
-- **Convergence**: Reached in **15 iterations** ($K_1 = 7.619752$, $K_2 = 7.619748$, final error `9.05e-05 %`).
-- **Mass flow & head**: $Q_{\text{calc}} = 2840.4\ \text{m}^3/\text{h}$ (`error = 6.98e-05 %` vs. target) and $\Delta p_{0,\text{avg}} = 100.00\ \text{Pa}$ (`error = 0.00 %` vs. target), matching the `0.0e+00 %` flow error obtained in the inverse `brentq` formulation.
-
-| Station | $r$ (m) | $c_x$ (m/s) | $c_\theta$ (m/s) | $\beta_1$ (deg) | $\beta_2$ (deg) | Local $\Delta p_0$ (Pa) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | 0.064 | 7.620 | 8.289 | 52.840 | 13.033 | 100.000 |
-| 1 | 0.078 | 7.620 | 6.777 | 58.214 | 35.914 | 100.000 |
-| 2 | 0.093 | 7.620 | 5.732 | 62.340 | 49.133 | 99.998 |
-| 3 | 0.107 | 7.620 | 4.966 | 65.579 | 57.183 | 99.996 |
-| 4 | 0.121 | 7.620 | 4.380 | 68.172 | 62.510 | 99.998 |
-| 5 | 0.135 | 7.620 | 3.918 | 70.288 | 66.288 | 99.997 |
-| 6 | 0.150 | 7.620 | 3.545 | 72.042 | 69.110 | 99.998 |
-| 7 | 0.164 | 7.620 | 3.236 | 73.517 | 71.304 | 99.996 |
-| 8 | 0.178 | 7.620 | 2.977 | 74.774 | 73.061 | 99.997 |
-| 9 | 0.193 | 7.620 | 2.756 | 75.856 | 74.503 | 99.998 |
-
-### Analysis of Results vs. Inverse Design
-- **Spanwise fidelity**: Across all ten stations, $c_x$ stays flat at $7.620\ \text{m/s}$, $c_\theta$ decays strictly as $B/r$ (from $8.289\ \text{m/s}$ at the hub to $2.756\ \text{m/s}$ at the tip), and $\beta_1$ matches the inverse angles to three decimal places.
-- **Residual discretization ripple**: Local $\Delta p_0$ sits at $99.996\text{–}100.000\ \text{Pa}$ (`~0.004 %` max deviation), showing minor spline/finite-difference sensitivity on $\mathrm{d}(r\tan\beta_2)/\mathrm{d}r$ that has no practical impact on performance.
-- **What the check does not resolve**: Because the direct solver evaluates Euler equilibrium from $\beta_2(r)$ without profile-loss feedback, it confirms mathematical invertibility of the free-vortex kinematics rather than manufacturability—leaving hub chord/solidity, tip-skewed $C_L$, and the $93.48\ \text{Pa}$ net pressure rise as open design constraints.
-
-
 ### 2.5 Geometry description of all parts of the axial fan
 
 The designed fan is inspired by the commercial SPAL VA18-AP71/LL-59A, used as a dimensional and performance reference.
