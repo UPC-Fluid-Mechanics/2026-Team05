@@ -241,7 +241,7 @@ $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
 
 The final chord ($45.0\text{ mm}$) satisfies both aerodynamic constraints simultaneously: it is **larger than the diffusion-limited minimum ($24.8\text{ mm}$)** and keeps blade loading comfortably below unity (**$C_L = 0.787$**). The resulting **$DF_{\text{final}} = 0.341$** provides a healthy margin against flow separation under disturbed radiator inflow without excessively increasing solidity and wetted-surface drag.
 
-*(Note: Once the exact inlet relative velocity $w_1$, fluid density $\rho$, and dynamic viscosity $\mu$ are plugged in, the chord-based Reynolds number should be checked with $Re_l = \rho w_1 l / \mu$.)*
+
 
 ### 2.3 Radial Equilibrium Design (Free Vortex Analysis)
 
