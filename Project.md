@@ -134,7 +134,7 @@ For the selected nominal flow rate, using the SPAL reference dimensions and a ro
 | Outlet relative angle $\beta_2$ | 67.97 deg |
 
 
-![velocity_triangle.png](images/velocity_triangle.png)
+
 
 
 ### Dimensionless performance coefficients
@@ -183,7 +183,7 @@ Assuming pure axial inlet flow ($\alpha_1 = 0^\circ$) and constant axial velocit
 | Relative velocity $W$ | `23.78` | `20.31` | m/s |
 | Relative flow angle $\beta$ | `71.32°` | `67.97°` | deg |
 
-![Velocity Triangles at Mean Radius](path/to/velocity_triangles_mean_radius.png)
+![velocity_triangle.png](images/velocity_triangle.png)
 
 ---
 
