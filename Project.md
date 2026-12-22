@@ -344,19 +344,13 @@ The blade profiles were generated using a NACA 65-based geometry with a relative
 The lift coefficient was evaluated as a function of the angle of attack to identify a suitable operating point on the pre-stall part of the aerodynamic curve. The resulting camber varies along the blade span, from 1.99% to 3.11% of the chord. 
 
 
-Summary table for **D4** across all 5 radial sections. Section 1 is populated from the logged output and analysis plot; Sections 2–5 remain pending until their console outputs, radial stations, and plots are provided.
-
-# D4 Results — 5 Radial Sections
-
-Summary table for **D4** across all 5 radial sections. Section 1 corresponds to the initial run (`NACA65-C050-12` at $\text{Re}=25\,156$), and Sections 2–5 correspond to radial stations `r3`, `r5`, `r7`, and `r9`.
-
-| Section | Radius $r$ | Airfoil | Design $C_L$ | Thickness (%) | Max Camber (%) | LE Angle (°) | TE Angle (°) | Arc Radius (chords) | $\text{Re}$ | Design $\alpha$ (°) | $C_D$ (at $\alpha_{\text{design}}$) | $C_L / C_D$ (at $\alpha_{\text{design}}$) |
-| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | `r0`| `NACA65-C050-12` | `0.500` | `12.0` | `1.99` | `-4.56` | `4.56` | `6.293` | `25156` | `7.0` | `~0.073` | `~6.85` |
-| **2** | `r3` | `NACA65-C070-12` | `0.701` | `12.0` | `2.79` | `-6.39` | `6.39` | `4.496` | `30021` | `8.72` | — | — |
-| **3** | `r5` | `NACA65-C077-12` | `0.771` | `12.0` | `3.07` | `-7.02` | `7.02` | `4.090` | `41645` | `6.98` | — | — |
-| **4** | `r7` | `NACA65-C078-12` | `0.782` | `12.0` | `3.11` | `-7.12` | `7.12` | `4.033` | `62781` | `5.02` | — | — |
-| **5** | `r9` | `NACA65-C077-12` | `0.775` | `12.0` | `3.08` | `-7.06` | `7.06` | `4.069` | `93135` | `3.81` | — | — |
+| Section | Radius $r$ | Airfoil | Design $C_L$ | Thickness (%) | Max Camber (%) | LE Angle (°) | TE Angle (°) | Arc Radius (chords) | $\text{Re}$ | Design $\alpha$ (°) |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | `r0`| `NACA65-C050-12` | `0.500` | `12.0` | `1.99` | `-4.56` | `4.56` | `6.293` | `25156` | `7.0` | 
+| **2** | `r3` | `NACA65-C070-12` | `0.701` | `12.0` | `2.79` | `-6.39` | `6.39` | `4.496` | `30021` | `8.72` | 
+| **3** | `r5` | `NACA65-C077-12` | `0.771` | `12.0` | `3.07` | `-7.02` | `7.02` | `4.090` | `41645` | `6.98` | 
+| **4** | `r7` | `NACA65-C078-12` | `0.782` | `12.0` | `3.11` | `-7.12` | `7.12` | `4.033` | `62781` | `5.02` |
+| **5** | `r9` | `NACA65-C077-12` | `0.775` | `12.0` | `3.08` | `-7.06` | `7.06` | `4.069` | `93135` | `3.81` |
 
 > **Note:** $C_D$ and $C_L/C_D$ values for `r3`, `r5`, `r7`, and `r9` are left blank because only the console logs were provided (no polar plots). Share the corresponding plots or values if you want those two columns completed as well.
 
