@@ -334,7 +334,31 @@ Unlike the inverse design (**RE-DES / D3**), which starts from a prescribed swir
 | Area-weighted pressure rise $\Delta p_0$ (Pa) | `100.11` | `100.00` | `0.11 %` |
 
 
-### 2.5 Geometry description of all parts of the axial fan
+
+
+### 2.5 D4 Results — 5 Radial Sections
+
+
+The blade profiles were generated using a NACA 65-based geometry with a relative thickness of 12%  using the NeuralFoil aerodynamic analysis tool. For each section, a target lift coefficient was selected according to the local design conditions, and the corresponding camber and design angle of attack were determined.
+
+The lift coefficient was evaluated as a function of the angle of attack to identify a suitable operating point on the pre-stall part of the aerodynamic curve. The resulting camber varies along the blade span, from 1.99% to 3.11% of the chord. 
+
+
+Summary table for **D4** across all 5 radial sections. Section 1 is populated from the logged output and analysis plot; Sections 2–5 remain pending until their console outputs, radial stations, and plots are provided.
+
+| Section | Radius $r$ | Airfoil | Design $C_L$ | Thickness (%) | Max Camber (%) | LE Angle (°) | TE Angle (°) | Arc Radius (chords) | $\text{Re}$ | Design $\alpha$ (°) | $C_D$ (at $\alpha_{\text{design}}$) | $C_L / C_D$ (at $\alpha_{\text{design}}$) |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | — | `NACA65-C050-12` | `0.500` | `12.0` | `1.99` | `-4.56` | `4.56` | `6.293` | `25156` | `7.0` | `~0.073` | `~6.85` |
+| **2** | — | — | — | — | — | — | — | — | — | — | — | — |
+| **3** | — | — | — | — | — | — | — | — | — | — | — | — |
+| **4** | — | — | — | — | — | — | — | — | — | — | — | — |
+| **5** | — | — | — | — | — | — | — | — | — | — | — | — |
+
+
+![exnaca.png](images/exnaca.png)
+
+
+### 2.6 Geometry description of all parts of the axial fan
 
 The designed fan is inspired by the commercial SPAL VA18-AP71/LL-59A, used as a dimensional and performance reference.
 
@@ -360,11 +384,7 @@ The main geometrical characteristics are summarized :
 | Blades | Stagger angle range | $\xi$ | 63.68–70.66° |
 | Blades | Maximum camber range | $f_{\max}/c$ | 1.99–3.11% |
 
-The blade profiles were generated using a NACA 65-based geometry with a relative thickness of 12%  using the NeuralFoil aerodynamic analysis tool. For each section, a target lift coefficient was selected according to the local design conditions, and the corresponding camber and design angle of attack were determined.
 
-The lift coefficient was evaluated as a function of the angle of attack to identify a suitable operating point on the pre-stall part of the aerodynamic curve. The resulting camber varies along the blade span, from 1.99% to 3.11% of the chord. 
-
-![exnaca.png](images/exnaca.png)
 
 
 ### 2.6 Materials and characteristics
