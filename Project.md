@@ -218,7 +218,6 @@ $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
    With $l = 34.560\text{ mm}$:
    * Pitch-to-chord ratio: $s/l = 3.26$
    * Solidity: $\sigma = l/s = 0.307$
-   * Actual lift coefficient: $C_L \approx 0.787$ (within target, below $1.0$)
    * Resulting diffusion factor: $DF_{\text{final}} \approx 0.39$ (comfortably below the `0.50` limit and well below the `0.60` stall threshold)
 
 ---
@@ -234,7 +233,7 @@ $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
 | **Selected chord $l$** | **`34.56 mm`** | $l > l_{\min,DF}$ |
 | Pitch-to-chord ratio $s/l$ | `3.259` | — |
 | Solidity $\sigma = l/s$ | `0.307` | — |
-| Ideal lift coefficient $C_{L,\text{ideal}}$ | `1.96` | — |
+| Ideal lift coefficient $C_{L,\text{ideal}}$ | `1.096` | — |
 | Design lift coefficient $C_{L,\text{design}}$ | `1.042` | — |
 | Camber angle $\theta$ | `9.87°` | — |
 | Deviation angle $\delta$ | `6.52°` | — |
