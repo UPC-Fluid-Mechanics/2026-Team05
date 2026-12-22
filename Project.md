@@ -241,27 +241,30 @@ $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
 
 The final chord ($45.0\text{ mm}$) satisfies both aerodynamic constraints simultaneously: it is **larger than the diffusion-limited minimum ($24.8\text{ mm}$)** and keeps blade loading comfortably below unity (**$C_L = 0.787$**). The resulting **$DF_{\text{final}} = 0.341$** provides a healthy margin against flow separation under disturbed radiator inflow without excessively increasing solidity and wetted-surface drag.
 
-
 ## Radial Equilibrium & Spanwise Blade Distribution (D3)
 
 This section documents the inverse radial-equilibrium workflow adapted from Lewis's **RE-DES** formulation (`brentq` flow-rate closure) and summarizes the resulting 10-station spanwise table. It complements—rather than replaces—the D2 mean-line baseline ($Z = 8$, $r_m = 0.1434\text{ m}$, $N = 1500\text{ RPM}$, $l = 45.0\text{ mm}$, $C_L \approx 0.787$, $DF_{\text{final}} \approx 0.341$), since the spanwise table reflects a distinct D3 operating/geometry configuration (e.g., different `DF_target`, `CD`, blade count, or speed in the notebook inputs).
 
-### 1. Swirl Law Choice: Free Vortex
+### 1. Swirl Law Choice: Mixed Vortex
 
-A **free vortex** swirl distribution imposes a constant angular momentum (circulation) along the span:
+A **mixed vortex** swirl distribution combines a linear (forced-vortex-like) component with an inverse-radius (free-vortex) component:
 
-$$c_\theta(r) = \frac{B}{r}, \qquad B = c_{\theta,\text{rms}}\,r_{\text{rms}}$$
+$$c_\theta(r) = A(r - r_{\text{rms}}) + \frac{B}{r}$$
 
-**Why free vortex was selected for this design:**
-- **Uniform work / radial loading consistency:** With constant $r c_\theta$ at rotor exit (assuming uniform axial inlet), the Euler work input $\Delta h_0 = \omega r c_\theta$ stays balanced across the span without forcing extreme hub/tip swirl gradients.
-- **Simplified radial equilibrium:** In inviscid radial equilibrium, a free-vortex distribution naturally favors a flatter axial velocity profile $c_x(r)$ than forced or mixed vortices, reducing spanwise flow distortion across the radiator core.
-- **Acoustic & off-design margin:** Avoiding high tip swirl helps limit tip-vortex strength and tonal noise, while remaining a standard reference baseline before testing forced, mixed, or prescribed distributions.
+where:
 
-*(Note: The code snippet in D3 also includes `forced`, `constant`, `mixed`, `arbitrary`, and `table` options; in the notebook JSON excerpt, `flow_type = "mixed"` was shown as a template example, whereas the design choice documented here is **free vortex**.)*
+$$B = c_{\theta,\text{rms}}\,r_{\text{rms}}, \qquad A = \frac{\Delta c_\theta}{r_t - r_h} + \frac{B}{r_t r_h}$$
+
+Here, $\Delta c_\theta$ controls the tangential velocity variation between hub and tip (in the notebook, `flow_type = "mixed"` with `delta_ctheta = 1`).
+
+**Why mixed vortex was selected for this design:**
+- **Balanced hub-to-tip loading:** A pure free vortex ($c_\theta \propto 1/r$) forces high swirl and excessive blade twist/loading near the hub, whereas a pure forced vortex ($c_\theta \propto r$) concentrates work at the tip. A mixed vortex compromises between the two, keeping both hub and tip aerodynamic loading manageable.
+- **Controlled axial velocity profile:** Adjusting $\Delta c_\theta$ allows tuning the radial distribution of $c_x(r)$ and blade angles ($\beta_1, \beta_2$), avoiding flow reversal near the hub while preserving realistic chord and solidity values across the span.
+- **Practical manufacturing & efficiency:** Reducing extreme hub-to-tip twist and maintaining a moderate swirl distribution improves manufacturability and limits secondary-flow and tip-vortex losses compared to pure free- or forced-vortex extremes.
 
 ### 2. Numerical Method
 
-1. **Swirl & integral term:** Using the free-vortex law $c_\theta(r) = B/r$, the integral term $f(r)$ is evaluated via `cumulative_trapezoid`.
+1. **Swirl & integral term:** Using the mixed-vortex law $c_\theta(r)$, the integral term $f(r)$ is evaluated via `cumulative_trapezoid`.
 2. **Constant $k$ & flow-rate matching:** An initial $k$ at $r_{\text{rms}}$ is refined with `scipy.optimize.brentq` so that $Q = 2\pi \int_{r_h}^{r_t} r c_x(r)\,\text{d}r$ matches the target flow rate.
 3. **Spanwise aerodynamics:** At each station, the code computes $\alpha_2$, $\beta_1$, $\beta_2$, $\beta_m$, solidity $\sigma$ (from the D3 diffusion target), chord $l = \sigma (2\pi r / Z)$, lift coefficient $C_L$ (accounting for $C_D$), Euler pressure rise $\Delta p_{0,\text{Euler}} = \rho \omega r c_\theta$, loss $\Delta p_{0,\text{loss}}$, net pressure rise $\Delta p_{0,\text{net}}$, efficiency, and $Re_l$.
 
@@ -282,12 +285,12 @@ $$c_\theta(r) = \frac{B}{r}, \qquad B = c_{\theta,\text{rms}}\,r_{\text{rms}}$$
 
 ### 4. Key Observations & Caveats
 
-- **Spanwise trends:** Axial velocity $c_x$ rises from hub (`2.194 m/s`) to tip (`12.533 m/s`), while $\Delta p_{0,\text{net}}$ increases from `27.764 Pa` to `129.011 Pa`.
+- **Spanwise trends:** Axial velocity $c_x$ rises from hub (`2.194 m/s`) to tip (`12.533 m/s`), while $\Delta p_{0,\text{net}}$ increases from `27.764 Pa` to `129.011 Pa`, reflecting the non-uniform work distribution characteristic of a mixed vortex.
 - **Mid-span comparison:** Section `6` ($r = 0.150\text{ m}$) is closest to the D2 mean radius ($0.1434\text{ m}$), with $\beta_1 = 70.687^\circ$, $\beta_2 = 68.384^\circ$, and $C_L = 0.780$, though its chord (`32.0 mm`) differs from D2 (`45.0 mm`) because D3 sizes $\sigma$ from its diffusion target rather than `CL_target = 0.80`.
 - **Low-$Re_l$ inner sections:** Sections `0`–`5` operate below $Re_l \approx 4.2 \times 10^4$, where laminar separation/transition effects can make constant-$C_D$ loss estimates optimistic.
 - **Note on `chord_data` interpolation:** In `solve_fan`, `chord_data` is computed from interpolated `solidity_data` and `bladespace_data` rather than directly interpolating `chord`, which is worth noting for reproducibility.
 -
--
+
 ## Radial Equilibrium & Spanwise Blade Distribution (D3)
 
 This section documents the inverse radial-equilibrium workflow adapted from Lewis's **RE-DES** formulation (`brentq` flow-rate closure) and summarizes the resulting 10-station spanwise table. It complements—rather than replaces—the D2 mean-line baseline ($Z = 8$, $r_m = 0.1434\text{ m}$, $N = 1500\text{ RPM}$, $l = 45.0\text{ mm}$, $C_L \approx 0.787$, $DF_{\text{final}} \approx 0.341$), since the spanwise table reflects a distinct D3 operating/geometry configuration (e.g., different `DF_target`, `CD`, blade count, or speed in the notebook inputs).
