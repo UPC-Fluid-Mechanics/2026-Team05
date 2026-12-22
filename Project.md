@@ -207,19 +207,19 @@ $$l_{\min,DF} = \frac{s}{(s/l)_{\max}} \approx 24.8\text{ mm}$$
 
    At this minimum chord, the blade loading reaches $C_L \approx 1.47$, which exceeds the recommended limit ($C_L \le 1.0$).
 
-3. **Final chord selection driven by aerodynamic loading (`CL_target = 0.80`)**  
-   The notebook recommends keeping $C_L \lesssim 1.0$. To add margin against off-design conditions typical of automotive radiator fans (core wake, varying flow rates), the chord is sized for $C_{L,\text{target}} = 0.80$ ($C_D = 0.02$) using:
+3. **Final chord selection driven by aerodynamic loading (`CL_target = 1`)**  
+   The notebook recommends keeping $C_L \lesssim 1.0$. To add margin against off-design conditions typical of automotive radiator fans (core wake, varying flow rates), the chord is sized for $C_{L,\text{target}} = 1$ ($C_D = 0.02$) using:
 
 $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
 
-   Solving for the required pitch-to-chord ratio gives $(s/l)_{\text{req}} \approx 2.54$, which corresponds to a required chord of **$44.3\text{ mm}$**. Rounding up slightly to a practical manufacturing value yields **$l = 45.0\text{ mm}$**.
+   Solving for the required pitch-to-chord ratio gives $(s/l)_{\text{req}} \approx 3.26$, which corresponds to a required chord of **$34.56\text{ mm}$**. 
 
 4. **Verification of final solidity and diffusion factor**  
-   With $l = 45.0\text{ mm}$:
-   * Pitch-to-chord ratio: $s/l = 112.64 / 45.0 = 2.503$
-   * Solidity: $\sigma = l/s = 0.400$
+   With $l = 34.560\text{ mm}$:
+   * Pitch-to-chord ratio: $s/l = 3.26$
+   * Solidity: $\sigma = l/s = 0.307$
    * Actual lift coefficient: $C_L \approx 0.787$ (within target, below $1.0$)
-   * Resulting diffusion factor: $DF_{\text{final}} \approx 0.341$ (comfortably below the `0.50` limit and well below the `0.60` stall threshold)
+   * Resulting diffusion factor: $DF_{\text{final}} \approx 0.39$ (comfortably below the `0.50` limit and well below the `0.60` stall threshold)
 
 ---
 
