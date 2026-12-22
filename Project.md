@@ -231,11 +231,15 @@ $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
 | Pitch $s$ | `112.64 mm` | At $r_m = 0.1434\text{ m}$ |
 | Minimum chord $l_{\min,DF}$ (`DF_obj = 0.50`) | `24.8 mm` | Lower bound (stall) |
 | Lift at minimum chord $C_L(l_{\min,DF})$ | `1.47` | Too high ($> 1.0$) |
-| **Selected chord $l$** | **`45.0 mm`** | $l > l_{\min,DF}$ |
-| Pitch-to-chord ratio $s/l$ | `2.503` | — |
-| Solidity $\sigma = l/s$ | `0.400` | — |
-| Lift coefficient $C_L$ | `0.787` | $\le 1.0$ (OK) |
-| Final diffusion factor $DF_{\text{final}}$ | `0.341` | $\le 0.50$ (OK) |
+| **Selected chord $l$** | **`34.56 mm`** | $l > l_{\min,DF}$ |
+| Pitch-to-chord ratio $s/l$ | `3.259` | — |
+| Solidity $\sigma = l/s$ | `0.307` | — |
+| Ideal lift coefficient $C_{L,\text{ideal}}$ | `1.96` | — |
+| Design lift coefficient $C_{L,\text{design}}$ | `1.042` | — |
+| Camber angle $\theta$ | `9.87°` | — |
+| Deviation angle $\delta$ | `6.52°` | — |
+| Outlet blade angle $\beta_2'$ | `61.45°` | — |
+| Stagger angle $\xi$ | `66.38°` | — |
 
 ### 5. Engineering Takeaway
 
