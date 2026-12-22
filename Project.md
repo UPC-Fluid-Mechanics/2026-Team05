@@ -242,7 +242,11 @@ $$C_L = 2\frac{s}{l}\cos\beta_m(\tan\beta_1 - \tan\beta_2) - C_D\tan\beta_m$$
 
 ### 5. Engineering Takeaway
 
-The final chord ($45.0\text{ mm}$) satisfies both aerodynamic constraints simultaneously: it is **larger than the diffusion-limited minimum ($24.8\text{ mm}$)** and keeps blade loading comfortably below unity (**$C_L = 0.787$**). The resulting **$DF_{\text{final}} = 0.341$** provides a healthy margin against flow separation under disturbed radiator inflow without excessively increasing solidity and wetted-surface drag.
+### 5. Engineering Takeaway
+
+The final chord (`34.56 mm`) remains well above the diffusion-limited minimum (`24.8 mm`, where $C_L = 1.47$ is too high) while reducing solidity to $\sigma = 0.307$ ($s/l = 3.259$), which limits wetted-surface area and drag. 
+The resulting diffusion factor ($DF_{\text{final}} = 0.39$) stays comfortably below both the `0.50` design limit and the `0.60` stall threshold, leaving a healthy margin against boundary-layer separation. 
+
 
 
 ## Radial Equilibrium & Spanwise Blade Distribution (D3)
